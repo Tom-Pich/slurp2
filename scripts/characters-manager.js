@@ -2,7 +2,7 @@ import { qs, qsa } from "./lib/dom-utils.js";
 import { calculate, int } from "./utilities.js";
 import { wsURL, Message } from "./ws-utilities.js";
 import { updateDOM } from "./update-dom.js";
-import { fetchResult } from "./game-table-utilities.js";
+import { fetchResult } from "./fetch-utilities.js";
 import { showSpinningWheel, hideSpinningWheel } from "./main-utilities.js";
 
 const sessionId = qs("#ws-data").dataset.sessionId;

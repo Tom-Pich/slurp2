@@ -89,16 +89,3 @@ export function scoreTester(score, roll) {
 
 	return { MR: MR, symbol: outcomeSymbol, critical: critical };
 }
-
-// get a random localisation for a hit
-export async function getLocalisation() {
-    const data = new FormData();
-    data.append("roll", roll("3d").result);
-    const result = await fetch("/api/localisation-table", {
-        method: "post",
-        body: data,
-    })
-        .then((result) => result.json())
-        .then((result) => result.data);
-    return result;
-}

@@ -1,6 +1,7 @@
 import { qs, qsa, ce } from "./lib/dom-utils.js";
-import { roll, scoreTester, getLocalisation } from "./dice-utilities.js";
-import { Widget, Opponents, Scores, fetchDamageExpression, fetchResult } from "./game-table-utilities.js";
+import { roll, scoreTester } from "./dice-utilities.js";
+import { fetchResult, fetchDamageExpression, getLocalisation } from "./fetch-utilities.js";
+import { Widget, Opponents, Scores } from "./game-table-utilities.js";
 import { int } from "./utilities.js";
 
 // reset older version of localStorage
@@ -77,8 +78,6 @@ let debounceTimer;
 
             if (strength !== "" && code !== "" && hands !== "") {
                 let expression = await fetchDamageExpression(strength, code, hands);
-				if (expression === "Code dégâts non valide") expression = "?"
-				//console.log(expression)
 				weaponDamageWidget.form["expression"].value = expression
             }
         }, 300);

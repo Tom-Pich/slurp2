@@ -11,7 +11,7 @@
 </fieldset>
 
 <script type="module">
-	import { fetchResult } from "/scripts/game-table-utilities";
+	import { fetchResult } from "/scripts/fetch-utilities.js";
 
 	const widget = document.querySelector("#widget-weight-strength-pdv");
 	const weightInput = widget.querySelector("[name=weight]");

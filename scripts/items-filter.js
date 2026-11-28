@@ -1,6 +1,5 @@
 import { qs, qsa } from "./lib/dom-utils.js";
 import { updateDOM } from "./update-dom.js";
-//import { fetchResult } from "./game-table-utilities";
 
 const filterForm = qs("[data-role=filter-form]");
 const displayInputs = qsa("[name=affichage]");
@@ -145,28 +144,3 @@ function keywordMatch(expression, keyword) {
         .replace(/[\u0300-\u036f]/g, "");
     return normalizedExpression.includes(normalizedKeyword);
 }
-
-// lazy load event listener → deported to item-lazy-load.js
-/* function setLazyloadingListeners() {
-    const lazyItems = qsa("[data-details]");
-
-    lazyItems.forEach((item) => {
-        const itemDetail = item.closest("details.liste");
-        itemDetail.addEventListener("click", async (e) => {
-            const descriptionWrapper = e.target.closest("details.liste").querySelector("[data-details]");
-            const id = parseInt(descriptionWrapper.dataset.id);
-            if (descriptionWrapper.dataset.type === "spell") {
-                const spell = await fetchResult("/api/get-spell?id=" + id);
-                descriptionWrapper.innerHTML = spell.fullDescription;
-            }
-            if (descriptionWrapper.dataset.type === "avdesav") {
-                const avdesav = await fetchResult("/api/get-avdesav?id=" + id);
-                descriptionWrapper.innerHTML = avdesav.description;
-            }
-            if (descriptionWrapper.dataset.type === "creature") {
-                const creature = await fetchResult("/api/get-creature?id=" + id);
-                descriptionWrapper.innerHTML = creature.description;
-            }
-        });
-    });
-} */

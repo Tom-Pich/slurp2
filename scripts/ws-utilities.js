@@ -1,7 +1,8 @@
 "use strict";
 
 import { calculate, int } from "./utilities.js";
-import { roll, scoreTester, getLocalisation } from "./dice-utilities.js";
+import { roll, scoreTester } from "./dice-utilities.js";
+import { getLocalisation } from "./fetch-utilities.js";
 
 const isLocal = ["localhost", "127.0.0.1", "site-jdr"].includes(window.location.hostname);
 export const wsURL = isLocal 

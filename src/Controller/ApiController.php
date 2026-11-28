@@ -47,7 +47,6 @@ class ApiController
 			$damages[] = $damage;
 		}
 		$stringified_damages = join("/", $damages);
-		//$stringified_damages = $stringified_damages === "" ? "Code dégâts non valide" : $stringified_damages;
 
 		if ($display_also_1M) {
 			$damages_1M = [];

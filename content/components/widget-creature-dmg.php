@@ -26,10 +26,9 @@
 </div>
 
 <script type="module">
-	import {fetchResult} from "/scripts/game-table-utilities.js"
+	import { fetchResult } from "/scripts/fetch-utilities.js"
 
 	const widget = document.querySelector("#widget-creature-dmg");
-
 	const strengthInput = widget.querySelector("[name=strength]");
 	const weightInput = widget.querySelector("[name=weight]");
 	const estocWrapper = widget.querySelector("[data-role=estoc-dmg-wrapper]")

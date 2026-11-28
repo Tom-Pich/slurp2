@@ -4,47 +4,6 @@ import { showSpinningWheel, hideSpinningWheel } from "./main-utilities.js";
 import { roll, scoreTester } from "./dice-utilities.js";
 import { flushMsg } from "./ws-utilities.js";
 
-// get a damage expression from strength and code
-export async function fetchDamageExpression(strength, code, hands) {
-    if (parseInt(strength) && code) {
-        let weaponCode = "B." + code;
-        let data = new FormData();
-        data.append("for", strength);
-        data.append("notes", weaponCode);
-        data.append("mains", hands);
-        return fetch("/api/weapon-damages", {
-            method: "post",
-            body: data,
-        })
-            .then((response) => response.json())
-            .then((response) => {
-				// supprimer B., T. et P.
-				if (["B.", "T.", "P."].includes(response.data.damages.slice(0, 2))) return response.data.damages.slice(2)
-				return "?"
-            });
-    }
-    return null;
-}
-
-// return the result of the get/post fetch query (url) with the given optionnel FormData (data) as decoded JSON
-export async function fetchResult(url, data = null) {
-    const params = { method: "get" };
-    if (data) {
-        params.method = "post";
-        params.body = data;
-    }
-    return (
-        fetch(url, params)
-            //.then(response => response.text()) // debug
-            //.then(response => console.log(response)) // debug
-            .then((response) => {
-                if (!response.ok) throw new Error(response.status);
-                return response.json();
-            })
-            .then((response) => response.data)
-    );
-}
-
 export class Widget {
     constructor(name, action) {
         this.form = qs(`[data-name=${name}] form`);
