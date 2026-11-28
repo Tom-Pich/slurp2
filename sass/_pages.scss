@@ -1,22 +1,9 @@
 @use "base" as *;
 
 body.basic-page {
-	//main { width: min(100%, var(--content-max-width)); margin-inline: auto; @include flow; }
 	main { @include wrapper; @include flow; }
 	h2 { border-bottom: 1px solid var(--grey-700); padding-bottom: .25em; }
 }
-
-/* body.standard-page {
-	main { display: flex; gap: 1em; flex-wrap: wrap;}
-	aside.left:empty + main { justify-content: center; }
-
-	article { border: 1px solid var(--grey-700); border-radius: 1em; box-shadow: var(--box-shadow); width: var(--col-width);  margin-top: .75em; }
-	article h2 { color: var(--white); font-size: var(--fs-450); margin: -1.25rem 0 1em; padding: .25em; background-color: var(--black); }
-	article h3 { font-size: var(--fs-450) }
-	
-	summary:has(h3) { background-color: var(--grey-900); padding: .5em; --marker-offset-r: .5em; --marker-padding: 1.75em; --marker-offset-t: .5em;}
-	details:has(> summary > h4) { border-block: .5px solid var(--grey-700); padding-block: .25em; }
-} */
 
 body.standard-page {	
 	main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 1em;}
@@ -179,7 +166,6 @@ body.personnage-fiche.v2 {
 	#page-wrapper { gap: var(--gap);}
 	main {
 		column-gap: var(--gap);
-		//column-rule: .5px solid var(--grey-700);
 		div { break-inside: avoid; }
 	}
 	
@@ -197,7 +183,6 @@ body.personnage-fiche.v2 {
 		max-height: unset; padding-inline: .5em; margin-top: .5em;
 		box-shadow: 1px 1px 0 0 #0006;
 		legend { font-size: var(--fs-450) }
-		//legend + :is(p, div, details) { margin-top: -.5em; }
 	}
 
 	#form-equipment {
@@ -210,15 +195,6 @@ body.personnage-fiche.v2 {
 		input[type=text] { padding: 0; border-bottom: unset; }
 	}
 
-}
-
-body.personnage-fiche-v2-essai-1 {
-	main {display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1em; }
-	.character-stats { grid-column: 1/-2; columns: 290px auto; column-gap: .5em; }
-
-	[data-type=throwable-wrapper] {cursor:alias; &:hover { background-color: var(--clr-p-900); }}
-
-	hr { border: 0 ; border-top: .5px solid var(--grey-900); --flow-space: .5em; }
 }
 
 body.personnage-gestion {
@@ -323,14 +299,3 @@ body.wiki {
 	:is(div, p, ul, details).admin { border: .5px solid var(--grey-700); padding: .5em; }
 	ul.admin { padding-left:1.5em; }
 }
-
-/* body.account-page {
-	.option-grid { grid-template-columns: 250px 1fr; column-gap: 2em; @include media { grid-template-columns: 1fr; } }
-	.option-grid:not(:first-child) { border-top: .5px solid var(--grey-700); }
-} */
-
-/* body.writing-scenario {
-	counter-reset: plot-counter;
-	details.plot-type { counter-increment: plot-counter; }
-	details.plot-type > summary::before { content: counter(plot-counter) ". "; }
-} */

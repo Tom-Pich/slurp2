@@ -30,7 +30,7 @@ class ApiController
 		$this->sendResponse();
 	}
 
-	public function getWeaponDamages($for, $notes, $hands = null)
+	public function getWeaponDamages(int $for, string $notes, ?string $hands = null)
 	{
 		$display_also_1M = false;
 		preg_match_all('/[TBP]\.[te]([\+-][0-9]+){0,}/', $notes, $matches);
@@ -47,7 +47,7 @@ class ApiController
 			$damages[] = $damage;
 		}
 		$stringified_damages = join("/", $damages);
-		$stringified_damages = $stringified_damages === "" ? "Code dégâts non valide" : $stringified_damages;
+		//$stringified_damages = $stringified_damages === "" ? "Code dégâts non valide" : $stringified_damages;
 
 		if ($display_also_1M) {
 			$damages_1M = [];

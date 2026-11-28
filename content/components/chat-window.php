@@ -9,7 +9,7 @@ $displayEmojis = $displayEmojis ?? true;
 		<?php if (!$_SESSION["id"]) { ?><div class="ta-center italic">Vous n’êtes pas connecté</div><?php } ?>
 	</div>
 
-	<button id="chat-help-dialog-btn" class="ff-far btn-primary btn-square" data-role="open-dialog" data-dialog-name="chat-help" title="mode d’emploi du chat">
+	<button id="chat-help-dialog-btn" class="ff-far btn-primary btn-square fs-200" data-role="open-dialog" data-dialog-name="chat-help" title="mode d’emploi du chat">
 		&#xf059;
 	</button>
 

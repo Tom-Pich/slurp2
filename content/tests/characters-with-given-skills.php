@@ -1,6 +1,8 @@
 <?php
 
-global $bdd;
+use App\Repository\AbstractRepository;
+
+$bdd = AbstractRepository::getConnection();
 
 $sql = <<<'SQL'
 SELECT id, Nom FROM persos

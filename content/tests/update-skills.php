@@ -1,11 +1,12 @@
 <?php
 
+use App\Repository\AbstractRepository;
+
 // 🖐️ ATTENTION : modifie les person en base de données.
 // À n’utiliser qu’en cas de changement de règles sur les compétences
 
 // Active les exceptions PDO pour intercepter les erreurs
-//global $bdd;
-$bdd->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
+$bdd = AbstractRepository::getConnection();
 
 try {
     $bdd->beginTransaction();

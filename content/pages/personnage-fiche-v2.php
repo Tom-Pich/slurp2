@@ -499,7 +499,7 @@ else $group_size = "big";
 <?php } ?>
 
 <!-- Background -->
-<?php if (!empty($character->background) && !$compact): ?>
+<?php if (!empty($character->background)): ?>
 	<fieldset>
 		<details>
 			<summary class="ff-accent fs-450 fw-700">Background</summary>

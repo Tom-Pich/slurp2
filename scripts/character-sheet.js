@@ -2,7 +2,7 @@ import { qs, qsa, ce } from "./lib/dom-utils.js";
 import { calculate, int, trimModifier, explicitSign } from "./utilities.js";
 import { wsURL, Message } from "./ws-utilities.js";
 import { updateDOM } from "./update-dom.js";
-import { roll, scoreTester } from "./game-table-utilities.js";
+import { roll, scoreTester } from "./dice-utilities.js";
 import { showAlert } from "./lib/alert.js";
 
 const sessionId = qs("#ws-data").dataset.sessionId;

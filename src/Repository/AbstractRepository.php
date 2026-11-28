@@ -4,12 +4,17 @@ namespace App\Repository;
 
 abstract class AbstractRepository
 {
+	private static ?\PDO $pdo = null;
 	public \PDO $db;
+
+	 public static function getConnection(): \PDO
+    {
+        return self::$pdo ??= new \PDO("mysql:host=" . DB_HOST . "; dbname=" . DB_NAME . "; charset=utf8", DB_USER, DB_PASSWORD);
+    }
 
 	public function __construct()
 	{
-		global $bdd;
-		$this->db = $bdd;
+		 $this->db = self::getConnection();
 	}
 
 	public function beginTransaction(): void

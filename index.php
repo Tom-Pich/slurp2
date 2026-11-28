@@ -29,7 +29,10 @@ use App\Repository\UserRepository;
 (new DotEnv(__DIR__ . '/.env'))->load();
 require_once "config.php";
 
-$bdd = new \PDO("mysql:host=" . DB_HOST . "; dbname=" . DB_NAME . "; charset=utf8", DB_USER, DB_PASSWORD);
+//ini_set("session.gc_maxlifetime", SESSION_DURATION);
+//session_set_cookie_params(['lifetime' => SESSION_DURATION, 'httponly' => true, 'secure' => IS_ONLINE, 'samesite' => 'Lax']);
+
+// $bdd = new \PDO("mysql:host=" . DB_HOST . "; dbname=" . DB_NAME . "; charset=utf8", DB_USER, DB_PASSWORD);
 
 // ––– Sessions –––––––––––––––––––––––––––––––––––––––––––––––––––––––––
 session_start();

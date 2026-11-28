@@ -1,5 +1,6 @@
 import { qs, qsa, ce } from "./lib/dom-utils.js";
-import { Widget, Opponents, Scores, roll, scoreTester, fetchDamageExpression, getLocalisation, fetchResult } from "./game-table-utilities.js";
+import { roll, scoreTester, getLocalisation } from "./dice-utilities.js";
+import { Widget, Opponents, Scores, fetchDamageExpression, fetchResult } from "./game-table-utilities.js";
 import { int } from "./utilities.js";
 
 // reset older version of localStorage
