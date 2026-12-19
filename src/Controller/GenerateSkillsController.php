@@ -53,6 +53,6 @@ class GenerateSkillsController extends AbstractGenerateController
 		file_put_contents($this->outputPath, $md);
 
 		$catCount = count($categories);
-		echo "<p style='font-family:sans-serif; padding:2rem'>✅ Fichier <code>scenarii/ressources-ia/{$this->outputFile}</code> généré avec succès.<br>{$catCount} catégories · {$skillCount} compétences.</p>";
+		echo "<p style='font-family:sans-serif; padding:2rem'>✅ Fichier <code>ressources-ia/{$this->outputFile}</code> généré avec succès.<br>{$catCount} catégories · {$skillCount} compétences.</p>";
 	}
 }

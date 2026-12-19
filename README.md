@@ -4,7 +4,7 @@ Ce projet contient le code source de mon application permettant de faire des par
 
 Ce site contient :
 - Toutes les règles de SLURP.
-- Une table de jeu, comportant des widgets d’assistance et un système de _chat_ en websocket (le serveur de chat n’est pas inclus ici).
+- Une table de jeu, comportant des widgets d’assistance et un système de _chat_ en websocket (dossier jdr/chat).
 - Un système de gestion des personnages.
 - Une partie réservée aux MJ leur permettant de gérer leurs parties.
 - Une partie administration qui m’est exclusivement réservée.
