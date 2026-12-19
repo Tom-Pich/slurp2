@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "ip": "^1.1.5",
+    "websocket": "^1.0.34"
+  }
+}

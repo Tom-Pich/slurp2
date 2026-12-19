@@ -10,12 +10,17 @@ $body_class .=  $page->displayStyle !== "normal" ? (" " . $page->displayStyle) :
 ?>
 
 <!DOCTYPE html>
-<html lang="fr" data-preset="<?= $page->displayMode ?>" data-mode="<?= $page->displayMode ?>" data-theme=<?= $page->displayTheme ?>>
+<html lang="fr" data-preset="<?= $page->displayMode ?>" data-mode="<?= $page->displayMode ?>" data-theme="<?= $page->displayTheme ?>">
 <head>
 	<meta charset="utf-8">
 	<meta name="google-site-verification" content="Yap48CUfjcjJnXZufVRoH0B0KB5-_UXQArZJiRkn_Qs">
 	<meta name="viewport" content="initial-scale=1.0, user-scalable=yes">
 	<meta name="description" content="<?= $page->description ?>">
+	 <script>
+        // résolution immédiate du mode "auto" pour éviter un flash au chargement (cf. applyColorScheme)
+        const html = document.documentElement;
+        if (html.dataset.preset === "auto") html.dataset.mode = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    </script>
 	<link rel="stylesheet" href="/styles.min.css?v=<?= VERSION ?>">
 
 	<link rel="shortcut icon" href="/assets/img/favicon.ico">

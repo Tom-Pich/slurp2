@@ -1,0 +1,24 @@
+body.personnage-fiche.compact {
+	.portraits-wrapper {
+		grid-template-columns: repeat(4, 1fr);
+		.character-portrait { grid-column: unset; grid-row: unset; }
+	}
+
+	.hidden-if-compact { display: none !important; }
+}
+
+:root[data-theme=medieval] {
+	--page-bg: url("/assets/img/bg-character-medieval-light.webp");
+
+	&[data-mode=dark] { --page-bg: url("/assets/img/bg-character-medieval-dark.webp"); }
+
+	body.personnage-fiche {
+		#page-wrapper::before {
+			content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100lvh;
+			background: var(--page-bg) center / cover no-repeat;
+			z-index: -1; pointer-events: none;
+		}
+	}
+
+}
+

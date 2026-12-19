@@ -133,8 +133,8 @@ return $pages_data = [
 	"personnage-fiche" => [
 		"title" => "", // nom du perso
 		"description" => "",
-		"file" => CHARACTER_SHEET_VERSION === 2 ? "personnage-fiche-v2" : "personnage-fiche",
-		"body-class" => "personnage-fiche" . (CHARACTER_SHEET_VERSION === 2 ? " v2" : ""),
+		"file" => "personnage-fiche-v" . CHARACTER_SHEET_VERSION,
+		"body-class" => "personnage-fiche v" . CHARACTER_SHEET_VERSION,
 		"aside-right" => "chat-window",
 	],
 	"personnage-gestion" => [

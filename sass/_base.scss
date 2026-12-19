@@ -4,6 +4,7 @@
 // .clr-primary-500 → .clr-p-500 + .bg-primary-500, .bg-primary-900, .border-primary-500
 //.grid > * { min-width: 0; }
 // !important sur fw fs et les classes de couleurs
+// data-mode dark/light implémenté via color-scheme + light-dark()
 
 // à creuser ?
 // textarea: field-sizing: content + min-height: 3lh
@@ -14,15 +15,18 @@ $brp-m: 768px !default;
 $brp-s: 480px !default;
 $brp-nav: 768px !default;
 
-$size-values: (½: .5em, 1: 1em, 2: 2em);  // alt + : 172 → ¼ ; 171 → ½ ; 243 → ¾ 
+$size-values: (½: .5em, 1: 1em, 2: 2em); 
 $dynamic-size-values: ( "½-1": var(--ds-½-1), "1-2": var(--ds-1-2), "3-5": var(--ds-3-5) );
 
+// margin, padding and gaps
 @mixin sizes($attr, $important: false) { @each $size, $value in $size-values {
 	&-#{$size} { @if $important {#{$attr}: $value !important;} @else {#{$attr}: $value;} }
-}} // margin, padding and gaps
+}} 
 @mixin dynamic-sizes($attr, $important: false) { @each $size, $value in $dynamic-size-values {
 	&-#{$size} { @if $important {#{$attr}: $value !important;} @else {#{$attr}: $value;} }
-}} // margin, padding and gaps
+}}
+
+// font size eand weight
 @mixin fw-scale() { @each $step in (400, 700) { &-#{$step} {font-weight: #{$step} !important} }}
 @mixin fs-scale() { @each $step in (300, 400, 450, 500, 600, 700, 800, 900, 1000) { &-#{$step} { font-size: var(--fs-#{$step}) !important} }}
 
@@ -48,21 +52,21 @@ $dynamic-size-values: ( "½-1": var(--ds-½-1), "1-2": var(--ds-1-2), "3-5": var
 	--ds-1-5: clamp(1rem, -1.51rem + 7.44vw, 5rem);
 	--ds-3-5: clamp(3rem, 1.74rem + 3.72vw, 5rem);
 
-	// colors
-	--clr-p-500: hsl(125, 71%, 23%);
-	--clr-p-900: hsl(125, 63%, 92%);
+	 // colors
+    --clr-p-500: hsl(125, 71%, 23%);
+    --clr-p-900: hsl(125, 63%, 92%);
 
-	--clr-valid: green;
-	--clr-warning: orange;
-	--clr-invalid: firebrick;
+    --clr-valid: green;
+    --clr-warning: orange;
+    --clr-invalid: light-dark(firebrick, rgb(255, 135, 135));
 
-	--black: hsl(0 0% 0%);
-	--grey-200: hsl(0 0% 20%);
-	--grey-300: hsl(0 0% 30%);
-	--grey-500: hsl(0 0% 50%);
-	--grey-700: hsl(0 0% 70%);
-	--grey-900: hsl(0, 0%, 90%);
-	--white: hsl(0 0% 100%);
+    --black: light-dark(black, white);
+    --grey-200: light-dark(hsl(0 0% 20%), hsl(0 0% 80%));
+    --grey-300: light-dark(hsl(0 0% 30%), hsl(0 0% 70%));
+    --grey-500: hsl(0 0% 50%);
+    --grey-700: light-dark(hsl(0 0% 70%), hsl(0 0% 30%));
+    --grey-900: light-dark(hsl(0 0% 90%), hsl(0 0% 20%));
+    --white: light-dark(white, black);
 
 	// shadows
 	--box-shadow: 0 10px 15px -3px hsla(0, 0%, 0%, 0.1), 0 4px 6px -4px hsla(0, 0%, 0%, 0.1);
@@ -81,9 +85,12 @@ $dynamic-size-values: ( "½-1": var(--ds-½-1), "1-2": var(--ds-1-2), "3-5": var
 	--fs-1000: clamp(2.38rem, 1.35rem + 3.02vw, 4rem);
 }
 
+// color scheme: follows data-mode (light | dark), falls back to the OS preference otherwise
+:root[data-mode=light] { color-scheme: light; }
+:root[data-mode=dark] { color-scheme: dark; }
+
 // Reset
 *, *::after, *::before {margin: 0; box-sizing: border-box; font-size: inherit; }
-html {color-scheme: dark light;}
 :has(:target){ scroll-behavior: smooth; scroll-padding-top: 10em; }
 body {font-family: var(--ff-base); color: var(--grey-200); font-size: var(--fs-400); line-height: 1.5; background-color: var(--white);}
 h1, h2, h3, h4, h5, h6 {font-family: var(--ff-accent); line-height: 1.1; text-wrap: balance; letter-spacing: -.02em;}
@@ -94,7 +101,7 @@ h4 {font-size: var(--fs-600);}
 h5 {font-size: var(--fs-500);}
 h6 {font-size: var(--fs-450);}
 p { --flow-space: .5em; text-wrap: pretty;}
-a {transition: all .2s; color: var(--clr-p-500)}
+a {transition: color .2s; color: var(--clr-p-500)}
 a:hover {color: var(--clr-p-500)}
 img, picture, svg, video, iframe {display: block; max-width: 100%;}
 img {font-style: italic; height: auto;}
@@ -120,8 +127,8 @@ details {
 
 body:has(dialog[open]) { overflow: hidden;}
 dialog {
-	/* position: fixed; */ top: 50%; left: 50%; transform: translateX(-50%) translateY(-50%); width: clamp(300px, 35vw, 500px);
-	border: 1px solid currentColor; padding: 2em 1em 1em 1em; /* z-index: 2; */
+	top: 50%; left: 50%; transform: translateX(-50%) translateY(-50%); width: clamp(300px, 35vw, 500px);
+	border: 1px solid currentColor; padding: 2em 1em 1em 1em;
 	&::backdrop { backdrop-filter: blur(5px);}
 	button[data-role=close-modal]:first-of-type { border: none; padding: 0; position: absolute; top: .5em; right: .75em; }
 	@include media { top: 5vh; transform: translateX(-50%); }
@@ -142,7 +149,8 @@ button, input[type=submit], .btn {
 	&:hover {
 		background: var(--btn-clr-hover, var(--text-clr, transparent));
 		color: var(--text-clr-hover, var(--btn-clr, currentColor));
-		border: 1px solid var(--border-clr-hover, var(--text-clr-hover, currentColor));}
+		border: 1px solid var(--border-clr-hover, var(--text-clr-hover, currentColor));
+	}
 }
 .btn-primary { --btn-clr: var(--clr-p-500); --text-clr: var(--white); }
 input, select, textarea { padding: .5em 1em; color: currentColor; border: 1px solid currentColor; background-color: var(--white); min-width: 0; font-family: inherit;}
@@ -271,8 +279,9 @@ img:is(.aspect-photo, .aspect-square, .aspect-video) { object-fit: cover; }
 
 // inline SVG icon – don’t forget aria-hidden="true" on the SVG
 svg.inline-svg-icon { display: inline-block; height: 1em; fill: currentColor; position: relative; vertical-align: middle; bottom: var(--shift, .1em)}
+
+// inline SVG as first element of <li>
 ul.inline-svg-bullet {
-	// inline SVG as first element of <li>
 	list-style-type: none;
 	li { position: relative; }
 	li svg:first-of-type { display: inline-block; position: absolute; left: -1.5em; top: 0.25em; height: 1em; fill:var(--bullet-clr, currentColor); }

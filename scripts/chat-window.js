@@ -1,5 +1,5 @@
 import { qs, qsa, ce } from "./lib/dom-utils.js";
-import { wsURL, Message, flushMsg } from "./ws-utilities.js";
+import { Message, flushMsg, createSocket } from "./ws-utilities.js";
 
 // ––– Websocket Chat Client ––––––––––––––––––––––––
 const chatEntry = qs("#chat-input-wrapper");
@@ -14,7 +14,6 @@ const inputEntry = qs("#msg-input");
 //const useNotif = qs("#chat-container").dataset.sound === "1";
 let useNotif = false;
 
-const ws = new WebSocket(wsURL);
 
 // Une seule instance du chat (tous onglets confondus) détient le verrou et joue les sons.
 // Si elle se ferme, le navigateur donne le verrou à la suivante.
@@ -27,6 +26,18 @@ if (navigator.locks) {
     useNotif = true; // contexte non sécurisé / navigateur ancien : pas de coordination possible
 }
 
+let users = {};
+let lastSender = 0;
+let lastMessageTime = 0;
+let lastRecipients = "[]"; // in JSON, to compare with message.recipients
+let lastDisplayedId = 0; // id serveur du dernier message affiché (évite les doublons à la reconnexion)
+
+const ws = createSocket({
+    // reconnexion : le serveur ne joue pas le son d'arrivée et renvoie l'historique (dédoublonné ici)
+    onOpen: (isReconnect) => ws.send(new Message(id, key, "chat-init", login, [], isReconnect ? "reconnect" : null)),
+    onMessage: handleMessage,
+});
+
 // make the necessary data for flushMsg available outside of the module scope
 window.chat = {
     ws: ws,
@@ -35,18 +46,7 @@ window.chat = {
     inputEntry: inputEntry,
 };
 
-let users = {};
-let lastSender = 0;
-let lastMessageTime = 0;
-let lastRecipients = "[]"; // in JSON, to compare with message.recipients
-
-ws.onopen = () => {
-    let initMessage = new Message(id, key, "chat-init", login);
-    ws.send(initMessage.stringify());
-};
-
-ws.onmessage = (rawMessage) => {
-    const message = JSON.parse(rawMessage.data);
+function handleMessage(message) {
     //console.log(message);
 
     // create user list and display it in the tchat
@@ -57,7 +57,7 @@ ws.onmessage = (rawMessage) => {
             if (user.isConnected) userList.push(`${user.login} (${id})`); // filling userList
         });
         usersWrapper.innerText = userList.join(", "); // display userList
-        if (message.isDeconnection === undefined && useNotif) {
+        if (message.label === "user-joined" && useNotif) {
             let notif = new Audio("/assets/notifs/user-log.mp3");
             notif.play();
         }
@@ -65,6 +65,10 @@ ws.onmessage = (rawMessage) => {
 
     // handle new message in tchat
     if (message.type === "chat-message" || message.type === "chat-roll") {
+        if (message.id !== undefined) {
+            if (message.id <= lastDisplayedId) return; // déjà affiché
+            lastDisplayedId = message.id;
+        }
         const jsonRecipients = JSON.stringify(message.recipients);
 
         const p = ce("div", ["chat-message-wrapper"]);
@@ -80,7 +84,7 @@ ws.onmessage = (rawMessage) => {
 
         // building message "header"
         if (message.sender !== id) {
-            messageRef.innerText = users[message.sender].login;
+            messageRef.innerText = users[message.sender]?.login ?? "?";
         }
         if (message.recipients.length && message.sender === id) {
             const recipientLogins = [];
@@ -126,7 +130,7 @@ ws.onmessage = (rawMessage) => {
         lastMessageTime = message.timestamp;
         lastRecipients = jsonRecipients;
     }
-};
+}
 
 // "Enter" event in message input
 inputEntry.addEventListener("keydown", function (e) {

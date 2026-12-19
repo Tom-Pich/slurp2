@@ -96,7 +96,7 @@ elseif ($_GET["req"] === "creature") {
 	if ($creature) $file = "editor-creature.php";
 }
 
-if (!$file) echo "<div class='mt-5 fs-500 ta-center'>La ressource demandée n’existe pas&nbsp;!</div>";
+if (!$file) echo "<div class='mt-5 fs-500 ta-center'>La ressource demandée n’existe pas !</div>";
 else include "content/components/" . $file;
 ?>
 
@@ -118,9 +118,37 @@ else include "content/components/" . $file;
 				}
 			},
 			content_css: "/styles.min.css",
-			content_style: "#tinymce { outline: none } #tinymce.p-1::before { left: 1em}",
+			content_style: "#tinymce { outline: none; display: block; } #tinymce.p-1::before { left: 1em}",
 			body_class: "flow p-1",
-			branding: false
+			branding: false,
+			setup: (editor) => {
+				// TinyMCE remplace toute espace insécable située entre deux caractères par une espace normale (événement "input").
+				// Pendant l’édition, les insécables voulues sont donc remplacées par un marqueur (U+2007, espace numérique insécable), reconverti en U+00A0 à l’enregistrement.
+				const NBSP = " ";
+				const MARK = " ";
+
+				// Chargement : insécables existantes → marqueur
+				editor.on("BeforeSetContent", (e) => {
+					if (!e.selection && typeof e.content === "string") e.content = e.content.replaceAll("&nbsp;", MARK).replaceAll(NBSP, MARK);
+				});
+
+				// Saisie (Maj + Espace) : insécable → marqueur, avant la normalisation de TinyMCE (handler placé en tête)
+				editor.on("input", (e) => {
+					if (e.inputType !== "insertText" || e.data !== NBSP) return;
+					const rng = editor.selection.getRng();
+					const node = rng.startContainer;
+					const offset = rng.startOffset;
+					if (node.nodeType === Node.TEXT_NODE && node.data[offset - 1] === NBSP) {
+						node.replaceData(offset - 1, 1, MARK);
+						editor.selection.setCursorLocation(node, offset);
+					}
+				}, true);
+
+				// Enregistrement : marqueur → insécable
+				editor.on("GetContent", (e) => {
+					if (typeof e.content === "string") e.content = e.content.replaceAll(MARK, NBSP);
+				});
+			}
 		});
 	</script>
 <?php endif ?>

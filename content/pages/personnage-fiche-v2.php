@@ -10,6 +10,10 @@ $attributes_names = ["For", "Dex", "Int", "San", "Per", "Vol"];
 $pdx_names = ["PdV", "PdF", "PdM", "PdE"];
 $compact = $page->displayStyle === "compact";
 
+// chat window parameters
+// $playNotif = false;
+// $displayEmojis = false;
+
 // modifies text color if score has changed due to character state
 function color_modifier(int|float $original_score, int|float $actual_score)
 {
@@ -22,7 +26,6 @@ function color_modifier(int|float $original_score, int|float $actual_score)
 <div id="ws-data" hidden data-session-id="<?= $_SESSION["id"] ?>" data-ws-key="<?= WS_KEY ?>"></div>
 
 <!-- Nom + accès éditeur -->
-<!-- class="flex-s gap-½ jc-space-between ai-center border clr-white" style="padding: .25em; background-color: black;" -->
 <div id="name-wrapper">
 	<span id="character-name" data-id="<?= $character->id ?>" data-gm="<?= $character->id_gm ?>">
 		<?= $character->name ?>
@@ -36,12 +39,9 @@ function color_modifier(int|float $original_score, int|float $actual_score)
 </div>
 
 <!-- Description -->
-<!-- <div class="mt-1"> -->
-<!-- <p class="hx">Description</p> -->
 <fieldset>
 	<p><?= nl2br($character->description) ?></p>
 </fieldset>
-<!-- </div> -->
 
 <!-- Caractéristiques -->
 <fieldset>
@@ -172,9 +172,10 @@ function color_modifier(int|float $original_score, int|float $actual_score)
 
 <!-- Portraits -->
 <?php
-if (count($character->group_members) === 0) $group_size = "none";
-elseif (count($character->group_members) <= 2) $group_size = "small";
-elseif (count($character->group_members) <= 4) $group_size = "medium";
+$members_nb = count($character->group_members);
+if ($members_nb === 0) $group_size = "none";
+elseif ($members_nb <= 2) $group_size = "small";
+elseif ($members_nb <= 4) $group_size = "medium";
 else $group_size = "big";
 ?>
 
@@ -443,7 +444,7 @@ else $group_size = "big";
 						<summary class="grid ai-center">
 							<div class="ff-fas fs-300" draggable="true" data-role="item-grip">&#xf58e;</div>
 							<input name="objet[<?= $item->id ?>][Nom]" type="text" value="<?= $item->name ?>" placeholder="Nouvel objet" <?= $item->isContainer ? "class=\"fw-600\"" : "" ?>>
-							<input name="objet[<?= $item->id ?>][Poids]" title="poids" type="text" value="<?= $item->weight ?>" class="ta-right watched <?= $item->isContainer ? "clr-grey-700" : "" ?>" required placeholder="Pds">
+							<input name="objet[<?= $item->id ?>][Poids]" title="poids" type="text" value="<?= $item->weight ?>" class="ta-right <?= $item->isContainer ? "clr-grey-700" : "" ?>" required placeholder="Pds"><!-- watched -->
 						</summary>
 						<div class="grid">
 							<input name="objet[<?= $item->id ?>][Notes]" type="text" value="<?= $item->notes ?>" placeholder="Notes" data-role="item-notes">
@@ -507,13 +508,7 @@ else $group_size = "big";
 		</details>
 	</fieldset>
 <?php endif; ?>
-<!-- </fieldset> -->
 
-<?php
-// chat window parameters
-//$playNotif = false;
-//$displayEmojis = false;
-?>
 
 <!-- Modal pour les jets -->
 <dialog data-type="character-sheet-roll" class="ta-center" data-morphdom="ignore">

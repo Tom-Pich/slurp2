@@ -20,9 +20,9 @@ $displayEmojis = $displayEmojis ?? true;
 	<div id="chat-input-wrapper" data-id="<?= $_SESSION["id"] ?>" data-login="<?= $_SESSION["login"] ?>" data-key="<?= $_SESSION["id"] ? WS_KEY : "0" ?>">
 
 		<?php if ($displayEmojis): ?>
-			<div class="flex-s fl-wrap gap-¼ jc-center desktop" data-role="emojis-wrapper">
+			<div class="flex-s fl-wrap gap-¼ jc-center fs-450" data-role="emojis-wrapper">
 				<?php
-				$emojis = ["😊", "😁", "😄", "😅", "😉", "😎", "😏", "😐", "😑", "😕", "😔", "😇", "😘", "😜", "😮", "🙄", "😱", "😈", "🃏", "🖕", "💩"];
+				$emojis = ["👍", "😊", "😁", "😄", "😅", "😉", "😎", "😏", "😑", "😕", /* "😔", */ "😇", "😘", "😜", "😮", "🙄", "😱", "😈", "🃏", "🖕", "💩"];
 				foreach ($emojis as $emoji):
 				?>
 				<button data-role="emoji-button" class="nude"><?= $emoji ?></button>

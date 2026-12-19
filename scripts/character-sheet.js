@@ -1,6 +1,6 @@
 import { qs, qsa, ce } from "./lib/dom-utils.js";
 import { calculate, int, trimModifier, explicitSign } from "./utilities.js";
-import { wsURL, Message } from "./ws-utilities.js";
+import { Message, createSocket } from "./ws-utilities.js";
 import { updateDOM } from "./update-dom.js";
 import { roll, scoreTester } from "./dice-utilities.js";
 import { fetchWeaponDamages } from "./fetch-utilities.js";
@@ -16,15 +16,13 @@ const membersWrapper = qs("[data-role=members-wrapper]"); // group members
 let newObjectNumber = 0;
 
 // ––– Web Socket character ping sender –––
-const ws = new WebSocket(wsURL);
-ws.onopen = () => {}; // nothing to do
-
-ws.onmessage = (rawMessage) => {
-    const message = JSON.parse(rawMessage.data);
-    if (message.type === "character-ping" && [0, characterId].includes(message.content)) {
-        refreshCharacterIfIdle();
-    }
-};
+const ws = createSocket({
+    onMessage: (message) => {
+        if (message.type === "character-ping" && [0, characterId].includes(message.content)) {
+            refreshCharacterIfIdle();
+        }
+    },
+});
 
 // on page load update sheet state
 containerOpenCloseStateManager();
@@ -519,7 +517,7 @@ testDialogBtn.addEventListener("click", (e) => {
     const recipients = isSecretTest ? [gmId] : [];
     if (Number.isInteger(effectiveScore)) {
         const message = new Message(sessionId, wsKey, "chat-roll", messageContent, recipients, outcome.symbol);
-        ws.send(message.stringify());
+        if (!ws.send(message)) return showAlert("Connexion au chat en cours de rétablissement…", "invalid");
         testDialog.close();
     }
 });

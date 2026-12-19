@@ -13,13 +13,12 @@ applyColorScheme();
 const channel = new BroadcastChannel("display-options");
 const html = document.documentElement;
 channel.onmessage = (event) => {
-    if (event.data.option === "mode" && html.dataset.preset !== event.data.value) {
-        html.dataset.preset = event.data.value;
-        html.dataset.mode = event.data.value;
-        applyColorScheme();
-    } else if (event.data.option === "style") {
-        event.data.value === "compact" ? document.body.classList.add("compact") : document.body.classList.remove("compact");
-    } else if (event.data.option === "theme") {
-        document.documentElement.dataset.theme = event.data.value;
-    }
+	if (event.data.option === "mode") {
+		html.dataset.preset = event.data.value;
+		applyColorScheme();
+	} else if (event.data.option === "style") {
+		event.data.value === "compact" ? document.body.classList.add("compact") : document.body.classList.remove("compact");
+	} else if (event.data.option === "theme") {
+		document.documentElement.dataset.theme = event.data.value;
+	}
 };

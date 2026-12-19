@@ -1,6 +1,6 @@
 import { qs, qsa, ce } from "./lib/dom-utils.js";
 import { updateDOM } from "./update-dom.js";
-import { wsURL, Message } from "./ws-utilities.js";
+import { Message, createSocket } from "./ws-utilities.js";
 import { activateDialogs, showSpinningWheel, hideSpinningWheel } from "./main-utilities.js";
 
 const form = qs("#noyau");
@@ -10,12 +10,7 @@ const characterId = qs("[name=id]").value;
 const saveBtn = qs("[type=submit]");
 
 // Web Socket character ping sender
-const ws = new WebSocket(wsURL);
-ws.onopen = () => {}; // nothing to do (yet)
-ws.onmessage = (rawMessage) => {
-    const message = JSON.parse(rawMessage.data);
-    console.log(message);
-};
+const ws = createSocket();
 
 // Portrait select confirmation
 const addPortrait = qs("[data-role=add-portrait]");

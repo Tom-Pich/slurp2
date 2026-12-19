@@ -8,13 +8,11 @@
 :root{
 	--ff-base: 'Open Sans', 'Noto Color Emoji', 'sans-serif';
 	--ff-accent: 'Rubik', 'sans-serif';
-	//--col-width: 400px; //370px
 	--col-width: clamp(21.9rem, 6.25rem + 20.8vw, 25rem);
-	//@include media($brp-l) { --col-width: 350px; }
 	@include media { --col-width: 100%; }
 
-	--clr-p-500: hsl(208, 60%, 40%);
-	--clr-p-900: hsl(208, 40%, 80%);
+	--clr-p-500: light-dark(hsl(208, 60%, 40%), hsl(208, 60%, 60%));
+    --clr-p-900: light-dark(hsl(208, 40%, 80%), hsl(208, 40%, 30%));
 	--clr-s-500: hsl(140, 40%, 30%);
 	--clr-t-500: hsl(39, 90%, 40%);
 
@@ -33,6 +31,7 @@ aside, section, article { @include flow; }
 #page-wrapper {
 	display: grid; padding: 1em; gap: 1em;
 	grid-template-columns: var(--col-width) 1fr var(--col-width);
+	position: relative; //isolation: isolate; // Pour image de background fixe (fiche de perso)
 	@include media ($brp-l) { grid-template-columns: var(--col-width) 1fr; }
 	@include media { grid-template-columns: 1fr;}
 	&:has(aside.left:empty) { @include media-min {grid-template-columns: 1fr var(--col-width);} }
@@ -83,7 +82,9 @@ dialog:has(button:first-child) { > :nth-child(2) { margin-top: 0; padding-right:
 
 // forms & buttons
 input, select, textarea { padding: .25em; border: 1px solid var(--grey-700) }
-.btn-secondary { --btn-clr: var(--clr-s-500); --text-clr: var(--white); }
+.btn-primary { --text-clr: white; }
+.btn-secondary { --btn-clr: var(--clr-s-500); --text-clr: white; }
+
 .btn-square { width: 1.75em; aspect-ratio: 1; display: grid; place-content: center; line-height: 0; padding: 0; }
 .nude { padding: 0; border: none; }
 .nude:hover {transform: scale(1.05); border: none;}
@@ -155,9 +156,9 @@ fieldset {
 	&.flow { > :nth-child(2) {margin-top: 0;} }
 
 	&.widget {
-		background-color: rgb(255, 250, 244);
-		legend { font-size: var(--fs-400) }
-	}
+        background-color: light-dark(rgb(255, 250, 244), hsl(32, 34%, 15%));
+        legend { font-size: var(--fs-400) }
+    }
 }
 
 .alert {

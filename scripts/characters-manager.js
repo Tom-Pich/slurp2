@@ -1,6 +1,6 @@
 import { qs, qsa } from "./lib/dom-utils.js";
 import { calculate, int } from "./utilities.js";
-import { wsURL, Message } from "./ws-utilities.js";
+import { Message, createSocket } from "./ws-utilities.js";
 import { updateDOM } from "./update-dom.js";
 import { fetchResult } from "./fetch-utilities.js";
 import { showSpinningWheel, hideSpinningWheel } from "./main-utilities.js";
@@ -10,19 +10,17 @@ const wsKey = qs("#ws-data").dataset.wsKey;
 const groupWrappers = qsa("[data-group]");
 
 // Web Socket character ping sender
-const ws = new WebSocket(wsURL);
-ws.onopen = () => {}; // nothing to do (yet)
-ws.onmessage = (rawMessage) => {
-    const message = JSON.parse(rawMessage.data);
-    //console.log(message);
-    if (message.type === "character-ping") {
-        fetch("gestionnaire-mj")
-            .then((response) => response.text())
-            .then((response) => {
-                updateDOM(`#state-form-character-${message.content}`, response).then(() => getCharacterDetails(parseInt(message.content)));
-            });
-    }
-};
+const ws = createSocket({
+    onMessage: (message) => {
+        if (message.type === "character-ping") {
+            fetch("gestionnaire-mj")
+                .then((response) => response.text())
+                .then((response) => {
+                    updateDOM(`#state-form-character-${message.content}`, response).then(() => getCharacterDetails(parseInt(message.content)));
+                });
+        }
+    },
+});
 
 // Orphan items form
 const itemsForm = qs("#items-form");

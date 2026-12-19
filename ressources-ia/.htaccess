@@ -1,0 +1,8 @@
+# Autorise les .md spécifiquement dans ce dossier
+<FilesMatch "\.md$">
+    Require all granted
+</FilesMatch>
+
+# Servir en text/plain UTF-8 pour lisibilité directe par les navigateurs/bots
+AddType text/plain .md
+AddCharset UTF-8 .md
