@@ -1,7 +1,16 @@
 <style>
-	body {counter-reset: plot-counter;}
-	details.plot-type { counter-increment: plot-counter; }
-	details.plot-type > summary::before { content: counter(plot-counter) ". "; }
+	body {
+		counter-reset: plot-counter;
+	}
+
+	details.plot-type {
+		counter-increment: plot-counter;
+	}
+
+	details.plot-type>summary {
+		h5 { font-weight: 400; }
+		h5::before {content: counter(plot-counter) ". ";}
+	}
 </style>
 
 <p class="intro">Ceci est une version mise à jour (31-10-2026) de <a href="https://ptgptb.fr/ecrire-un-scenario" target="_blank">mon article</a> sur ptgptb.fr.</p>
@@ -10,20 +19,16 @@
 <article>
 	<h2>Incubez sans succomber</h2>
 
-	<p><!-- Ceci est une version mise à jour (31-10-2026) de <a href="https://ptgptb.fr/ecrire-un-scenario" target="_blank">mon article</a> sur ptgptb.fr. --><!--  Il s’agit d’un guide méthodologique pour rédiger un scénario. --> Avant de noter quoi que ce soit pour votre scénario, commencez par les étapes ci-dessous…</p>
+	<p>Avant de noter quoi que ce soit pour votre scénario, commencez par les étapes ci-dessous…</p>
 
 	<!-- Style, durée et difficulté -->
 	<details>
 		<summary>
-			<h3>Style, durée et difficulté</h3>
+			<h3>Style, durée et public</h3>
 		</summary>
 
-		<!-- <p>Première étape : avoir une idée du style de scénario que vous allez écrire, de sa durée, de sa difficulté… Et cela dépend de vos joueurs.</p> -->
-
-		<!-- <p>Réflechissez à chacun des points ci-dessous. Rien ne vous oblige à prendre une décision tout de suite, mais les avoir en tête va vous permettre de clarifier et canaliser vos idées pour la suite.</p> -->
-
 		<h4>Style du scénario</h4>
-		<!-- <p>D’après Gary Gygax , il existe 4 styles de scénarios.</p> -->
+
 		<ul class="pl-1">
 			<li><b>Action :</b> combats et poursuites.</li>
 			<li><b>Aventure :</b> explorations et organisation de ces explorations.</li>
@@ -32,13 +37,10 @@
 		</ul>
 
 		<h4>Durée</h4>
-		<p>One-shot d’une ou deux séances ? Début d’une campagne potentielle ? Long métrage de plusieurs séances ou élément d’une campagne sans fin ?<!--  Ce choix dictera le nombre et la complexité des idées à conserver pour élaborer votre scénario. --></p>
+		<p>One-shot d’une ou deux séances ? Début d’une campagne potentielle ? Long métrage de plusieurs séances ou élément d’une campagne sans fin ?</p>
 
-		<h4>Difficulté</h4>
+		<h4>Public</h4>
 		<p>Pour joueurs débutants ? Pour des personnages chevronnés ?</p>
-		<!-- <p><b>Pour les personnages :</b> elle va dépendre de la puissance des adversaires et des difficultés techniques des problèmes à résoudre.</p>
-
-		<p><b>Pour les joueurs :</b> elle va dépendre de la complexité de l’intrigue, de l’astuce, de la mémoire et éventuellement de la qualité du roleplaying qu’exigera la résolution des problèmes auxquels ils seront confrontés.</p> -->
 
 	</details>
 
@@ -49,441 +51,510 @@
 		</summary>
 		<p>Source : <a href="http://fudge.ouvaton.org/GrandeListe.html" target="_blank">36 types d’intrigues, par John Ross</a></p>
 
-		<h4>Récupérer un Machin</h4>
+		<?php
+		$categories_intrigue = [
+			"Récupérer un Machin",
+			"Enquête &amp; mystère",
+			"Intrigues liées à un endroit",
+			"Intrigues centrées sur le Méchant",
+			"Tactique",
+			"Porter secours",
+			"Divers",
+		];
 
-		<!-- Entrer, prendre, sortir -->
-		<details class="plot-type">
-			<summary>Entrer, prendre, sortir</summary>
-			<p>Objectifs de la mission : entrer dans l’endroit dangereux et récupérer l’objet ou la personne à chercher. Neutraliser ou contourner les défenses du lieux pour y arriver.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Le but n’est pas de récupérer quelque chose, mais de détruire quelque chose ou empêcher un événement (détruire le générateur de d’écran de force, assassiner le roi maléfique, empêcher le sort d’être lancé, ruiner le plan d’invasion, fermer le seuil).</li>
-				<li>L’objectif a changé de place.</li>
-				<li>Le but est une information qui doit être diffusée ou transmise de l’endroit dès qu’elle est trouvée.</li>
-				<li>La mission doit être executée secrètement.</li>
-				<li>Les PJ ne savent pas que l’endroit est dangereux.</li>
-				<li>Les PJ doivent remplacer le <i>Machin</i> par un autre <i>Machin</i>.</li>
-			</ul>
-		</details>
+		$intrigues = [
+			// Entrer, prendre, sortir
+			[
+				"id" => 1,
+				"titre" => "Entrer, prendre, sortir",
+				"catégorie" => 0,
+				"description" => "Objectifs de la mission : entrer dans l’endroit dangereux et récupérer l’objet ou la personne à chercher. Neutraliser ou contourner les défenses du lieu pour y arriver.",
+				"variations" => [
+					"Le but n’est pas de récupérer quelque chose, mais de détruire quelque chose ou empêcher un événement (détruire le générateur d’écran de force, assassiner le roi maléfique, empêcher le sort d’être lancé, ruiner le plan d’invasion, fermer le seuil).",
+					"L’objectif a changé de place.",
+					"Le but est une information qui doit être diffusée ou transmise de l’endroit dès qu’elle est trouvée.",
+					"La mission doit être exécutée secrètement.",
+					"Les PJ ne savent pas que l’endroit est dangereux.",
+					"Les PJ doivent remplacer le <i>Machin</i> par un autre <i>Machin</i>.",
+				],
+			],
 
-		<!-- Fugitif -->
-		<details class="plot-type">
-			<summary>Fugitif</summary>
-			<p>Quelqu’un est parti volontairement. Il est dangereux et échappé d’un lieu destiné à protéger le public, ou d’une grande valeur et échappé d’un lieu destiné à le protéger et à le garder accessible. Les PJ doivent localiser le fugitif et le capturer.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>le fugitif est en fait une personne manquante (voir <i>Porté disparu</i>) qui ne voulait pas s’échapper.</li>
-				<li>Le fugitif a des raisons de partir qui le rende sympathique aux yeux des PJ.</li>
-				<li>Le fugitif est précieux et s’est échappé d’un endroit sûr, confortable et surveillé </li>
-				<li>Le fugitif ne s’est pas échappé/perdu, les PJ ont juste été engagés (peut-être sous de faux prétextes) pour le retrouver.</li>
+			// Fugitif
+			[
+				"id" => 2,
+				"titre" => "Fugitif",
+				"catégorie" => 0,
+				"description" => "Quelqu’un est parti volontairement. Il est dangereux et échappé d’un lieu destiné à protéger le public, ou d’une grande valeur et échappé d’un lieu destiné à le protéger et à le garder accessible. Les PJ doivent localiser le fugitif et le capturer.",
+				"variations" => [
+					"Le fugitif est en fait une personne manquante (voir <i>Porté disparu</i>) qui ne voulait pas s’échapper.",
+					"Le fugitif a des raisons de partir qui le rendent sympathique aux yeux des PJ.",
+					"Le fugitif est précieux et s’est échappé d’un endroit sûr, confortable et surveillé.",
+					"Le fugitif ne s’est pas échappé ni perdu, les PJ ont juste été engagés (peut-être sous de faux prétextes) pour le retrouver.",
+				],
+			],
 
-			</ul>
-		</details>
+			// Porté disparu
+			[
+				"id" => 3,
+				"titre" => "Porté disparu",
+				"catégorie" => 0,
+				"description" => "Quelqu’un est parti, est perdu, ou simplement n’a pas donné de nouvelles depuis longtemps. Les PJ doivent se rendre là où il est supposé avoir été vu pour la dernière fois et découvrir les raisons de sa disparition.",
+				"variations" => [
+					"La personne manquante est en fait un <i>Fugitif</i>.",
+					"La personne disparue a été enlevée spécialement pour attirer les PJ dans un piège.",
+					"La personne manquante s’est embarquée par hasard dans une aventure (comme protagoniste ou victime) que les PJ doivent subir eux aussi.",
+					"La « personne » disparue est une expédition entière.",
+					"La personne disparue n’a jamais rencontré celui qui la cherche ; le but de l’aventure est non seulement de la retrouver mais de savoir pourquoi elle ne veut pas rencontrer celui qui la cherche.",
+				],
+			],
 
-		<!-- Porté disparu -->
-		<details class="plot-type">
-			<summary>Porté disparu</summary>
-			<p>Quelqu’un est parti, est perdu, ou simplement n’a pas donné de nouvelles depuis longtemps. Les PJ doivent se rendre là où il est supposé avoir été vu pour la dernière fois et découvrir les raisons de sa disparition.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>La personne manquante est en fait un <i>Fugitif</i>.</li>
-				<li>La personne disparue a été enlevée spécialement pour attirer les PJ dans un piège.</li>
-				<li>Le personne manquante s’est embarquée par hasard dans une aventure (comme protagoniste ou victime) que les PJ doivent subir eux aussi.</li>
-				<li>La « personne » disparue est une expédition entière.</li>
-				<li>La personne disparue n’a jamais rencontré celui qui la cherche ; le but de l’aventure est non seulement de la retrouver mais de savoir pourquoi elle ne veut pas rencontrer celui qui la cherche.</li>
-			</ul>
-		</details>
+			// Course au trésor
+			[
+				"id" => 4,
+				"titre" => "Course au trésor",
+				"catégorie" => 0,
+				"description" => "Dans une zone bien définie, quelque chose d’important et de valeur existe. Les PJ (ou leurs employeurs) le veulent, mais ils ne sont pas les seuls. Ils vont devoir faire preuve d’ingéniosité et de rapidité, traiter avec les locaux et en savoir plus sur leur cible. Chaque groupe en compétition a son propre agenda et ses propres ressources.",
+				"variations" => [
+					"Les PJ doivent d’abord devenir copains avec les locaux pour avoir une chance d’obtenir ce qu’ils veulent.",
+					"L’objet de valeur était en route quelque part lorsque son escorte a été détruite ou a disparu.",
+				],
+			],
 
-		<!-- Course au trésor -->
-		<details class="plot-type">
-			<summary>Course au trésor</summary>
-			<p>Dans une zone bien définie, quelque chose d’important et de valeur existe. Les PJ (ou leurs employeurs) le veulent, mais ils ne sont pas les seuls. Ils vont devoir faire preuve d’ingéniosité et de rapidité, traiter avec les locaux et en savoir plus sur leur cible. Chaque groupe en compétition a son propre agenda et ses propres ressources.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Les PJ doivent d’abord devenir copains avec les locaux pour avoir une chance d’obtenir ce qu’ils veulent.</li>
-				<li>L’objet de valeur était en route quelque part lorsque son escorte a été détruite ou a disparu.</li>
-			</ul>
-		</details>
+			// La quête
+			[
+				"id" => 5,
+				"titre" => "La quête",
+				"catégorie" => 0,
+				"description" => "Quelqu’un a besoin d’un <i>Machin</i> (pour accomplir une prophétie, prévenir une guerre, soigner une maladie, etc.) et les PJ doivent le trouver. C’est souvent un <i>Machin</i> vieux, mystérieux et puissant. Les PJ doivent en apprendre plus avant de se lancer à sa recherche, et réussir à le trouver et le ramener.",
+				"variations" => [
+					"Le <i>Machin</i> est incomplet lorsqu’il est trouvé (l’une des intrigues les plus irritantes et les moins drôles de tout l’univers).",
+					"Quelqu’un possède le <i>Machin</i> (ou l’a volé récemment, parfois pour une raison ou une cause légitime).",
+					"Le <i>Machin</i> est une information, ou une idée, ou une substance, pas un objet spécifique.",
+					"Les PJ doivent infiltrer un groupe ou une société, et s’emparer du <i>Machin</i> discrètement.",
+				],
+			],
 
-		<!-- La quête -->
-		<details class="plot-type">
-			<summary>La quête</summary>
-			<p>Quelqu’un a besoin d’un <i>Machin</i> (pour accomplir une prophétie, prévenir une guerre, soigner une maladie, etc) et les PJ doivent le trouver. C’est souvent un <i>Machin</i> vieux, mystérieux et puissant. Les PJ doivent en apprendre plus avant de se lancer à sa recherche, et réussir à le trouver et le ramener.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Le <i>Machin</i> est incomplet lorsqu’il est trouvé (l’une des intrigues les plus irritantes et pas drôle de tout l’univers).</li>
-				<li>Quelqu’un possède le <i>Machin</i> (ou l’a volé récemment, parfois pour une raison ou une cause légitime).</li>
-				<li>Le <i>Machin</i> est une information, ou une idée, ou une substance, pas un objet spécifique.</li>
-				<li>Les PJ doivent infiltrer un groupe ou une société, et s’emparer du <i>Machin</i> discrètement</li>
-			</ul>
-		</details>
+			// Enquête
+			[
+				"id" => 6,
+				"titre" => "Enquête",
+				"catégorie" => 1,
+				"description" => "Un crime a été commis ; les PJ doivent trouver le coupable. Ils doivent interroger les témoins (et éviter qu’ils soient tués), récolter des indices (et éviter qu’ils disparaissent). Ils doivent ensuite assembler les preuves et les remettre aux autorités, ou être eux-mêmes juges.<br>L’échelle de l’intrigue est très variable pour ce type d’aventure, depuis un meurtre dans une petite ville jusqu’à une affaire scandaleuse à l’échelle planétaire.",
+				"variations" => [
+					"Les PJ enquêtent pour innocenter quelqu’un accusé à tort (peut-être eux-mêmes).",
+					"Les PJ doivent travailler de concert avec un enquêteur spécial, ou se retrouvent avec un allié indésirable.",
+					"Au milieu de l’aventure, on leur retire l’enquête (souvent suite à une manœuvre d’un antagoniste).",
+					"La scène finale se déroule au tribunal.",
+				],
+			],
 
-		<h4>Enquête &amp; mystère</h4>
+			// Mystère mystérieux
+			[
+				"id" => 7,
+				"titre" => "Mystère mystérieux",
+				"catégorie" => 1,
+				"description" => "Quelque chose de gênant ou mauvais et d’inexplicable est en train d’arriver et beaucoup de gens sont inquiets. Les PJ doivent enquêter sur le phénomène pour remonter à sa source et l’arrêter.",
+				"variations" => [
+					"Les PJ pensent qu’ils sont sur une affaire qui n’a rien à voir.",
+					"Les PJ sont plus ou moins inconsciemment responsables du phénomène.",
+					"La nature du problème (technologique, personnel, biologique, chimique, magique, politique, etc.) n’est pas du tout ce qu’elle semble être de prime abord.",
+				],
+			],
 
-		<!-- Enquête -->
-		<details class="plot-type">
-			<summary>Enquête</summary>
-			<p>
-				Un crime a été commis ; les PJ doivent trouver le coupable. Ils doivent interroger les témoins (et éviter qu’ils soient tués), récolter des indices (et éviter qu’ils disparaissent). Ils doivent ensuite assembler les preuves et les délivrer au autorité, ou être eux-mêmes juges.<br>
-				L’échelle de l’intrigue est très variable pour ce type d’aventure, depuis un meurtre dans une petite ville jusqu’à une affaire scandaleuse à l’échelle planétaire.
-			</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Les PJ enquêtent pour innocenter quelqu’un accusé à tort (peut-être eux-mêmes).</li>
-				<li>Les PJ doivent travailler de concert avec un enquêteur spécial, ou se retrouvent avec un allié indésirable.</li>
-				<li>Au milieu de l’aventure, on leur enlève l’enquête (souvent suite à une manœuvre d’un antagoniste).</li>
-				<li>La scène finale se déroule au tribunal.</li>
-			</ul>
-		</details>
+			// Un port dans la tempête
+			[
+				"id" => 8,
+				"titre" => "Un port dans la tempête",
+				"catégorie" => 2,
+				"description" => "Les PJ cherchent un refuge contre les éléments ou une autre menace et découvrent un lieu où s’abriter. Ils s’aperçoivent qu’ils sont tombés par hasard sur quelque chose de dangereux, secret ou surnaturel et doivent gérer cette situation pour pouvoir avoir un peu de repos.",
+				"variations" => [
+					"Le refuge contient la cause de ce qui menace les PJ.",
+					"Le refuge contient une <i>Base secrète</i>.",
+					"Les PJ ne doivent pas seulement lutter pour trouver un abri, mais aussi pour survivre.",
+					"L’endroit est effectivement un refuge, mais les PJ ne sont pas les bienvenus et doivent gagner la sympathie des occupants pour profiter d’un lit pour la nuit.",
+				],
+			],
 
-		<!-- Mystère mystérieux -->
-		<details class="plot-type">
-			<summary>Mystère mystérieux</summary>
-			<p>Quelque chose de gênant/mauvais et inexplicable est en train d’arriver et beaucoup de gens sont inquiets. Les PJ doivent enquêter sur le phénomène pour remonter à sa source et l’arrêter.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Les PJ pensent qu’ils sont sur une affaire qui n’a rien à voir.</li>
-				<li>Les PJ sont plus ou moins inconsciemment responsables du phénomène.</li>
-				<li>La nature du problème (technologique, personnel, biologique, chimique, magique, politique, etc) n’est pas du tout ce qu’elle semble être de prime abord.</li>
-			</ul>
-		</details>
+			// Nettoyer le coin
+			[
+				"id" => 9,
+				"titre" => "Nettoyer le coin",
+				"catégorie" => 2,
+				"description" => "Un endroit est habité par des trucs méchants. Les PJ doivent rendre l’endroit sûr pour les gentils, par un nettoyage systématique. Scénarios types : la maison hantée ; l’invasion alien ; la forêt sauvage.",
+				"variations" => [
+					"Les trucs méchants ne peuvent être battus dans un affrontement direct.",
+					"Les PJ doivent d’abord en apprendre plus pour résoudre le problème.",
+				],
+			],
 
-		<h4>Intrigues liées à un endroit</h4>
+			// Survie
+			[
+				"id" => 10,
+				"titre" => "Survie",
+				"catégorie" => 2,
+				"description" => "Les PJ sont bloqués dans un endroit étrange, doivent survivre en trouvant nourriture et abri, et se préoccuper de la manière de rentrer chez eux.",
+				"variations" => [
+					"Accroche commune de l’intrigue <i>La zone</i>. Les PJ doivent survivre seulement pendant une courte période, jusqu’à ce que les secours arrivent, ou que le vaisseau, le bateau ou la radio soit réparé.",
+					"Dans les scénarios orientés « réparation », les PJ doivent parfois enquêter sur leur environnement pour rendre la réparation possible.",
+				],
+			],
 
-		<!-- Un port dans la tempête -->
-		<details class="plot-type">
-			<summary>Un port dans la tempête</summary>
-			<p>Les PJ cherchent un refuge contre les éléments ou autre menace et découvrent un lieu où s’abriter. Ils s’aperçoivent qu’ils sont tombés par hasard sur quelque chose de dangereux, secret ou surnaturel et doivent gérer cette situation pour pouvoir avoir un peu de repos.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Le refuge contient la cause de ce qui menace les PJ.</li>
-				<li>Le refuge contient une <i>Base secrète</i>.</li>
-				<li>Les PJ ne doivent pas seulement lutter pour trouver un abri, mais aussi pour survivre.</li>
-				<li>L’endroit est effectivement un refuge, mais les PJ ne sont pas les bienvenus et doivent gagner la sympathie pour profiter d’un lit pour la nuit.</li>
-			</ul>
-		</details>
+			// Récentes ruines
+			[
+				"id" => 11,
+				"titre" => "Récentes ruines",
+				"catégorie" => 2,
+				"description" => "Une ville, un vaisseau, un château ou une autre construction gît en ruine. Très récemment, tout y était normal. Les PJ doivent entrer dans les ruines, les explorer et découvrir ce qu’il s’y est passé.",
+				"variations" => [
+					"Ce qui a détruit la construction (monstre, radiation, fantôme, etc.) est toujours une menace : les PJ doivent survivre et/ou l’éliminer.",
+					"Les habitants se sont détruits eux-mêmes.",
+					"La ruine est une épave de bateau ou de vaisseau découverte récemment.",
+					"La ruine est une ville fantôme sur la route des PJ, mais la carte indique que la ville est normale.",
+				],
+			],
 
-		<!-- Nettoyer le coin -->
-		<details class="plot-type">
-			<summary>Nettoyer le coin</summary>
-			<p>Un endroit est habité par des trucs méchants. Les PJ doivent rendre l’endroit sûr pour les gentils, par un nettoyage systématique. Scénario type : La maison hanté ; L’invasion alien ; La Forêt Sauvage.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Les trucs méchants ne peuvent être battus dans un affrontement direct.</li>
-				<li>Les PJ doivent d’abord en apprendre plus pour résoudre le problème.</li>
-			</ul>
-		</details>
+			// La zone
+			[
+				"id" => 12,
+				"titre" => "La zone",
+				"catégorie" => 2,
+				"description" => "Les PJ doivent traverser une zone dangereuse sans être tués, volés, humiliés ou contaminés par ce qui s’y trouve. Les problèmes sont rarement d’une nature personnelle : c’est l’endroit lui-même qui est le Méchant de l’aventure.",
+				"variations" => [
+					"L’endroit n’est en fait pas dangereux du tout, et les « dangers » sont en fait des tentatives de communication avec les PJ.",
+				],
+			],
 
-		<!-- Survie -->
-		<details class="plot-type">
-			<summary>Survie</summary>
-			<p>Les PJ sont bloqués dans un endroit étrange, doivent survivre en trouvant nourriture et abri, et se préoccuper de comment rentrer chez eux.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Accroche commune de l’intrigue <i>La zone</i>. Les PJ doivent survivre seulement pendant une courte période, jusqu’à ce que les secours arrivent, le vaisseau/bateau ou la radio soit réparé.</li>
-				<li>Dans les scénarios orientés « réparation », les PJ doivent parfois enquêter sur leur environnement pour rendre la réparation possible.</li>
-			</ul>
-		</details>
+			// Safari
+			[
+				"id" => 13,
+				"titre" => "Safari",
+				"catégorie" => 2,
+				"description" => "Les PJ sont en expédition de chasse, pour capturer ou tuer une créature. Les problèmes sont liés à l’environnement, à l’aptitude de la créature à leur échapper, et peut-être à les combattre.",
+				"variations" => [
+					"La créature est immunisée contre leurs équipements ou leurs armes.",
+					"D’autres personnes protègent activement la créature.",
+					"L’antre de la créature propulse les PJ vers une autre aventure.",
+				],
+			],
 
-		<!-- Récentes ruines -->
-		<details class="plot-type">
-			<summary>Récentes ruines</summary>
-			<p>Une ville, un vaisseau, un château ou une autre construction gît en ruine. Très récemment tout y était normal. Les PJ doivent entrer dans les ruines, les explorer et découvrir ce qu’il s’y est passé.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Ce qui a détruit la construction (monstre, radiation, fantôme, etc) est toujours une menace : les PJ doivent survivre et/ou l’éliminer.</li>
-				<li>Les habitants se sont détruits eux-mêmes.</li>
-				<li>La ruine est une épave de bâteau ou de vaisseau découverte récemment.</li>
-				<li>La ruine est une ville-fantôme sur la route des PJ, mais la carte indique que la ville est normale.</li>
-			</ul>
-		</details>
+			// Prison
+			[
+				"id" => 14,
+				"titre" => "Prison",
+				"catégorie" => 2,
+				"description" => "Les PJ sont emprisonnés, et doivent s’échapper, malgré les gardes, les dispositifs de sécurité et l’isolement géographique.",
+				"variations" => [
+					"Quelque chose s’est passé à l’extérieur et la surveillance est relâchée.",
+					"Les PJ sont engagés pour « tester » la prison : ce ne sont pas des prisonniers normaux.",
+					"D’autres prisonniers décident d’avertir les gardes par dépit ou par vengeance.",
+					"Les PJ espionnent un autre prisonnier, mais on les prend pour de vrais prisonniers et ils sont incarcérés.",
+					"Les PJ doivent faire vite pour rejoindre une autre aventure à l’extérieur.",
+				],
+			],
 
-		<details class="plot-type">
-			<summary>La zone</summary>
-			<p>Les PJ doivent traverser une zone dangereuse sans être tué, volé, humilié, contaminé, par ce qui s’y trouve. Les problèmes sont rarement d’une nature personnelle - c’est l’endroit lui-même qui est le Méchant de l’aventure.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>L’endroit n’est en fait pas dangereux du tout, et les « dangers » sont en fait des tentatives de prises de communication vers les PJ.</li>
-			</ul>
-		</details>
+			// Exploration
+			[
+				"id" => 15,
+				"titre" => "Exploration",
+				"catégorie" => 2,
+				"description" => "Les PJ sont des explorateurs, et leur objectif est d’entrer dans un territoire inconnu et de l’explorer. Bien sûr, il y a un danger fascinant quelque part.",
+				"variations" => [
+					"L’endroit lui-même est la menace, et les PJ doivent remplir leur mission tout en restant en bonne santé, y compris mentale et financière.",
+					"L’endroit est merveilleux et très précieux, et quelqu’un essaye de faire en sorte que les PJ ne le fassent savoir à personne.",
+					"Une menace qui endommage les transports ou les équipements de communication des PJ transforme cette intrigue en <i>Survie</i> (n°10).",
+				],
+			],
 
-		<details class="plot-type">
-			<summary>Safari</summary>
-			<p>Les PJ sont en expédition de chasse, pour capturer ou tuer une créature. Les problèmes sont liés à l’environnement, l’aptitude de la créature à leur échapper, et peut-être à les combattre.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>La créature est immunisée à leurs équipements ou à leurs armes.</li>
-				<li>D’autres personnes protègent activement la créature.</li>
-				<li>L’antre de la créature propulse les PJ vers une autre aventure.</li>
-			</ul>
-		</details>
+			// Mieux vaut tard que jamais
+			[
+				"id" => 16,
+				"titre" => "Mieux vaut tard que jamais",
+				"catégorie" => 3,
+				"description" => "Les Méchants sont venus, ont fait des méchancetés puis se sont enfuis. Les PJ n’étaient pas là pour les empêcher de commettre leur méfait et doivent poursuivre les Méchants avant qu’ils ne retournent à leur repaire, dans leur pays, ou derrière les lignes ennemies.",
+				"variations" => [
+					"Les Méchants sont partis avec un moyen de transport ou par un chemin que les PJ connaissent mieux qu’eux.",
+					"Les Méchants ont quitté la route (métaphoriquement ou littéralement) pour se cacher dans un environnement souvent hostile aux PJ.",
+					"Si les Méchants franchissent la ligne d’arrivée (la frontière, le portail dimensionnel, etc.), on ne pourra pas les poursuivre au-delà.",
+				],
+			],
 
-		<details class="plot-type">
-			<summary>Prison</summary>
-			<p>Les PJ sont emprisonnés, et doivent s’échapper, malgré les gardes, les dispositifs de sécurité, et l’isolation géographique.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Quelque chose s’est passé à l’extérieur et la surveillance est relâchée.</li>
-				<li>Les PJ sont engagés pour "tester" la prison - ils ne sont pas des prisonniers normaux.</li>
-				<li>D’autres prisonniers décident d’avertir les gardes par dépit ou par vengeance.</li>
-				<li>Les PJ espionnent un autre prisonnier, mais on les prend pour de vrais prisonniers et ils sont incarcérés.</li>
-				<li>Les PJ doivent faire vite pour rejoindre une autre aventure à l’extérieur.</li>
-			</ul>
-		</details>
+			// Chantage
+			[
+				"id" => 17,
+				"titre" => "Chantage",
+				"catégorie" => 3,
+				"description" => "Un Méchant a obtenu une information (illégalement, ou simplement en fouillant le passé des PJ) lui permettant de leur faire du chantage. La menace peut être de tout type (physique, sociale, etc.) mais elle dépend du fait que le Méchant est en possession de quelque chose (objet ou information) que d’autres n’ont pas. Maintenant il tire les ficelles et ordonne aux PJ de faire des choses qu’ils ne veulent pas faire. Les PJ doivent mettre fin à ce chantage, lui ôter son avantage, tout en suivant ses instructions et en endormant sa méfiance.",
+				"variations" => [
+					"L’intrigue implique que les PJ jouent un sale tour au Méchant, qui se retournera à son avantage.",
+					"En introduction de l’aventure, les PJ rendent un service au Méchant, qui l’utilise alors contre eux (très cynique !).",
+					"Pour réussir, les PJ doivent entrer en contact avec d’autres victimes du Méchant.",
+					"Les PJ ne sont pas directement victimes du chantage, mais une personne qui est importante à leurs yeux ou dont ils ont la charge l’est.",
+				],
+			],
 
-		<details class="plot-type">
-			<summary>Exploration</summary>
-			<p>Les PJ sont des explorateurs, et leur objectif est d’entrer dans un territoire inconnu et de l’explorer. Bien sûr il y a un danger fascinant quelque part.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>L’endroit lui-même est la menace, et les PJ doivent remplir leur mission tout en restant en bonne santé, y compris mentale et financière.</li>
-				<li>L’endroit est merveilleux et très précieux, et quelqu’un essaye de faire en sorte que les PJ ne le fasse savoir à personne.</li>
-				<li>Une menace qui endommage les transports ou les équipements de communication des PJ transforme cette intrigue en <i>Survie</i> (n°10)</li>
-			</ul>
-		</details>
+			// Base secrète
+			[
+				"id" => 18,
+				"titre" => "Base secrète",
+				"catégorie" => 3,
+				"description" => "Les PJ, alors qu’ils voyagent, tombent sur un nid de Méchants préparant une grosse méchanceté. Ils doivent trouver un moyen d’avertir les gentils, ou de neutraliser les Méchants, ou une combinaison des deux.",
+				"variations" => [
+					"Les PJ doivent découvrir comment utiliser les ressources locales pour se défendre ou avoir une chance face aux Méchants.",
+				],
+			],
 
-		<h4>Intrigues centrées sur le Méchant</h4>
+			// Plaît-il ?
+			[
+				"id" => 19,
+				"titre" => "Plaît-il ?",
+				"catégorie" => 3,
+				"description" => "Les PJ s’occupent de leurs petites affaires, lorsqu’ils sont menacés ou attaqués. Ils ne savent pas pourquoi. Ils doivent découvrir les motivations de leurs adversaires et en même temps repousser leurs attaques. Ils doivent ensuite résoudre le problème.",
+				"variations" => [
+					"Les PJ ont quelque chose que les Méchants veulent, mais ils ne le savent pas nécessairement.",
+					"Les Méchants sont là pour se venger d’une précédente (més)aventure.",
+					"Les Méchants se sont trompés et ont pris les PJ pour quelqu’un d’autre.",
+				],
+			],
 
-		<details class="plot-type">
-			<summary>Mieux vaut tard que jamais</summary>
-			<p>Les Méchants sont venus et ont fait des méchancetés puis se sont enfuis. Les PJ n’étaient pas là pour les empêcher de commettre leur méfait et doivent poursuivre les Méchants avant qu’ils ne retournent à leur repaire, leur pays, ou derrière les lignes ennemis.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Les Méchants sont partis avec un moyen de transports ou par un chemin que les PJ connaissent mieux qu’eux.</li>
-				<li>Les Méchants ont quitter la route (métaphoriquement ou littéralement) pour se cacher dans un environnement souvent hostile aux PJ.</li>
-				<li>Si les Méchants franchissent la ligne d’arrivée (la frontière, le portail dimensionnel, etc.) on ne pourra pas les poursuivre au-delà</li>
-			</ul>
-		</details>
+			// Mieux vaut prévenir
+			[
+				"id" => 20,
+				"titre" => "Mieux vaut prévenir",
+				"catégorie" => 3,
+				"description" => "Un Méchant prépare un sale coup et les PJ en ont vent. Ils doivent d’abord enquêter, puis empêcher la réalisation des projets du Méchant.",
+				"variations" => [
+					"L’indice porté à la connaissance des PJ est en fait une fausse piste destinée à les éloigner du vrai sale coup.",
+					"Il y a deux trucs méchants en préparation, et pas moyen d’arrêter les deux en même temps : comment choisir ?",
+				],
+			],
 
-		<details class="plot-type">
-			<summary>Chantage</summary>
-			<p>Un Méchant a obtenu une information (illégalement, ou simplement en recherchant dans le passé des PJ) lui permettant de leur faire du chantage. La menace peut être de tout type (physique, sociale, etc.) mais elle dépend du fait que le Méchant est en possession de quelque chose (objet ou information) que d’autres n’ont pas. Maintenant il tire les ficelles et ordonne aux PJ de faire des choses qu’ils ne veulent pas faire. Les PJ doivent mettre fin à ce chantage, lui ôter son avantage, tout en suivant ses instructions et en endormant sa méfiance.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>L’intrigue implique que les PJ jouent un sale tour au Méchant, qui se retournera à son avantage.</li>
-				<li>En introduction de l’aventure, les PJ rendent un service au Méchant, qui l'utilise alors contre eux (très cynique!)</li>
-				<li>Pour réussir, les PJ doivent entrer en contact avec d’autres victimes du Méchant.</li>
-				<li>Les PJ ne sont pas directement victime du chantage, mais une personne qui est important à leurs yeux ou dont ils ont la charge l’est. </li>
-			</ul>
-		</details>
+			// Fauteurs de troubles
+			[
+				"id" => 21,
+				"titre" => "Fauteurs de troubles",
+				"catégorie" => 3,
+				"description" => "Un Méchant sème l’anarchie, dérangeant le voisinage, empoisonnant les réservoirs, etc. Les PJ doivent se rendre sur place, localiser le Méchant et l’arrêter.",
+				"variations" => [
+					"Les PJ ne doivent pas blesser le Méchant, il doit être ramené vivant et en bonne santé.",
+					"Le Méchant a préparé quelque chose de dangereux et de caché au cas où il serait capturé.",
+					"Le Méchant est un monstre ou un animal dangereux (ou une créature intelligente que tout le monde prend pour un monstre ou un animal).",
+					"Le Méchant est un personnage public respecté, un officier supérieur, ou quelqu’un qui abuse de son autorité, et les PJ pourraient être confrontés à l’hostilité des locaux qui ne peuvent croire que le Méchant soit méchant.",
+					"Les troubles sont diplomatiques ou politiques, et les PJ doivent rétablir la paix, pas faire la guerre.",
+				],
+			],
 
-		<details class="plot-type">
-			<summary>Base secrète</summary>
-			<p>Les PJ, alors qu’ils voyagent, tombent sur un nid de Méchants, préparant une grosse méchanceté. Ils doivent trouver un moyen d’avertir les gentils, ou de neutraliser les Méchants, ou une combinaison des deux.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Les PJ doivent découvrir comment utiliser les ressources locales pour se défendre ou avoir une chance face aux Méchants.</li>
-			</ul>
-		</details>
+			// Capturer le drapeau
+			[
+				"id" => 22,
+				"titre" => "Capturer le drapeau",
+				"catégorie" => 4,
+				"description" => "Les PJ doivent sécuriser une cible militaire pour les gentils. Les Méchants s’y opposent. Le scénario tactique de base.",
+				"variations" => [
+					"Les PJ doivent constituer et/ou entraîner une équipe pour les aider dans leur travail.",
+					"Les PJ ont de fausses informations et l’objectif ou son environnement immédiat ne sont pas comme ils s’y attendaient.",
+					"Les PJ et un groupe allié doivent unir leurs efforts (parfois en mettant leurs rivalités de côté).",
+					"La zone de l’objectif comporte une population innocente, des Machins fragiles, ou des trucs précieux qui ne doivent pas être pris entre deux feux.",
+				],
+			],
 
-		<details class="plot-type">
-			<summary>Plaît-il ?</summary>
-			<p>Les PJ s’occupent de leurs petites affaires, lorsqu’ils sont menacés ou attaqués. Ils ne savent pas pourquoi. Ils doivent découvrir les motivations de leurs adversaires et en même temps repousser ses attaques. Ils doivent ensuite résoudre le problème.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Les PJ ont quelque chose que les Méchants veulent, mais ils ne le savent pas nécessairement.</li>
-				<li>Les Méchants sont là pour se venger d’une précédente (més)aventure.</li>
-				<li>Les Méchants se sont trompés et ont pris les PJ pour quelqu’un d’autre.</li>
-			</ul>
-		</details>
+			// Vous ne passerez pas
+			[
+				"id" => 23,
+				"titre" => "Vous ne passerez pas",
+				"catégorie" => 4,
+				"description" => "On confie aux PJ la garde d’un endroit vital et stratégique face à des attaques imminentes. Ils doivent développer une stratégie de défense, organiser les tours de garde, poser des pièges, etc. et faire face à l’ennemi lorsqu’il arrive.",
+				"variations" => [
+					"Les renseignements initiaux se révèlent inexacts, mais agir selon les nouvelles informations pourrait se révéler plus dangereux encore : les PJ doivent trouver un compromis.",
+					"Les PJ apprennent que l’ennemi a une bonne raison de détruire ou de s’emparer de l’endroit vital, et les PJ peuvent y être sensibles.",
+				],
+			],
 
-		<details class="plot-type">
-			<summary>Mieux vaut prévenir</summary>
-			<p>Un Méchant se prépare à un sale coup et les PJ en ont vent. Ils doivent d’abord enquêter et enfin empêcher la réalisation des projets du Méchant.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>L’indice porté à la connaissance des PJ est en fait une fausse piste destinée à les éloigner du vrai sale coup.</li>
-				<li>Il y a deux trucs méchants en préparation, et pas moyen d’arrêter les deux en même temps – comment choisir ?</li>
-			</ul>
-		</details>
+			// Appel au secours
+			[
+				"id" => 24,
+				"titre" => "Appel au secours",
+				"catégorie" => 5,
+				"description" => "Une personne, une créature ou un groupe dans une situation périlleuse ne peut pas survivre sans aide. Les PJ sont sur le coup. Dans certains scénarios, l’accroche est aussi simple qu’un cri distant.",
+				"variations" => [
+					"Le danger est tel que toute tentative d’aide bloquera les sauveteurs avec les victimes, aggravant le problème.",
+					"Les victimes ne sont pas des gens, mais des animaux, des robots ou autre.",
+					"La victime ne réalise pas qu’elle a besoin d’aide ; elle pense qu’elle fait quelque chose de raisonnable et/ou sûr.",
+				],
+			],
 
-		<details class="plot-type">
-			<summary>Fauteurs de troubles</summary>
-			<p>Un Méchant sème l’anarchie, dérangeant le voisinage, empoisonnant les réservoirs, etc. Les PJ doivent voir sur place, localiser le Méchant et l’arrêter.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Les PJ ne doivent pas blesser le Méchant, il doit être ramené vivant et en bonne santé.</li>
-				<li>Le Méchant a préparé quelque chose de dangereux et de caché au cas où il serait capturé.</li>
-				<li>Le Méchant est un monstre ou un animal dangereux (ou une créature intelligente que tout le monde prend pour un monstre ou un animal).</li>
-				<li>Le Méchant est un personnage public respecté, un officier supérieur, ou quelqu’un qui abuse de son autorité, et les PJ pourraient être confrontés à l’hostilité des locaux qui ne peuvent croire que le Méchant soit méchant.</li>
-				<li>Les troubles sont diplomatiques ou politiques, et les PJ doivent rétablir la paix, pas la guerre. </li>
-			</ul>
-		</details>
+			// Les secours arrivent
+			[
+				"id" => 25,
+				"titre" => "Les secours arrivent",
+				"catégorie" => 5,
+				"description" => "Les PJ doivent porter secours à un groupe assiégé, soit en brisant le siège, soit en permettant l’évasion des assiégés.",
+				"variations" => [
+					"Les assiégés ne peuvent pas quitter l’endroit : il faut s’occuper de quelque chose d’immobile et vital.",
+					"Les PJ commencent à l’intérieur du siège, et doivent d’abord s’échapper avant de porter secours aux autres assiégés.",
+					"La menace n’est pas liée à des Méchants mais à une catastrophe naturelle, nucléaire, ou à une épidémie.",
+				],
+			],
 
-		<h4>Tactique</h4>
+			// Porte-monstre-trésor
+			[
+				"id" => 26,
+				"titre" => "Porte-monstre-trésor",
+				"catégorie" => 6,
+				"description" => "Les PJ sont des chasseurs de trésors qui ont eu vent de l’existence de ruines contenant des trésors. Ils y vont pour les explorer, doivent négocier avec leurs habitants surnaturels pour obtenir le trésor et s’en sortir en vie.",
+				"variations" => [
+					"Le trésor en lui-même est quelque chose de dangereux.",
+					"Le trésor n’est pas dans des ruines, mais dans un endroit sauvage ou même caché dans un endroit « civilisé ».",
+					"Le trésor appartient légitimement à quelqu’un d’autre.",
+					"Le trésor a une volonté propre.",
+				],
+			],
 
-		<details class="plot-type">
-			<summary>Capturer le drapeau</summary>
-			<p>Les PJ doivent sécuriser une cible militaire pour les gentils. Les Méchants s’y opposent. Le scénario tactique de base.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Les PJ doivent constituer et/ou entraîner une équipe pour les aider dans leur travail.</li>
-				<li>Les PJ ont de fausses informations et l'objectif ou son environnement immédiat ne sont pas comme ils s'y attendaient. </li>
-				<li>Les PJ et un groupe allié doivent unir leurs efforts (parfois en mettant leurs rivalités de côté)</li>
-				<li>La zone de l'objectif comporte une population innocente, des Machins fragiles, ou des trucs précieux qui ne doivent pas être pris entre deux feux </li>
-			</ul>
-		</details>
+			// Service d’escorte
+			[
+				"id" => 27,
+				"titre" => "Service d’escorte",
+				"catégorie" => 6,
+				"description" => "Les PJ doivent escorter un Machin précieux (une personne ou un objet de valeur) vers un lieu sûr, ou vers son propriétaire légitime, etc. Ils doivent entreprendre un voyage dangereux durant lequel une ou plusieurs factions (et la malchance) tentent de leur ravir la personne ou l’objet dont ils ont la charge.",
+				"variations" => [
+					"Le Machin est source de problèmes, et essaye d’échapper aux PJ ou de les tromper.",
+					"La destination a été détruite ou conquise par l’ennemi, et les PJ doivent prendre à leur charge la tâche qui devait être faite par le destinataire ou l’objet/personne escorté.",
+					"La personne essaye de changer de camp.",
+					"Arriver à bon port ne termine pas le scénario ; les PJ doivent négocier un échange entre leur Machin et un autre Machin (échanger des otages contre de l’argent par exemple).",
+					"Les PJ doivent protéger le Machin sans que le Machin s’en aperçoive.",
+				],
+			],
 
-		<details class="plot-type">
-			<summary>Vous ne passerez pas</summary>
-			<p>On confie aux PJ la garde d’un endroit vital et stratégique face à des attaques imminentes. Ils doivent développer une stratégie de défense, organiser les tours de garde, poser des pièges, etc. et faire face à l’ennemi lorsqu’il arrive.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Les renseignements initiaux se révèlent inexacts, mais agir selon les nouvelles informations pourrait se révéler plus dangereux encore, les PJ doivent trouver un compromis.</li>
-				<li>Les PJ apprennent que l’ennemi a une bonne raison de détruire ou de s’emparer de l’endroit vital, et les PJ peuvent y être sensible.</li>
-			</ul>
-		</details>
+			// Bonne gestion
+			[
+				"id" => 28,
+				"titre" => "Bonne gestion",
+				"catégorie" => 6,
+				"description" => "Les PJ sont responsables d’une organisation importante (compagnie de commerce, baronnie féodale, services secrets) et doivent, malgré leur manque d’expérience, la faire fonctionner et la développer.",
+				"variations" => [
+					"Les PJ sont mis en place parce que quelque chose d’important est sur le point d’arriver et l’ancien boss se prépare une porte de sortie.",
+					"Les PJ ne sont pas appréciés en raison de la manière dont ils sont arrivés au pouvoir et/ou parce que l’ancien patron était apprécié.",
+				],
+			],
 
-		<h4>Porter secours</h4>
+			// Diplomatie
+			[
+				"id" => 29,
+				"titre" => "Diplomatie",
+				"catégorie" => 6,
+				"description" => "Les PJ font partie d’une mission diplomatique qui cherche à nouer des relations politiques ou commerciales avec une culture étrange. Il leur suffit de ne pas faire de faux pas et de n’offenser personne pendant le temps de la mission, mais ils ont des informations incomplètes ou fausses sur les coutumes locales.",
+				"variations" => [
+					"Les PJ ont été choisis par quelqu’un qui savait qu’ils n’étaient pas préparés : un PNJ qui essaie de saboter la mission (trouver le Méchant peut être nécessaire pour éviter un désastre).",
+				],
+			],
 
-		<details class="plot-type">
-			<summary>Appel au secours</summary>
-			<p>Une personne, créature, groupe dans une situation périlleuse ne peuvent pas survivre sans aide. Les PJ sont sur le coup. Dans certains scénarios, l’accroche est aussi simple qu’un cri distant.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Le danger est tel que toute tentative d’aide bloquera les sauveurs avec les victimes, aggravant le problème.</li>
-				<li>Les victimes ne sont pas des gens, mais des animaux, robots ou autre.</li>
-				<li>La victime ne réalise pas qu’elle a besoin d’aide ; elle pense qu’elle fait quelque chose de raisonnable et/ou sûr.</li>
-			</ul>
-		</details>
+			// Amnésie
+			[
+				"id" => 30,
+				"titre" => "Amnésie",
+				"catégorie" => 6,
+				"description" => "Les PJ se réveillent sans souvenirs récents, et se retrouvent au cœur d’un problème qu’ils ne comprennent pas. Ils doivent trouver la raison de cette amnésie et résoudre les problèmes qu’ils découvrent.",
+				"variations" => [
+					"Les PJ se sont rendus amnésiques volontairement, et en enquêtant, défont leur propre travail.",
+				],
+			],
 
-		<details class="plot-type">
-			<summary>Les secours arrivent</summary>
-			<p>Les PJ doivent porter secours à un groupe assiégé, soit en brisant le siège, soit en permettant l’évasion des assiégés.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Les assiégés ne peuvent pas quitter l’endroit : il faut s’occuper de quelque chose d’immobile et vital.</li>
-				<li>Les PJ commencent à l’intérieur du siège, et doivent d’abord s’échapper avant de porter secours aux autres assiégés.</li>
-				<li>La menace n’est pas liée à des Méchants mais à une catastrophe naturelle, nucléaire, ou une épidémie </li>
-			</ul>
-		</details>
+			// Concours
+			[
+				"id" => 31,
+				"titre" => "Concours",
+				"catégorie" => 6,
+				"description" => "Les PJ participent à une course, un concours, un tournoi, une chasse ou un autre sport. Ils doivent gagner.",
+				"variations" => [
+					"Les autres participants sont malhonnêtes et les PJ doivent les empêcher de gagner en trichant.",
+					"Les PJ ont un autre objectif que la victoire, comme protéger un autre concurrent, ou l’espionner, ou juste accéder à un endroit où passe la course.",
+					"Les PJ n’ont pas à gagner eux-mêmes ; ils doivent juste empêcher le Méchant de gagner.",
+					"L’événement est un test délibéré des aptitudes des PJ (pour les faire entrer dans une organisation par exemple).",
+					"L’événement devient plus mortel que ce qu’il était supposé être.",
+				],
+			],
 
-		<h4>Divers</h4>
+			// Détournement
+			[
+				"id" => 32,
+				"titre" => "Détournement",
+				"catégorie" => 6,
+				"description" => "Les PJ sont à bord d’un moyen de transport plein de monde (paquebot, vaisseau colonie) quand il fait l’objet d’un détournement. Les PJ doivent agir pendant que les autres passagers subissent.",
+				"variations" => [
+					"Les « pirates » sont des agents du gouvernement faisant partie d’une intrigue complexe forçant les PJ à choisir leur camp.",
+					"Un autre danger se présente, les pirates ne le réalisent pas et toute tentative de les convaincre est prise pour un mensonge.",
+					"Les autres passagers n’aident pas les PJ ou leur sont même hostiles, car ils pensent que toute action ne fera qu’empirer les choses.",
+				],
+			],
 
-		<details class="plot-type">
-			<summary>Porte-monstre-trésor</summary>
-			<p>Les PJ sont des chasseurs de trésors qui ont eu vent de l’existence de ruines contenant des trésors. Ils y vont pour les explorer, doivent négocier avec ses habitants surnaturels pour obtenir le trésor et s’en sortir en vie.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Le trésor en lui-même est quelque chose de dangereux.</li>
-				<li>Le trésor n’est pas dans des ruines, mais dans un endroit sauvage ou même caché dans un endroit « civilisé ».</li>
-				<li>Le trésor appartient légitimement à quelqu’un d’autre. </li>
-				<li>Le trésor a une volonté propre.</li>
+			// Surveillance
+			[
+				"id" => 33,
+				"titre" => "Surveillance",
+				"catégorie" => 6,
+				"description" => "Les PJ font de la surveillance : espionner une personne, rassembler de l’information sur un animal sauvage, explorer un nouveau secteur. Quelle que soit l’échelle, il est impératif qu’ils ne soient pas repérés.",
+				"variations" => [
+					"La cible a des problèmes et les PJ doivent décider s’ils lui portent secours ou pas.",
+				],
+			],
 
-			</ul>
-		</details>
+			// Pas chez nous
+			[
+				"id" => 34,
+				"titre" => "Pas chez nous",
+				"catégorie" => 6,
+				"description" => "Les PJ s’occupent de leurs petites affaires quand ils se retrouvent téléportés dans un endroit étrange. Ils doivent découvrir où ils sont et comment s’en échapper.",
+				"variations" => [
+					"Ils ont été amenés ici dans le but d’aider quelqu’un.",
+					"Ils ont été amenés ici par accident ou par un effet secondaire de quelque chose d’étrange et secret.",
+					"Des ennemis des PJ ont également été téléportés au même endroit (avec eux ou séparément). Ils ont donc un nouveau champ de bataille parmi de nouveaux innocents qui ne savent pas qui sont les Gentils et les Méchants.",
+				],
+			],
 
-		<details class="plot-type">
-			<summary>Service d’escorte</summary>
-			<p>Les PJ doivent escorter un Machin précieux (une personne ou un objet de valeur) vers un lieu sûr, ou vers son propriétaire légitime, etc. Ils doivent entreprendre un voyage dangereux durant lequel une ou plusieurs factions (et la malchance) tentent de leur ravir la personne ou l’objet dont ils ont la charge.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Lee Machin est source de problèmes, et essaye d’échapper ou de tromper les PJ.</li>
-				<li>La destination a été détruite ou conquise par l’ennemi, et les PJ doivent prendre à leur charge la tâche qui devait être faite par le destinataire ou l’objet/personne escorté.</li>
-				<li>La personne essaye de changer de camp.</li>
-				<li>Arriver sauf au lieu de destination ne termine pas le scénario ; les PJ doivent négocier un échange entre leur Machin et un autre Machin (échanger des otages contre de l’argent par exemple).</li>
-				<li>Les PJ doivent protéger le Machin sans que le Machin s’en aperçoive</li>
-			</ul>
-		</details>
+			// Portail (la boîte de Pandore)
+			[
+				"id" => 35,
+				"titre" => "Portail (la boîte de Pandore)",
+				"catégorie" => 6,
+				"description" => "Quelqu’un a joué avec un <i>Machin Auquel Il Ne Fallait Pas Toucher</i>, ou ouvert un portail vers une <i>Dimension Infernale</i>, ou éventré le mur d’une prison, ou invoqué un Grand Ancien dans un bordel. Avant de se confronter à la source du problème, les PJ doivent s’occuper des vagues de problèmes échappés du Machin : monstres, anciens ennemis vengeurs, aliens étranges qui mangent tout ce qui passe, etc.",
+				"variations" => [
+					"Il faut que les PJ rassemblent les problèmes échappés et les renvoient à leur origine avant la fin de l’aventure.",
+					"Les PJ sont attirés par la Source et doivent résoudre des problèmes de l’autre côté avant de retourner dans leur dimension.",
+					"Un livre secret, un code, ou un autre truc rare est nécessaire pour colmater la brèche (peut-être simplement celui qui l’a ouverte).",
+					"Intrigue voisine : le voyage dans le passé qui a modifié le présent.",
+				],
+			],
 
-		<details class="plot-type">
-			<summary>Bonne gestion</summary>
-			<p>Les PJ sont responsables d’une organisation importante (compagnie de commerce, baronnie féodale, services secrets) et doivent, malgré leur manque d’expérience, la faire fonctionner et la développer.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Les PJ sont mis en place parce que quelque chose d’important est sur le point d’arriver et l’ancien boss se prépare une porte de sortie.</li>
-				<li>Les PJ ne sont pas appréciés de par la manière dont ils sont arrivés au pouvoir et/ou parce que l’ancien patron était apprécié.</li>
-			</ul>
-		</details>
+			// De l’autre côté de la barrière
+			[
+				"id" => 36,
+				"titre" => "De l’autre côté de la barrière",
+				"catégorie" => 6,
+				"description" => "Toutes les intrigues peuvent être transformées en mettant les PJ à l’extérieur : soit ils accompagnent des PNJ au milieu de l’intrigue (sans y être entraînés, ils doivent juste les défendre), soit ils se trouvent mêlés à une intrigue impliquant des PNJ et doivent choisir leur camp ou résister.<br>Par exemple, avec <i>Un port dans la tempête</i>, les PJ pourraient être dans le refuge lorsqu’un autre groupe arrive ; dans la variante où <i>les PJ ne sont pas les bienvenus</i>, les PJ pourraient être la voix de la raison pour faire taire une ferveur religieuse, des préjugés raciaux, ou toute autre source de conflit.",
+				"variations" => [
+					"Les PJ se trouvent dans le rôle des PNJ (les Méchants, les fugitifs, etc.) : au lieu de pourchasser, ils sont les pourchassés ; au lieu d’éliminer, ils doivent ne pas être éliminés.",
+					"Ne pas toucher à l’intrigue de base, mais inverser les variations.",
+				],
+			],
+		];
+		?>
 
-		<details class="plot-type">
-			<summary>Diplomatie</summary>
-			<p>Les PJ font partie d’une mission diplomatique qui cherche à nouer des relations politiques ou commerciales avec une culture étrange. Il leur suffit de ne pas faire de faux-pas et de n’offenser personne pendant le temps de la mission, mais ils ont des informations incomplètes ou fausses sur les coutumes locales.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Les PJ ont été choisi par quelqu’un qui savait qu’ils n’étaient pas préparés - un PNJ qui essaie de saboter la mission (trouver le Méchant peut être nécessaire pour éviter un désastre).</li>
-			</ul>
-		</details>
+		<?php foreach ($categories_intrigue as $index_categorie => $categorie) : ?>
+			<h4><?= $categorie ?></h4>
 
-		<details class="plot-type">
-			<summary>Amnésie</summary>
-			<p>Les PJ se réveillent sans souvenir récent, et se retrouvent au cœur d’un problème qu’ils ne comprennent pas. Ils doivent trouver la raison de cette amnésie et résoudre les problèmes qu’ils découvrent.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Les PJ se sont rendus amnésiques volontairement, et en enquêtant, défont leur propre travail.</li>
-			</ul>
-		</details>
-
-		<details class="plot-type">
-			<summary>Concours</summary>
-			<p>Les PJ participent à une course, un concours, un tournoi, une chasse ou un autre sport. Ils doivent gagner.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Les autres participants sont malhonnêtes et les PJ doivent les empêcher de gagner malhonnêtement.</li>
-				<li>Les PJ ont un autre objectif que la victoire, comme protéger un autre concurrent, ou l’espionner, ou juste accéder à un endroit où passe la course.</li>
-				<li>Les PJ n’ont pas à gagner eux-mêmes ; ils doivent juste empêcher le Méchant de gagner.</li>
-				<li>L’évènement est une test délibéré des aptitudes des PJ (pour les faire entrer dans une organisation par exemple).</li>
-				<li>L'évènement devient plus mortel que ce qu'il était supposé être.</li>
-			</ul>
-		</details>
-
-		<details class="plot-type">
-			<summary>Détournement</summary>
-			<p>Les PJ sont à bord d’un moyen de transport plein de monde (paquebot, vaisseau colonie) quand il fait l’objet d’un détournement. Les PJ doivent agir pendant que les autres passagers subissent.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Les « pirates » sont des agents du gouvernement faisant partie d’une intrigue complexe forçant les PJ à choisir leur camp.</li>
-				<li>Un autre danger se présente, les pirates ne le réalisent pas et toute tentative de les convaincre est prise pour un mensonge.</li>
-				<li>Les autres passagers n’aident pas les PJ ou sont même hostiles car ils pensent que toute action ne fera qu’empirer les choses. </li>
-			</ul>
-		</details>
-
-		<details class="plot-type">
-			<summary>Surveillance</summary>
-			<p>Les PJ font de la surveillance - espionner une personne, rassembler de l’information sur un animal sauvage, explorer un nouveau secteur. Quelle que soit l’échelle, il est impératif qu’ils ne soient pas repérés.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>L’objectif a des problèmes et les PJ doivent décider qu’ils le secourent ou pas.</li>
-			</ul>
-		</details>
-
-		<details class="plot-type">
-			<summary>Pas chez nous</summary>
-			<p>Les PJ s’occupent de leur petites affaires quand ils se retrouvent téléportés dans un endroit étrange. Ils doivent découvrir où ils sont et comment s’en échapper.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Ils ont été ammenés ici dans le but d’aider quelqu’un.</li>
-				<li>Ils ont été ammenés ici par accident ou par un effet secondaire de quelque chose étrange et secret.</li>
-				<li>Des ennemis des PJ ont également été téléportés au même endroit (avec eux ou séparément). Ils ont donc un nouveau champ de bataille parmi de nouveaux innocents qui ne savent pas qui sont les Gentils et les Méchants.</li>
-			</ul>
-		</details>
-
-		<details class="plot-type">
-			<summary>Portail (la boîte de Pandore)</summary>
-			<p>Quelqu’un a joué avec un <i>Machin Auquel Il Ne Fallait Pas Toucher</i>, ou ouvert un portail vers une <i>Dimension Infernale</i>, ou éventré le mur d’une prison, ou invoqué un Grand Ancien dans un bordel. Avant de se confronter à la source du problème, les PJ doivent s’occuper des vagues de problèmes échappés du Machin : monstres, anciens ennemis vengeurs, aliens étranges qui mangent tout ce qui passe, etc.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Il faut que les PJ rassemblent les problèmes échappés et les renvoient à leur origine avant la fin de l’aventure.</li>
-				<li>Les PJ sont attirés par la Source et doivent résoudre des problèmes de l’autre côté avant de retourner dans leur dimension.</li>
-				<li>Un livre secret, un code, ou un autre truc rare est nécessaire pour colmater la brèche (peut-être simplement celui qui l’a ouvert).</li>
-				<li>Intrigue voisine : le voyage dans le passé qui a modifié le présent.</li>
-			</ul>
-		</details>
-
-		<details class="plot-type">
-			<summary>De l’autre côté de la barrière</summary>
-			<p>Toutes les intrigues peuvent être transformées en mettant les PJ à l’extérieur :</p>
-			<ul>
-				<li>les PJ accompagnent des PNJ au milieu de l’intrigue (et ils n’y entraînent pas les PJ qui doivent juste les défendre)</li>
-				<li>les PJ se trouvent mêlés à une intrigue impliquant des PNJ et doivent choisir leur camp ou résister.</li>
-			</ul>
-			<p>Par exemple, avec <i>Un abri dans la tempête</i>, les PJ pourraient être dans le refuge lorsqu’un autre groupe arrive ; dans la variante <i>Les PJ ne sont pas les bienvenus</i>, les PJ pourraient être la voix de la raison pour faire taire une ferveur religieuse, des préjugés raciaux, ou toute autre source de conflit.</p>
-			<h5>Variations</h5>
-			<ul>
-				<li>Les PJ se trouvent dans le rôle des PNJ (les Méchants, les fugitifs, etc) au lieu de pourchasser, ils sont les pourchassés ; au lieu d’éliminer, ils doivent ne pas être éliminés.</li>
-				<li>Ne pas toucher à l’intrigue de base, mais inverser les variations.</li>
-			</ul>
-		</details>
+			<?php foreach ($intrigues as $intrigue) : ?>
+				<?php if ($intrigue["catégorie"] !== $index_categorie) continue; ?>
+				<details class="plot-type">
+					<summary><h5><?= $intrigue["titre"] ?></h5></summary>
+					<p><?= $intrigue["description"] ?></p>
+					<p><b>Variations</b></p>
+					<ul class="pl-1 mt-0">
+						<?php foreach ($intrigue["variations"] as $variation) : ?>
+							<li><?= $variation ?></li>
+						<?php endforeach ?>
+					</ul>
+				</details>
+			<?php endforeach ?>
+		<?php endforeach ?>
 
 		<!-- Mélanges d’intrigues -->
 		<details>
@@ -528,11 +599,11 @@
 				<li>Les PJ ne peuvent pas tout faire et doivent choisir : quel Mal arrêter ? Quels innocents secourir ? Quelle valeur ou idéal promouvoir ?</li>
 
 				<li>Les PJ doivent faire un sacrifice personnel ou d’autres souffriront.</li>
-				
+
 				<li>Les PJ ne doivent pas résoudre le problème, mais aider avec le problème en toile de fond : faire passer une cargaison de vivres, faire sortir un patient qui a besoin d’aide médicale, etc.</li>
 
 				<li>Un des PJ est est la raison pour laquelle les PJ sont embarqués dans l’aventure.</li>
-				
+
 				<li>Un autre groupe comparable aux PJ est en compétition avec eux sur la même aventure, peut-être avec des objectifs très différents.</li>
 			</ul>
 		</details>

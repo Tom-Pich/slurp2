@@ -1,0 +1,52 @@
+---
+paths:
+  - "index.php"
+  - "config.php"
+  - "composer.json"
+  - ".htaccess"
+  - "src/**"
+  - "content/tests/**"
+---
+
+# Back-end PHP
+
+Production : https://jdr.pichegru.net ; en local, vhost Apache `site-jdr`.
+
+## Routage
+
+**`index.php` = front controller unique** (tout est réécrit vers lui par `.htaccess`). Il dispatche selon le 1er segment d’URL :
+- `/api/*` → méthodes de `ApiController` (calculs de règles renvoyés en JSON/HTML pour les widgets JS).
+- `/submit/*` → traitements de formulaires, généralement des méthodes statiques `process*Submit` / `create*` / `update*` sur les entités.
+- `/generate-md/{magie|avdesav|competences}` → génération Markdown des listes (`Generate*Controller`), écrite dans `ressources-ia/`.
+- `/personnage-fiche` et `/personnage-gestion` (`?perso=ID`) → pages personnage avec `Character::checkClearance()`.
+- `/wiki/{wiki}/{article}` → articles de `content/wikis/{wiki}/`, déclarés dans `_data.php` (voir `content/wikis/readme.md`).
+- sinon page standard, déclarée dans `content/pages/_pages-data.php`.
+
+Ajouter une route = ajouter un `case` dans `index.php`.
+
+## Sécurité / droits
+
+- `Firewall::check(bool)` (sinon 404), `Firewall::filter(int)` compare à `$_SESSION["Statut"]` (0 anonyme, 1 joueur, 2 MJ, 3 admin), `Firewall::checkToken()` pour le CSRF.
+- Toute erreur d’accès renvoie volontairement une 404.
+
+## `src/` (PSR-4 `App\` → `src/`)
+
+- `Entity/` : objets métier, avec logique de règles et traitement des submits ; `Character` est central, `processCharacter()` calcule les scores dérivés.
+- `Repository/` : PDO, connexion singleton dans `AbstractRepository`. La base MySQL n’est pas versionnée.
+- `Rules/` : calculs de règles (blessures, critiques, armes, explosions…), appelés par `ApiController`.
+- `Generator/` : PNJ, tables aléatoires.
+- `Lib/` : DotEnv, Firewall, DiceManager, TextParser…
+
+`composer.json` ne sert qu’à l’autoload PSR-4 ; `vendor/` est versionné. Après ajout d’une classe, l’autoload suffit (pas de `composer dump-autoload` sauf changement de mapping).
+
+## `config.php`
+
+- Constantes globales.
+- `VERSION` sert de cache-busting (`?v=`) : l’incrémenter à chaque release (les commits sont nommés `vX.Y.Z …`).
+- `PRODUCTION` bascule entre `*.js` et `*.min.js` dans les templates.
+- `CHARACTER_SHEET_VERSION` choisit le template `personnage-fiche-vN.php`.
+- Secrets dans `.env` (chargé via `App\Lib\DotEnv` dans `$_ENV`).
+
+## Tests
+
+Pas de suite de tests automatisée ni de linter. Les « tests » sont des scripts PHP de debug dans `content/tests/`, à inclure manuellement depuis `content/pages/test.php` (page `/test`, réservée au statut 3).
