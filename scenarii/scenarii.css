@@ -1,0 +1,74 @@
+:root {
+	--red: #be0e0e;
+	--blue: #2e74b5;
+	--green: #167c20;
+	font-size: 10pt;
+	font-family: Calibri;
+}
+* { margin: 0; box-sizing: border-box; }
+body { max-width: 21cm; width: calc(100vw - 2em);  padding: 1cm;  margin: 1em auto; box-shadow: 0 0 2px 1px #0002; }
+main { column-count: 2; column-gap: 1cm; column-rule: 1px solid silver; margin-top: 1em; }
+
+h1, h2, h3, h4, h5, h6 { break-after: avoid; font-family: "Arial Black"; font-weight: 400;}
+h1 { font-size: 18pt; border: 1px solid black; padding: .25em; }
+h2 { font-size: 14pt; }
+h3 { font-size: 12pt; color: var(--red); }
+h4 { font-size: 11pt; color: var(--blue); }
+h5 { font-size: 10.5pt; color: var(--green);}
+h6 { font-size: 10pt;}
+p, ul, ol { --flow-space: .35em; }
+p, li { text-align: justify; hyphens: auto; }
+img { max-width: 8cm; display: block; height: auto; margin-inline: auto; }
+ul, ol {padding-left: 1.25em; }
+li { --flow-space: .15em;}
+sub, sup {line-height: 0; font-size: 0.7em;}
+figure, div { break-inside: avoid; }
+figcaption { font-style: italic; text-align: center; break-before: avoid; }
+
+a:has(img) { display: block; }
+
+main, .flow, details, ul, ol, .npc, .description, .chronology { > :where(:not(:first-child)) { margin-top: var(--flow-space, 1em); } }
+
+details {
+	> summary { list-style-type: none; cursor: pointer; position: relative; padding-right: 1.25em !important;}
+	> summary { > :first-child::after, &:not(:has(:first-child))::after { content: "+"; position: absolute; right: 0; top: 0; }}
+	&[open] > summary { > :first-child::after, &:not(:has(:first-child))::after {content: "×";}}
+
+	&.appendice { border-top: 1px solid; padding-top: .5em; }
+	&.appendice:has(>summary>h3) { border-top-color: var(--red) }
+}
+
+details + p, details + .comment { --flow-space: 1em; }
+
+.italic { font-style: italic; }
+.fw-700 { font-weight: 700; }
+.mt-0 { margin-top: 0 !important; }
+.mt-2 { margin-top: 2em !important; }
+.border { border: 1px solid currentColor }
+.p-½ { padding: .5em;; }
+.clr-red { color: firebrick !important; }
+
+
+.intro { font-style: italic; }
+.comment { font-family: "Ink Free"; color: var(--blue) }
+.npc { border: .5px solid lightgrey; padding: .5em; margin-top: .5em; }
+.music {
+	 background-color: lightgrey; padding: .125em .25em;
+	&::before { content:"🎵"; }
+}
+.description {
+	border: 1px solid lightgrey; padding: .5em; font-style: italic;
+	> summary { font-weight: 700; }
+}
+.music + :is(.description, .music) { margin-top: 0; break-before: avoid; }
+
+@media (max-width: 700px){
+	main { column-count: 1; }
+}
+@media print {
+	body {
+		width: 21cm;
+		margin: 0;
+		box-shadow: unset;
+	}
+}
