@@ -4,7 +4,7 @@ define("IS_ONLINE", $_SERVER['HTTP_HOST'] === 'jdr.pichegru.net');
 define("DB_ACTIVE", true);
 define("GENERIC_PASSWORD", $_ENV["GENERIC_PASSWORD"]);
 define("SESSION_DURATION", 10800); // 3h
-define("VERSION", "3.38.0"); // 3.38 : Tchat amélioré (reconnexion automatique)
+define("VERSION", "3.38.1d"); // 3.38 : Tchat amélioré (reconnexion automatique)
 define("DATE_VERSION", "novembre 2026");
 define("PRODUCTION", true); // run webpack before switching to true (use mignified scripts)
 define("SKILL_VERSION", 2); // v3 : coût GURPS 4 → niv max +7 (trop peu cher !)

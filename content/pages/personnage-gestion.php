@@ -203,7 +203,7 @@ $pdx_names = ["PdV", "PdF", "PdM", "PdE"];
 						</summary>
 						<?php foreach ($avdesav_repo->getAvDesavByCategory($categorie) as $avdesav) {
 							if (!in_array($avdesav->name, $liste_nom_avdesav_perso)) { ?>
-								<details style="--flow-space: 0">
+								<details>
 									<summary>
 										<div class="flex-s gap-½">
 											<label class="fl-1">
@@ -307,7 +307,7 @@ $pdx_names = ["PdV", "PdF", "PdM", "PdE"];
 
 						foreach ($liste_choix_comp as $comp) {
 							if (!in_array($comp->name, $liste_nom_comp_perso)) {	?>
-								<details style="--flow-space: 0">
+								<details>
 									<summary>
 										<div class="flex-s gap-½">
 											<label class="fl-1">

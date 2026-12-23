@@ -256,6 +256,8 @@ body.personnage-fiche.v3 {
 			--data-columns: 1; --data-columns-spells: 2;
 			grid-template-columns: min(calc((100% - .5em) / 2), 290px) 1fr; grid-template-rows: auto auto 1fr;
 			grid-template-areas: "header header" "main data" "equipment data" "spells spells";
+			// 1 seule colonne : on désactive le multicolonne (bug WebKit/iOS : hauteur des fieldsets non ajustée au contenu) 
+			#avdesav-skills-powers .data-columns { column-count: auto; }
 		}
 
 		@include media (580px) {
@@ -332,8 +334,9 @@ body.personnage-gestion {
 	input[type=text]:not(.border-grey-700){ border: unset; border-bottom: .5px solid var(--grey-900); padding-bottom: 0.15em; }
 	textarea {border: 1px solid var(--grey-700); padding: 0.5em; width: 100%;}
 	.radio-wrapper { display: flex; gap: .25em; justify-content: center; width: 10ch; }
-	dialog.add-character-element {width: clamp(340px,80vw,550px);}
+	dialog.add-character-element {width: clamp(340px, 100%, 550px);}
 	dialog.add-character-element > details:not(:first-child) { margin-top: 1em; }
+	dialog.add-character-element > details details { --flow-space: .25em; }
 }
 
 body.gestionnaire-mj {
