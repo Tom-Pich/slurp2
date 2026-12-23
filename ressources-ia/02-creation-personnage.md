@@ -21,19 +21,19 @@ Un score de 10 (médiocre) est gratuit et constitue le score par défaut.
 
 ### Échelle de valeur
 
-| Score | Signification |
-| --- | --- |
-| ≤ 7 | Handicap |
-| 8 | Très Faible |
-| 9 | Faible |
-| 10 | Médiocre |
-| 11 | Moyen |
-| 12 | Correct |
-| 13 | Assez bon |
-| 14 | Bon |
-| 15 | Très Bon |
-| 16 | Excellent |
-| ≥ 17 | Légendaire |
+| Score | Signification | Coût |
+| --- | --- | --- |
+| ≤ 7 | Handicap | For et San : ≤ -30 pts ; Dex et Int : ≤ -45 pts; Per et Vol : ≤ -15 pts |
+| 8 | Très Faible | For et San : -20 pts ; Dex et Int : -30 pts; Per et Vol : -10 pts |
+| 9 | Faible | For et San : -10 pts ; Dex et Int : -15 pts; Per et Vol : -5 pts |
+| 10 | Médiocre | Scores gratuits (valeur par défaut) |
+| 11 | Moyen | For et San : 10 pts ; Dex et Int : 10 pts; Per et Vol : 5 pts |
+| 12 | Correct | For et San : 20 pts ; Dex et Int : 20 pts; Per et Vol : 10 pts |
+| 13 | Assez bon | For et San : 30 pts ; Dex et Int : 30 pts; Per et Vol : 15 pts |
+| 14 | Bon | For et San : 40 pts ; Dex et Int : 45 pts; Per et Vol : 20 pts |
+| 15 | Très Bon | For et San : 50 pts ; Dex et Int : 60 pts; Per et Vol : 25 pts |
+| 16 | Excellent | For et San : 60 pts ; Dex et Int : 80 pts; Per et Vol : 30 pts |
+| ≥ 17 | Légendaire | For et San : ≥ 70 pts ; Dex et Int : ≥ 100 pts; Per et Vol : ≥ 35 pts |
 
 ### Caractéristiques secondaires
 
@@ -146,20 +146,6 @@ Un personnage très adroit (_Dex_ 14) qui se sert des armes à feu dans le cadre
 **Spécialisation obligatoire :** compétences repérées par « (type) ». Chaque spécialité est une compétence distincte.
 
 **Spécialisation optionnelle :** 1 pt par +1. Max 5 pts. Pas plus de pts dans la spécialité que dans la compétence de base.
-
-### Compétences proches
-
-Certaines compétences sont proches les unes des autres. En maîtriser une facilite la maîtrise des autres.
-Voici les différents groupes de compétences proches :
-
-- **Armes de contact :** Bâton de combat, Couteau, Épée, Escrime, Fléau, Hache/Masse, Arme d’hast
-- **Corps-à-corps :** Combat à mains nues, Couteau, Judo/Lutte, Karaté
-- **Arc & arblètes :** Arbalète, Arc
-- **Armes de jet :** Javelot, Lancer, Lancer de couteau, Lancer de hache, Lancer de sort
-- **Séduction :** Baratin, , Séduction
-- **Survie :** Survie (type), Connaissance de la Nature
-
-Et autres, selon la décision du MJ.
 
 ### Règles générales sur certaines catégories de compétences
 

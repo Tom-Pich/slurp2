@@ -1,13 +1,13 @@
 # Brève présentation du système SLURP
 
-[SLURP](https://jdr.pichegru.net) – acronyme de _Souple, Léger, Universel, Rapide et Précis_ est un fork simplifié et modifié de GURPS. Il est en grande partie compatible avec GURPS.
+[SLURP](https://jdr.pichegru.net) – acronyme de _Souple, Léger, Universel, Rapide et Précis_ est un fork simplifié et modifié de GURPS créé par Thoma Pichegru en 2000. Il est en grande partie compatible avec GURPS.
 
 ## Personnage
 
 Un personnage se construit à partir de :
 
 - **Six caractéristiques principales :** force (_For_), dextérité (_Dex_), intelligence (_Int_), santé (_San_), perception (_Per_), volonté (_Vol_). Leur valeur oscille généralement entre 8–9 (mauvais) et 14–15 (bon). La moyenne est autour de 10–11.
-- **Avantages, Désavantages & Travers :** ils recouvrent tout ce qui ne relève pas d’une caractéristique ou d’une compétence.
+- **Avantages, Désavantages & Travers :** ils recouvrent tout ce qui ne relève pas d’une caractéristique ou d’une compétence (exemples : _Apparence physique_, _Richesse ou pauvreté_, _Traits de caractères_).
 - **Compétences :** des connaissances ou des savoir-faire qui peuvent être appris et développés. Les scores s’échelonnent entre 6–7 (très mauvais) et 19–20 (expert). Une compétence correctement maîtrisée a un score de 12–14.
 
 Selon l’univers de jeu, un personnage peut également disposer de **sorts et/ou pouvoirs**.

@@ -1,0 +1,120 @@
+---
+name: illustrations
+description: Rédaction de prompts pour générer les illustrations d’un scénario de JdR (scenarii/) — vues d’ambiance des lieux, portraits de PNJ, cartes et plans — dans un style graphique cohérent (digital painting semi-réaliste par défaut), pour Nano Banana (Gemini). Tient un fichier assets/prompts-images.md par scénario. À utiliser quand le MJ demande des illustrations, des images, des portraits ou des cartes pour un scénario.
+---
+
+# Prompts d’illustration
+
+Objectif : des prompts **prêts à coller**, fidèles au scénario, qui produisent une série d’images **homogène** (même style, même palette, d’une image à l’autre). Le MJ choisit les images ; je propose, il valide ou corrige.
+
+## 1. Démarrage
+
+1. Lire le `0-contexte.md` du scénario, puis les passages du scénario qui décrivent l’image demandée (texte à lire, fiche PNJ, annexe géographie). Pas besoin de relire tout le scénario à chaque image.
+2. Lire `assets/prompts-images.md` dans le dossier du scénario, s’il existe : style déjà validé, images déjà faites. Le sous-dossier `assets/` contient aussi les illustrations et plans générés.
+3. **Palette et ambiance du scénario** : si `0-contexte.md` n’a pas de section « Illustrations », en proposer une (palette de 3-4 couleurs, ambiance en quelques mots, clichés à exclure), tirée du ton et du cadre ; après validation, l’ajouter à `0-contexte.md`.
+
+## 2. L’outil : Nano Banana (Gemini)
+
+- Prompt en **anglais**, en langage naturel (phrases, pas de liste de mots-clés).
+- **Pas de prompt négatif séparé** : les exclusions s’écrivent dans le prompt (« No people, no text »).
+- **Format dans le prompt** (« Wide 16:9 landscape illustration ») ; s’il n’est pas respecté, le redemander dans un second message.
+- **Cohérence par référence** : la première image validée sert de référence de style ; pour les suivantes, le MJ la joint et le prompt commence par « Same art style as the reference image. ». Un PNJ récurrent : joindre son portrait validé. Choix de la référence :
+  - lieu → une vue d’ambiance validée ; portrait → un portrait validé (à défaut, une vue d’ambiance) ;
+  - plan → pas de référence de style, sauf le plan de l’étage inférieur ;
+  - jamais une image d’un autre style (plan noir et blanc ↔ illustration couleur) comme référence de style.
+- **Cohérence géographique** : si le lieu est déjà visible sur une image validée (vue d’ensemble, autre angle), la joindre **dès le premier prompt** comme référence de disposition (« match the layout of the second reference image ») et décrire le lieu en accord avec elle (côte, plage, digue, position des bâtiments).
+- **Texte dans l’image** : Nano Banana gère à peu près un texte court (enseigne, panneau), avec des coquilles possibles. Le tenter ; repli : « Make the sign blank, no text ». Une coquille discrète peut être acceptée.
+- **Retouche itérative** : pour corriger une image, proposer une instruction courte (« Make the sky darker, remove the car ») plutôt qu’un nouveau prompt complet. Une seule modification par retouche. « Keep everything else exactly the same » convient à un petit ajout, mais bloque une modification d’envergure : pour redessiner une zone, nommer ce qui doit rester intact et laisser le reste libre. Pour aligner une image sur la disposition d’une autre, joindre celle-ci comme référence (« match the layout of the second reference image »).
+
+## 3. Structure d’un prompt
+
+Dans cet ordre :
+
+1. Format et cadrage (point de vue, plan large ou serré)
+2. Sujet principal
+3. Détails concrets **tirés du scénario** (matériaux, couleurs, objets, météo)
+4. Heure, lumière, saison
+5. Ambiance (deux ou trois adjectifs)
+6. Exclusions
+7. Bloc de style (§ 4), à la fin, sur une ligne commençant par « Style: »
+
+## 4. Style par défaut
+
+Socle commun à tous les scénarios ; seule la partie palette change, selon le `0-contexte.md` du scénario :
+
+```
+Style: semi-realistic digital painting with subtle ink outlines, textured brushwork, moody graphic novel atmosphere, muted desaturated palette of <PALETTE DU SCÉNARIO>. Not photorealistic, no photographic details.
+```
+
+Un scénario peut s’écarter du socle (autre genre, autre époque) si son `0-contexte.md` le précise.
+
+## 5. Règles par type d’image
+
+### Vues d’ambiance (lieux)
+
+- **Fidèle au texte lu aux joueurs** : reprendre ses détails, ne rien montrer qu’il ne montre pas. Si le scénario veut qu’un élément reste discret (« montrer sans désigner »), le prompt le rend discret (« barely visible, half-hidden by mist »).
+- **Pas de personnages** par défaut. Jamais les PJ : leur apparence appartient aux joueuses.
+- **Exclure les clichés** du cadre que les générateurs ajoutent d’office (ex. : phare et château pour le pays de Galles).
+- Format 16:9.
+
+### Portraits de PNJ
+
+- Partir de la **fiche PNJ** : âge, carrure, cheveux, vêtements, accessoire marquant.
+- Montrer le personnage **tel que les PJ le voient**, jamais son secret : un antagoniste jovial a l’air jovial ; au plus, un détail ambigu.
+- Plan taille ou buste, fond suggérant son lieu (bar, chapelle, ferme), flou et peu détaillé.
+- Format 3:4 (portrait).
+- Si la fiche ne suffit pas (traits du visage, couleur d’yeux), compléter et **signaler ce que j’ai inventé**.
+
+### Cartes et plans
+
+Limites à connaître et à rappeler au MJ : les générateurs **écrivent mal** (texte déformé) et **respectent mal une disposition précise**.
+
+- **Aucun texte** dans l’image (« no text, no labels, no letters ») : le MJ ajoute les légendes ensuite.
+- Décrire la disposition **explicitement** : orientation (« sea to the north »), position relative de chaque élément, distances approximatives. Se limiter aux éléments utiles au jeu.
+- **Carte pour les joueurs** ≠ **carte du MJ** : celle des joueurs ne montre rien de ce qu’ils ne doivent pas encore savoir.
+- Style carte (région, île) : « hand-drawn illustrated map, top-down view, ink and watercolor », avec la palette du scénario.
+- Plan de bâtiment (pièces, étages) : style par défaut **noir et blanc, feutre et crayon**, sans annotation (formule validée : « Top-down floor plan of […], hand-drawn with a black felt-tip pen and pencil on white paper, like a game master's handout. Black and white only. Thick walls drawn as solid black lines, light pencil hatching for shadows, simple furniture seen from above. No text, no labels, no letters, no numbers, no dimensions, no compass rose. »). Le contour, les ouvertures et les annexes suivent l’illustration extérieure validée. Un étage par image, en décrivant chaque pièce et sa position. Générer le rez-de-chaussée d’abord, puis chaque étage avec le plan précédent joint (« exactly the same outline as the reference plan ») ; préciser que l’escalier arrive **au-dessus de sa position à l’étage inférieur**. Si le résultat reste inexploitable, le MJ peut se rabattre sur Dungeondraft (plans) ou Wonderdraft (cartes régionales), plus longs à utiliser : je fournis alors la description pièce par pièce.
+
+## 6. Livraison
+
+- Le prompt dans un bloc de code, prêt à coller.
+- En dessous, en quelques puces : les choix notables, ce que j’ai inventé, la variante à essayer si le résultat déçoit.
+- Une image à la fois, sauf demande contraire.
+
+## 7. Analyse de l’image produite
+
+Le MJ donne le chemin du fichier (dans `assets/`) : je la lis, puis je la compare :
+
+- au **prompt** : éléments manquants, en trop, mal placés ;
+- au **scénario** : fidélité au texte, rien qui révèle un secret ;
+- aux **images déjà validées** : géographie, architecture, style.
+
+Je confirme ou nuance les défauts relevés par le MJ, je signale ceux qu’il n’a pas vus (brièvement s’ils sont mineurs), puis je propose une retouche ciblée (§ 2) ou, si les défauts sont nombreux, une régénération.
+
+**Ce que le générateur ajoute de lui-même devient canon** une fois l’image validée (ex. : un appentis apparu sur une façade) : le noter dans `prompts-images.md` et en tenir compte dans les images et plans suivants.
+
+## 8. Fichiers et tenue de `assets/prompts-images.md`
+
+Images, plans et fichier de prompts vont dans le sous-dossier `assets/` du scénario (le créer s’il n’existe pas). Nommage suggéré au MJ :
+
+- lieux et plans : `NN-lieu[-vN].jpeg` (ex. : `02-port-v3.jpeg`, `05-maison-pryce-rdc.jpeg`) ;
+- portraits : `pnj-prenom-nom.jpeg`.
+
+Toujours reprendre dans `prompts-images.md` le nom réel du fichier validé. Ajouter chaque prompt validé par le MJ, pas les brouillons, avec : références jointes, retouches appliquées (texte exact), détails inventés, ajouts du générateur devenus canon.
+
+```markdown
+# Prompts d’illustration : <titre du scénario>
+
+## Style
+<!-- bloc de style complet du scénario, palette comprise -->
+
+## Ambiance
+### <Lieu> (<scène du scénario>)
+<!-- prompt complet ; remarques : référence utilisée, retouches -->
+
+## PNJ
+### <Nom>
+
+## Cartes
+### <Carte> (joueurs / MJ)
+```

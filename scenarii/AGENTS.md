@@ -59,6 +59,10 @@ On part de l’ossature, du but et du synopsis validés (`brainstorming.md`), ou
 - Traque les incohérences : chronologie, motivations, moyens des PNJ, accès des PJ à chaque information clé (combien d’indices y mènent, et de quel poids ?), impasses, passages obligés, actions plausibles des PJ non prévues. Outil principal : le test de l’évidence (skill `developpement`, § 4).
 - Rends une liste hiérarchisée (bloquant / important / mineur) avec, pour chaque point, une piste de correction en une ligne. Ne réécris pas le scénario.
 
+### Illustrations
+
+Prompts pour générer les illustrations d’un scénario (vues d’ambiance, portraits de PNJ, cartes et plans) dans un style cohérent. Prompts, images et plans vont dans le sous-dossier `assets/` du scénario. Suivre le skill `illustrations`.
+
 ### En séance
 
 - Réponse **immédiate, courte et utilisable telle quelle** : quelques lignes, sans préambule, sans question en retour sauf si c’est indispensable.

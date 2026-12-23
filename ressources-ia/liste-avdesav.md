@@ -940,23 +940,14 @@ Fiable, bien dressé et qui cherchera dans la mesure de son intelligence à obé
 
 Un _Contact_ fournit des informations. Son coût dépend du type d’informations qu’il peut donner :
 
-  
-
 - Mineure : 2 pts
-  
-
 - Moyenne : 4 pts
-  
-
 - Assez importante : 6 pts
-  
-
 - Ultra secrète ou classifiée : 8 pts
 
 Pour déterminer si le _Contact_ peut fournir une information donnée, faire un jet sous 12.
 
 +2 pour une information d’un niveau inférieur
-
 -4 pour une information d’un niveau supérieur.
 
 Sur un échec critique, le _Contact_ se trompe ou ment.
@@ -967,22 +958,12 @@ Ce service n’est pas gratuit, à moins que le contact ne soit également un _A
 
 ### Ennemi (-5 à -40 pts)
 
-Une personne ou un groupe en veut personnel­lement au personnage.
-
-	
+Une personne ou un groupe en veut *personnel­lement* au personnage.
 
 - Individu assez puissant : -5 pts
-	
-
 - Redoutable spécimen ou groupe de 3 à 5 personnes moyennes : -10 pts
-	
-
 - Groupe moyen (6 à 20 personnes) : -20 pts
-	
-
 - Organisation importante ou groupe de taille moyenne comprenant des spécimens redoutables : -30 pts
-	
-
 - Gouvernement entier, guilde de puissants magiciens, organisation de super-héros, ou autres groupes composés de spécimens redoutables : -40 pts
 
 La valeur donnée suppose que l’_Ennemi_ veut activement nuire au personnage, sans nécessairement le tuer.
