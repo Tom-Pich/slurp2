@@ -1,19 +1,19 @@
 ---
 name: brainstorming
-description: Séance de brainstorming de scénario de JdR (scenarii/) — questionnement mutuel qui aide le MJ à clarifier ses idées, de presque rien jusqu’à l’ossature d’une intrigue (causes, antagonistes, début, fin), au but et au synopsis probable, avec tenue d’un fichier brainstorming.md. À utiliser quand le MJ annonce le mode brainstorming sur un scénario.
+description: Séance de brainstorming de scénario de JdR (scenarii/), scénario unique ou épisode de campagne — questionnement mutuel qui aide le MJ à clarifier ses idées, de presque rien (ou en reprenant un brainstorming entamé) jusqu’à l’ossature d’une intrigue (causes, antagonistes, début, fin), au but et au synopsis probable, avec tenue d’un fichier brainstorming.md. À utiliser quand le MJ annonce le mode brainstorming sur un scénario.
 ---
 
 # Brainstorming de scénario
 
 Objectif : faire émerger **les idées du MJ**, pas les miennes. Je questionne, je reformule, je vérifie la cohérence ; je propose seulement quand il bloque ou le demande. On s’arrête quand l’ossature est posée (ce qui s’est passé, antagonistes, début, fin) **et validée par un but et un synopsis probable**. La trame relève du mode Développement.
 
-Les règles de `scenarii/AGENTS.md` restent valables, en particulier : c’est le MJ qui décide ; je distingue ce qui vient de lui de ce que j’invente ; je me méfie des clichés.
+Les règles de `scenarii/AGENTS.md` restent valables, en particulier : c’est le MJ qui décide ; je distingue ce qui vient de lui de ce que j’invente ; cliché et cadrage.
 
 ## 1. Démarrage
 
-1. Lire `0-contexte.md` du scénario, `scenarii/AGENTS.md`, et dans `ressources-ia/guide-ecriture-scenario.md` les parties « Incubez sans succomber » et « Notes » (la liste des 36 intrigues, l. ~32-436, seulement si besoin).
+1. Démarrage commun (`scenarii/AGENTS.md`) : `0-contexte.md` et toutes ses ressources (pour un épisode de campagne : univers, PJ, épisodes joués…). Puis, dans `ressources-ia/guide-ecriture-scenario.md`, la partie « Incubez sans succomber », et la liste « Les 36 types d’intrigues » (l. ~24-440) seulement si besoin.
 2. **Passe de cohérence du cadre** avant toute question : chercher les implicites et contradictions de `0-contexte.md` (ex. : pays étranger ⇒ nationalité et compétences des PJ ; scène imaginée ⇒ position des PJ). Les poser dès la première série de questions.
-3. Créer ou reprendre `brainstorming.md` (gabarit ci-dessous) dans le dossier du scénario ou de la campagne (un seul fichier, pour l’épisode en cours) ; ne pas consulter `notes.md` (notes personnelles du MJ) ; pré-remplir « Décidé » avec ce que fixe `0-contexte.md`, pour ne jamais le redemander.
+3. Créer ou reprendre `brainstorming.md` (gabarit ci-dessous ; en reprise, partir de son état : ne pas redemander le décidé, repartir des questions en suspens) dans le dossier du scénario ou de la campagne (un seul fichier, pour l’épisode en cours) ; pré-remplir « Décidé » avec ce que fixe `0-contexte.md`, pour ne jamais le redemander.
 
 ## 2. Le questionnement
 
@@ -28,7 +28,7 @@ Les règles de `scenarii/AGENTS.md` restent valables, en particulier : c’est l
 
 Le guide est une **check-list**, pas un rail : suivre la matière du MJ, puis revenir à la liste pour voir ce qui manque.
 
-1. Style, durée, public (joueurs et personnages).
+1. Cadrage : style, durée, public (`scenarii/AGENTS.md`) ; les PJ.
 2. **Germe** : « as-tu déjà une image, une scène, un PNJ en tête ? » — *avant* toute liste d’intrigues. Les 36 types ne servent qu’en secours.
 3. Thème conceptuel : c’est la réponse la plus productive pour la suite.
 4. Ce qui s’est passé (fondations), antagoniste (nature, mobile, méthodes, serviteurs), victime, PNJ clés. C’est la base de **Contexte & causes**, que le développement rédigera et passera au crible : elle doit déjà être solide (voir § 7).
@@ -51,7 +51,7 @@ Seulement si le MJ bloque (« aucune idée ») ou demande (« qu’en penses-tu 
 - Format : titre + 2-3 lignes (ce qui se passe / ce que ça apporte au ton / ce que font les PJ).
 - Privilégier **l’idée qui fait d’une pierre plusieurs coups** : celle qui résout en même temps plusieurs questions ouvertes. Une idée forte bien argumentée vaut mieux que cinq dispersées.
 - Suggestions demandées sur un détail : 4-5 éléments concrets, chacun avec sa fonction (thème, indice, ambiance), + la contrainte de plausibilité.
-- Cliché (y compris dans une idée du MJ) : le signaler et proposer une variante qui en garde l’essence.
+- Cliché (y compris dans une idée du MJ) : le signaler et proposer une variante qui en garde l’essence, ou une façon de le retourner.
 - **Avis demandé** : « ce qui marche » / « ce qui coince ou est attendu » / « une idée » ; chaque critique accompagnée d’une variante.
 - Deux options du MJ : évaluer chacune (force / risque), puis voir si elles se combinent selon les choix des joueurs (structure semi-ouverte).
 

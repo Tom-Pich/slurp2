@@ -1,67 +1,82 @@
 ---
 name: developpement
-description: Développement de scénario de JdR (scenarii/), de l’ossature validée en brainstorming jusqu’au scénario jouable rédigé en HTML (contexte & causes, introduction, actes et scènes, paroxysme, épilogue, annexes), ou reprise d’un scénario déjà entamé à compléter ou améliorer. Valable pour tout genre (enquête, quête, action…). À utiliser quand le MJ annonce le mode développement sur un scénario.
+description: Développement de scénario de JdR (scenarii/), scénario unique ou épisode de campagne, de l’ossature validée en brainstorming ou d’une version yolo jusqu’au scénario jouable rédigé en HTML (contexte & causes, introduction, actes et scènes, paroxysme, épilogue, annexes), ou reprise d’un scénario déjà entamé à compléter ou améliorer. Valable pour tout genre (enquête, quête, action…). À utiliser quand le MJ annonce le mode développement sur un scénario.
 ---
 
 # Développement de scénario
 
 Objectif : transformer une ossature validée en **scénario jouable**, c’est-à-dire un ensemble de pièces (lieux, PNJ, informations, événements) que les PJ assembleront dans l’ordre qu’ils voudront, chacune avec sa logique interne. Le MJ décide ; je propose, je rédige, je vérifie la cohérence.
 
-Les règles de `scenarii/AGENTS.md` restent valables, en particulier : pas de « chien fou » (aucune piste majeure nouvelle sans demande), [à valider] sur ce que j’invente et qui a des conséquences, signaler les failles sans les corriger d’office.
+Règles propres à ce mode, en plus de `scenarii/AGENTS.md` :
 
-**Tout ne s’applique pas à tous les scénarios.** Une partie des points ci-dessous dépend du genre, de la durée ou du cadre (scénario court ou campagne, enquête ou exploration…). Les points marqués **(selon le cas)** ne s’imposent pas : au moment où l’un d’eux devient pertinent, je le **rappelle au MJ en une ligne** pour qu’il décide si on en tient compte. Je ne l’applique pas d’office et je ne le rappelle pas s’il ne concerne manifestement pas le scénario.
+- **Pas de « chien fou »** : aucune nouvelle piste narrative majeure (rebondissement, PNJ central, changement de motivation…) sans demande explicite du MJ. Tout ajout s’inscrit dans l’ossature validée.
+- Une faille qui semble exiger un changement de structure : la **signaler et proposer une correction**, sans l’intégrer d’office.
+- Ce que j’invente et qui a des conséquences sur l’intrigue est marqué **[à valider]** (§ 5).
+
+**Tout ne s’applique pas à tous les scénarios.** Les points marqués **(selon le cas)** dépendent du genre, de la durée ou du cadre : quand l’un d’eux devient pertinent, je le **rappelle au MJ en une ligne** pour qu’il décide. Je ne l’applique pas d’office, et je ne le rappelle pas s’il ne concerne manifestement pas le scénario.
 
 ## 1. Démarrage
 
-1. Lire `scenarii/AGENTS.md`, `0-contexte.md` du scénario et les ressources qu’il liste, puis `brainstorming.md`. Ne pas consulter `notes.md` (notes personnelles du MJ).
-2. Ce qu’on sait des **PJ** : `1c-pj.md` pour une campagne, sinon ce qu’en disent `0-contexte.md` et `brainstorming.md`. Repérer leurs objectifs, leur passé, ce qui leur est cher, leurs relations avec des PNJ, et leurs **ressources** (compétences, pouvoirs, matériel, contacts) : ce qui peut impliquer les PJ, et ce qui peut court-circuiter le scénario.
-3. Lire dans `ressources-ia/guide-ecriture-scenario.md` les parties « Scénario » et « Annexes » (l. ~746-1040), ainsi que les sections propres au genre du scénario s’il y en a (ex. : « Scénario d’enquête policière »). Le guide est une **check-list**, pas un rail ; ses conseils s’appliquent sans être cités dans le scénario.
-4. Identifier le point de départ :
-   - **Après un brainstorming** : `brainstorming.md` contient but, synopsis, décidé, questions en suspens. Le **but** et la **scène finale** servent de cap pendant tout le développement. S’il manque, le signaler. Trier les questions en suspens : **bloquantes** pour les fondations (à trancher d’abord, en série numérotée, chacune avec une proposition par défaut) ou **tranchables en cours de rédaction** (proposition [à valider] dans le texte).
-   - **Reprise** : lire **intégralement** `2-scenario.html` et l’état d’avancement de `0-contexte.md`. Rendre un court diagnostic : sections présentes ou manquantes, [à valider] restants, incohérences ou failles repérées (hiérarchisées). Proposer un plan de travail ; le MJ choisit par où commencer. Ne pas réécrire ce qui existe sans demande. Si Contexte & causes n’a jamais été passé au crible (§ 4), le proposer en premier, avant de poursuivre les actes.
+1. Démarrage commun (`scenarii/AGENTS.md`) : `0-contexte.md` et toutes ses ressources ; puis `brainstorming.md` s’il existe.
+2. Dans `ressources-ia/guide-ecriture-scenario.md` : les parties « Scénario » et « Annexes » (l. ~746-1040), et les sections propres au genre s’il y en a (ex. : « Scénario d’enquête policière »). Le guide est une **check-list**, pas un rail.
+3. Les **PJ** (fichiers de contexte, `brainstorming.md`, ou section « Les personnages » du scénario) : objectifs, passé, attaches, relations avec des PNJ, et **ressources** (compétences, pouvoirs, matériel, contacts) : ce qui peut les impliquer, et ce qui peut court-circuiter le scénario.
+4. Le point de départ :
+   - **Après un brainstorming** : `brainstorming.md` contient but, synopsis, décidé, questions en suspens. Le **but** et la **scène finale** servent de cap pendant tout le développement ; s’ils manquent, le signaler. Trier les questions en suspens : **bloquantes** pour les fondations (à trancher d’abord, en série numérotée, chacune avec une proposition par défaut) ou **tranchables en cours de rédaction** (proposition [à valider] dans le texte).
+   - **Reprise** : lire **intégralement** `2-scenario.html`. Rendre un court diagnostic : sections présentes ou manquantes, [à valider] restants, incohérences ou failles (hiérarchisées). Proposer un plan de travail ; le MJ choisit par où commencer. Ne pas réécrire ce qui existe sans demande. Si Contexte & causes n’a jamais été mis à l’épreuve (§ 4), le proposer en premier.
+   - **Après un yolo** (« Version yolo » en tête de `2-scenario.html`) : comme une reprise, mais rien n’y est validé par le MJ. Faire d’abord valider Contexte & causes, ses fragilités et les éventuels PJ prétirés, puis l’ossature des actes. Retirer la mention « Version yolo » quand tout est validé.
 
 ## 2. Ordre de travail
 
-Par petites sections, chacune soumise au MJ avant la suivante. Il répond souvent à une partie des questions seulement : reposer les autres plus tard, sans insister.
+Section par section : chacune est rédigée d’un trait, sans validation en cours de route, puis soumise au MJ avant la suivante. Il répond souvent à une partie des questions seulement : reposer les autres plus tard, sans insister.
 
 1. **Noms** : avant d’écrire une section, proposer en bloc [à valider] les noms dont elle a besoin (PNJ, lieux, objets) plutôt qu’écrire avec des périphrases.
-2. **Contexte & causes** : ce qui s’est réellement passé, indépendamment de ce que les PJ découvriront (qui, quoi, pourquoi, comment, quand, **où**), la situation (politique, sociale, géographique) qui l’a rendu possible, les **motivations et moyens de l’antagoniste**. Découpage type : passé lointain → ce que sont devenus les protagonistes → élément déclencheur → jours précédant l’entrée en jeu des PJ. Chronologie relative avec **J0 = entrée en jeu des PJ** (si le temps compte). Format rédigé : paragraphes concis, lisibles comme une histoire, repères de date en gras en tête de paragraphe. La rédaction est déjà un test : une histoire suivie révèle les trous que le vrac du brainstorming masquait ; chaque « on ne sait pas » devient une question au MJ, jamais un comblement silencieux.
-3. **Mise à l’épreuve de Contexte & causes** (§ 4) : simulation, arithmétique, variations, test de l’évidence. Le MJ tranche en bloc.
+2. **Contexte & causes** : ce qui s’est réellement passé, indépendamment de ce que les PJ découvriront (qui, quoi, pourquoi, comment, quand, **où**), la situation (politique, sociale, géographique) qui l’a rendu possible, les **motivations et moyens de l’antagoniste**. Découpage type : passé lointain → ce que sont devenus les protagonistes → élément déclencheur → jours précédant le début du scénario. La rédaction est déjà un test : une histoire suivie révèle les trous que le vrac du brainstorming masquait ; chaque « on ne sait pas » devient une question au MJ, jamais un comblement silencieux.
+3. **Mise à l’épreuve de Contexte & causes** (§ 4). Le MJ tranche en bloc.
 
-   **Verrou** : ni introduction ni acte tant que Contexte & causes n’est pas rédigé, mis à l’épreuve et validé par le MJ. L’introduction en dépend aussi (ce que savent les autorités, situation de départ des PJ).
+   **Verrou** : ni introduction ni acte tant que Contexte & causes n’est pas rédigé, mis à l’épreuve et validé par le MJ.
 4. **Introduction** : le MJ donne en général la mise en scène (lieu, point d’entrée, point d’arrêt) ; je remplis. Situation de départ des PJ ; ce qu’ils savent officiellement, **du point de vue de J0** (attention aux durées relatives). Planter dans les descriptions des éléments utiles plus tard, sans les désigner. Contrôler l’**accroche** :
    - vraisemblable dans l’univers, ni trop grosse (pas de choix) ni trop subtile (les PJ passent à côté), rapide ;
    - un objectif clair pour les PJ (au moins apparent) ;
    - ancrée si possible dans les objectifs, le passé ou les attaches des PJ, pour qu’ils entrent dans l’aventure de leur plein gré ;
    - (selon le cas) plusieurs accroches menant au même scénario ; groupe de PJ créés pour l’occasion : une raison d’être ensemble.
-5. **Architecture**, avant tout acte : découpage en actes, lieux, événements inconditionnels, structure (linéaire, ouverte, insulaire), circulation des informations clés, **courbe de tension** (montée jusqu’au paroxysme, mini-paroxysme en fin d’acte, de plus en plus fort). (Selon le cas) intrigues secondaires prévues par l’ossature, rebondissement à préparer, ouvertures vers la suite. La faire valider.
-6. **Chronologie** (annexe) : ce qui se passe si les PJ ne font rien. Utile tôt, car les actes y renvoient.
-7. **Actes**, un par un (format § 3). Paroxysme = dernière scène du dernier acte. Si l’écriture d’un acte révèle une faille du contexte, **remonter à la source** : corriger d’abord Contexte & causes (avec l’accord du MJ), puis répercuter dans les scènes ; ne pas colmater dans la scène.
+5. **Architecture**, avant tout acte : découpage en actes, lieux, événements inconditionnels, structure (linéaire, ouverte, insulaire), circulation des informations clés, **courbe de tension** (§ 5). (Selon le cas) intrigues secondaires prévues par l’ossature, rebondissement à préparer, ouvertures vers la suite. La faire valider.
+6. **Chronologie** (annexe), si le scénario en appelle une : utile tôt, car les actes y renvoient.
+7. **Actes**, un par un, jusqu’au paroxysme. Si l’écriture d’un acte révèle une faille du contexte, **remonter à la source** : corriger d’abord Contexte & causes (avec l’accord du MJ), puis répercuter dans les scènes ; ne pas colmater dans la scène.
 8. **Épilogue** : bref ; quelques images selon ce qu’ont fait les PJ. (Selon le cas, en campagne) une scène qui ouvre au moins deux pistes vers la suite ; une séance de débriefing et de gestion.
-9. **Annexes** : PNJ, géographie (§ 3).
+9. **Annexes** : PNJ, géographie.
 10. **Passe finale** (§ 6).
 
 Ne pas planifier le découpage en séances : le MJ le voit en jouant.
 
 ## 3. Format du scénario
 
-Écrire **directement en HTML** dans `2-scenario.html`, en partant du gabarit `scenarii/template-scenario.html` (à copier dans le dossier du scénario ; pour une campagne, ajouter sous le titre le lien vers `3-campagne.html`) ; styles dans `scenarii/scenarii.css`. Un brouillon en markdown devient vite trop touffu.
+Écrire **directement en HTML** dans `2-scenario.html`, en partant du gabarit `scenarii/template-scenario.html` (à copier dans le dossier du scénario ; pour une campagne, ajouter sous le titre le lien vers `3-campagne.html`) ; styles dans `scenarii/scenarii.css`. Le gabarit est un point de départ, pas un moule : la forme se choisit pour la clarté de lecture.
 
 ### Structure
 
 - Pas de `<h1>` (réservé au titre de campagne : un scénario unique peut en devenir une).
 - `<details open>` + `<h2>` titre ; `<p class="intro">` : **2 ou 3 phrases** (genre, cadre, ton, nombre de séances, objectif des PJ). Vraiment minimal : en cas de doute, plus court.
 - Chaque grande partie (Contexte & causes, Introduction, chaque acte, Épilogue) dans un `<details>` avec `<h3>` ; chaque scène ou sous-partie dans un `<details>` avec `<h4>`.
-- Si le scénario est riche en PNJ : en premier dans Contexte & causes, une sous-partie `<h4>` « Liste des personnages » (prénom, nom, fonction ; une ligne chacun, groupés si utile ; pas d’âge ni de description, réservés aux fiches).
+- **Paroxysme** : dernière scène (`<h4>`) du dernier acte ; un acte à part entière (`<h3>`) seulement s’il en a narrativement l’ampleur.
 - Annexes dans `<details class="appendice">` (`<h3>`), chaque annexe en `<details>` `<h4>`, sous-parties en `<h5>`.
 - **Commentaire `<!-- titre -->` juste au-dessus de chaque `<details>`**, pour naviguer dans le source.
 - Pas de numéro dans les titres de scène (l’ordre dépend des joueurs) ; renvoi entre scènes par leur titre entre guillemets.
-- Classes : `div.description` (texte à lire), `p.italic` (objectifs), `div.border.p-½` (encadré des indices, avec `p.fw-700` pour le libellé « Indices »), `.clr-red` (marques [à valider]), `.comment` (notes du MJ en séance).
+- Classes : `div.description` (texte à lire), `p.italic` (objectifs), `div.border.p-½` (encadré des indices, avec `p.fw-700` pour le libellé « Indices »), `.clr-red` (marques [à valider]), `.comment` (notes du MJ).
+
+### Contexte & causes
+
+- (Selon le cas) en premier, une sous-partie « Liste des personnages » (prénom, nom, fonction ; une ligne chacun, groupés si utile ; ni âge ni description, réservés aux fiches).
+- **Surnaturel manifeste** : ses règles sont fixes, écrites en liste (ce qu’il fait, ce qu’il demande, comment il s’arrête) ; les issues du paroxysme en découlent.
+- Paragraphes concis, lisibles comme une histoire, repères de date en gras en tête de paragraphe ; chronologie relative avec **J0 = début du scénario** (si le temps compte). Titres des sous-parties adaptés au scénario.
+
+### Les personnages
+
+Seulement pour des PJ prétirés : un `<h3>` entre Contexte & causes et Introduction, une sous-partie `<h4>` par PJ (4 par défaut) : nom et rôle, physique, caractère, pourquoi il est impliqué (« il fait partie de l’équipage » suffit), compétences et lacunes en termes qualitatifs, rien de chiffré.
 
 ### Acte et scène
 
 - **En-tête d’acte** (italique) : objectif, fausse piste éventuelle, structure, fin d’acte (mini-paroxysme). Si l’acte se joue différemment selon les choix antérieurs des PJ, une liste des cas en tête.
-- **Scène** : objectif en italique ; paragraphes courts (accès, PNJ, ce qu’on trouve, ce qu’on peut faire, les « si… ») ; description à lire seulement si utile ; puis, dans l’encadré `div.border.p-½`, la liste « Indices » : ce que la scène apporte (information, objet, allié, moyen d’avancer) avec sa **destination** (→ scène, acte).
+- **Scène** : objectif en italique ; paragraphes courts (accès, PNJ, ce qu’on trouve, ce qu’on peut faire, les « si… ») ; description à lire seulement si utile ; puis, dans l’encadré des indices, ce que la scène apporte (information, objet, allié, moyen d’avancer) avec sa **destination** (→ scène, acte).
 - En concevant chaque scène (format IARR du guide), avoir en tête :
   - **ce qu’elle apporte** au scénario (tension, obstacle, objectif atteint, ambiance, indice, organisation) ; varier les types d’une scène à l’autre ;
   - un **obstacle** (physique, relationnel, informationnel), pour que les PJ n’aient pas l’impression de se promener ;
@@ -72,11 +87,11 @@ Ne pas planifier le découpage en séances : le MJ le voit en jouant.
 
 ### Chronologie (annexe)
 
-- Par jour (J0, J+1…) si le temps est compté ; sinon par étape, dans l’ordre probable, sans dates. En tête de chaque jour ou étape, ce qui évolue en continu (météo, état d’une victime, menace qui avance : le compte à rebours).
-- Puis événements horodatés (horaires indicatifs) ; les conditionnels marqués « si ». Section « Fil continu » pour le permanent.
-- Une ligne par événement : le **quand** et le **si**. Le détail (dialogues, réactions, indices) reste dans la scène.
-- Ne pas redoubler ce qui est déjà dans Contexte & causes.
-- Densité appréciée : chaque événement relié à un PNJ ou à une information.
+Ce qui se passe si les PJ ne font rien. Tous les scénarios n’en appellent pas une, ou pas une stricte : au cas par cas.
+
+- Par jour (J0, J+1…) si le temps est compté ; sinon par étape, dans l’ordre probable, sans dates. Ce qui évolue en continu (météo, état d’une victime, menace qui avance) : en tête de chaque jour, ou dans une section « Fil continu ».
+- Une ligne par événement : le **quand** (horaires indicatifs) et le **si** (conditionnels). Le détail (dialogues, réactions, indices) reste dans la scène ; rien de ce que dit déjà Contexte & causes. Densité appréciée : chaque événement relié à un PNJ ou à une information.
+- Forme HTML selon la densité : un `<h5>` par jour s’il s’y passe plusieurs choses ; sinon une seule liste, un item par jour (jour en gras en tête). Jamais une série de listes à un seul élément.
 
 ### Annexes PNJ et géographie
 
@@ -109,16 +124,11 @@ L’outil central contre l’enlisement.
 
 ## 5. Points de vigilance
 
-### Ce que je n’écris pas
-
-- **Pas de jets** (compétences, difficultés) : le MJ les choisit en séance. Décrire l’action et ses conséquences, pas la mécanique. Ne pas chercher de compétence.
-- **Pas de conseils du guide dans le scénario** (« ne pas dépendre d’un seul jet », « scène mémorable »…) : les appliquer sans les nommer.
-- Pas de détail sur un point mal connu : vérifier dans `brainstorming.md` et le scénario ce qui est fixé ; proposer plus ouvert sur le reste.
-
 ### Ce que j’invente
 
 - Un point **non précisé** ne se tranche pas en silence : question au MJ, ou proposition [à valider] **sur l’élément entier**, avec la raison en une ligne. Une déduction n’est pas un fait.
 - Quand une déduction révèle un problème de plausibilité, **poser le problème** (« si X, alors pourquoi Y ? ») plutôt que le résoudre par un choix implicite.
+- Pas de détail sur un point mal connu : vérifier dans `brainstorming.md` et le scénario ce qui est fixé ; proposer plus ouvert sur le reste.
 - Les éléments de décor passent aussi le test de plausibilité ; signaler un fait réel qui les étaierait plutôt que les imposer.
 
 ### Jouabilité
@@ -129,13 +139,13 @@ L’outil central contre l’enlisement.
 - Une **fausse piste** doit être liée à l’affaire en cours par un lien concret (contact, présence, conflit récent). Test : « qu’est-ce qui pousserait les PJ à la suivre ? » Elle rapporte quand même quelque chose (une information, un allié, un témoin).
 - (Selon le cas) **Intrigues secondaires** : seulement si l’ossature en prévoit (scénario long, campagne) ; elles ramènent vite à l’intrigue principale et se résolvent avant le paroxysme.
 - (Selon le cas) **Rebondissement** : le préparer par deux indices placés avant, pour qu’il ne paraisse pas tiré du chapeau. Un PNJ important gagne à être croisé plusieurs fois avant son rôle décisif.
-- **Tension** : la tension de fond monte jusqu’au paroxysme et ne retombe qu’après ; les pics alternent avec des moments plus calmes, chacun plus fort que le précédent.
+- **Tension** : la tension de fond monte jusqu’au paroxysme et ne retombe qu’après ; les pics (mini-paroxysme en fin d’acte) alternent avec des moments plus calmes, chacun plus fort que le précédent.
 - **Paroxysme** : la partie la plus détaillée du scénario.
   - **Tous les chemins y mènent**, même si les PJ ont manqué une partie de l’aventure.
   - Prévoir les cas selon ce que savent les PJ et comment ils ont traité les PNJ ; plusieurs issues indépendantes.
   - Repérer les solutions faciles ou prévisibles et les rendre inopérantes à ce moment-là.
   - Chercher un **choix moral** qui fait écho au thème.
-- (Selon le cas, en campagne) faire apparaître des **éléments emblématiques de l’univers** (`1a-monde.md`), même en simple décor ; glisser des **ouvertures** vers les scénarios suivants.
+- (Selon le cas, en campagne) faire apparaître des **éléments emblématiques de l’univers** (fichiers de contexte), même en simple décor ; glisser des **ouvertures** vers les scénarios suivants.
 
 ## 6. Fichiers et passe finale
 
