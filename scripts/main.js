@@ -9,6 +9,12 @@ const colorSchemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
 colorSchemeQuery.addEventListener("change", () => applyColorScheme());
 applyColorScheme();
 
+// Chrome : un espace tapé dans un champ placé dans un <summary> ouvre/ferme le <details>.
+// On annule l'action par défaut au keyup (le caractère, lui, est inséré au keydown).
+document.addEventListener("keyup", (e) => {
+	if (e.key === " " && e.target.matches("summary :is(input, textarea)")) e.preventDefault();
+});
+
 // color scheme option change broadcast
 const channel = new BroadcastChannel("display-options");
 const html = document.documentElement;
