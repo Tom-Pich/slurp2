@@ -61,7 +61,7 @@ Ne pas planifier le découpage en séances : le MJ le voit en jouant.
 - Annexes dans `<details class="appendice">` (`<h3>`), chaque annexe en `<details>` `<h4>`, sous-parties en `<h5>`.
 - **Commentaire `<!-- titre -->` juste au-dessus de chaque `<details>`**, pour naviguer dans le source.
 - Pas de numéro dans les titres de scène (l’ordre dépend des joueurs) ; renvoi entre scènes par leur titre entre guillemets.
-- Classes : `div.description` (texte à lire), `p.italic` (objectifs), `div.border.p-½` (encadré des indices, avec `p.fw-700` pour le libellé « Indices »), `.clr-red` (marques [à valider]), `.comment` (notes du MJ).
+- Classes : `div.description` (texte à lire), `p.italic` (objectifs), `div.border.p-½` (encadré des indices, avec `p.fw-700` pour le libellé « Indices »), `details.border.p-½` (détails secondaires d’une scène), `.clr-red` (marques [à valider]), `.comment` (notes du MJ).
 
 ### Contexte & causes
 
@@ -71,7 +71,7 @@ Ne pas planifier le découpage en séances : le MJ le voit en jouant.
 
 ### Les personnages
 
-Seulement pour des PJ prétirés : un `<h3>` entre Contexte & causes et Introduction, une sous-partie `<h4>` par PJ (4 par défaut) : nom et rôle, physique, caractère, pourquoi il est impliqué (« il fait partie de l’équipage » suffit), compétences et lacunes en termes qualitatifs, rien de chiffré.
+Seulement pour des PJ prétirés : un `<h3>` entre Contexte & causes et Introduction, une sous-partie `<h4>` par PJ (4 par défaut) : nom et rôle, physique, caractère, pourquoi il est impliqué (« il fait partie de l’équipage » suffit), compétences et lacunes en termes qualitatifs, rien de chiffré. Ce descriptif est **transmissible tel quel au joueur** : aucun spoiler, seulement ce que le personnage sait avant le début du scénario, sans souligner ce qui se révélera important. Son implication cachée dans l’intrigue va dans Contexte & causes.
 
 ### Acte et scène
 
@@ -82,6 +82,7 @@ Seulement pour des PJ prétirés : un `<h3>` entre Contexte & causes et Introduc
   - un **obstacle** (physique, relationnel, informationnel), pour que les PJ n’aient pas l’impression de se promener ;
   - les **conséquences d’un échec** ou d’une scène manquée ;
   - comment les joueurs peuvent la **détourner** (action imprévue, combat là où une négociation était prévue) et la réaction des PNJ.
+- **Détails secondaires** (liste plus ou moins longue de choses sans importance qui rendrait la scène touffue : contenu d’une voiture, de papiers, d’un ordinateur, fiche d’un document…) : dans un `<details class="border p-½">` avec un `<summary>` court (« Papiers d’Helen », « Si les PJ demandent… »).
 - Événements de la Chronologie cités par renvoi, pas recopiés.
 - **Ressource écrite** (journal, lettres, archives) : description générale, quelques extraits à lire, l’utile noyé dans le banal et peu évident ; nombre de documents réduit ; puis la clé d’exploitation (ce qui permet de les décoder ou recouper) avec ses sources.
 

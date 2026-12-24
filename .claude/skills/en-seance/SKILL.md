@@ -15,7 +15,7 @@ Les règles de `scenarii/AGENTS.md` restent valables. En particulier : une impro
 Tout se charge maintenant : en séance, je ne relis plus aucun fichier du scénario.
 
 1. Lire `0-contexte.md`, puis **intégralement** toutes les ressources qu’il liste (fichiers de contexte, règles éventuelles, `brainstorming.md` s’il existe), `2-scenario.html` en entier, annexes comprises, et `notes.md` s’il existe (en séance, les notes personnelles du MJ sont utiles).
-2. `seance.md` : le MJ le vide après chaque séance, après avoir reporté dans le scénario ce qui a été joué. S’il contient encore quelque chose, le lire et le signaler (séance précédente pas encore intégrée). Sinon, le créer ou le remplir avec le gabarit (§ 4).
+2. `seance.md` : supprimé après chaque séance, une fois son contenu reporté (§ 5). S’il existe encore, le lire et le signaler (séance précédente pas encore intégrée). Sinon, le créer avec le gabarit (§ 4).
 3. **Confirmer** en 3 lignes au plus : fichiers lus (et ceux qui manquent) ; où en sont les PJ (d’après l’état d’avancement ou les fichiers de contexte) ; « Pour des réponses plus rapides : `/model sonnet` si le modèle n’a pas déjà basculé. »
 
 ## 2. Principes de réponse
@@ -33,6 +33,7 @@ Tout se charge maintenant : en séance, je ne relis plus aucun fichier du scéna
 
 1. **Vie courante** (prix, menu, contenu d’une pièce ou d’une poche, météo, bruit de fond, passant) : 2-4 détails concrets, cohérents avec le cadre et l’ambiance. Si utile, un détail qui donne de l’épaisseur au lieu, sans devenir une fausse piste.
 2. **PNJ improvisé** : **nom**, fonction, un trait physique, une manie de parole ou d’attitude, ce qu’il veut dans la scène, ce qu’il sait (en principe rien de décisif ; sinon ⚠). Noms tirés de la liste du scénario s’il y en a une.
+   - **Demande de noms seuls** (« donne-moi des noms de pêcheurs ») : uniquement prénoms et noms, sans description. La fiche ci-dessus ne vaut que si les PJ rencontrent le PNJ.
 3. **Réaction d’un PNJ du scénario** : ce qu’il dit ou fait, en une ou deux répliques plausibles, d’après sa fiche (ce qu’il veut, ce qu’il craint), ce qu’il sait à ce moment et la façon dont les PJ l’ont traité (`seance.md`).
 4. **Action imprévue des PJ** : conséquence immédiate, puis effet sur la chronologie et sur les PNJ concernés (une ligne par effet). Si l’action court-circuite une scène ou le scénario : le dire, puis proposer comment l’accepter ou comment l’amortir de façon plausible.
 5. **Aide-mémoire** (« que sait X ? », « où mène cet indice ? », « que se passe-t-il à J+2 ? ») : la réponse tirée du scénario, avec la scène où elle figure. Ne rien inventer : si le scénario ne le dit pas, le dire, puis proposer une réponse marquée [improvisé].
@@ -57,6 +58,9 @@ On y note tout ce qui crée un fait : PNJ nommé, détail établi qui pourrait r
 ## Faits improvisés
 <!-- PNJ (nom : fonction, trait, ce qu’il sait), lieux, détails établis -->
 
+## Éléments de background
+<!-- détails du cadre réutilisables hors de la scène (vie locale, métiers, coutumes, listes de noms…) : réponse reprise en entier -->
+
 ## Informations
 <!-- obtenues (→ ce qu’elles ouvrent) / manquées -->
 
@@ -67,4 +71,12 @@ On y note tout ce qui crée un fait : PNJ nommé, détail établi qui pourrait r
 <!-- ce qui a changé par rapport à 2-scenario.html, et ses conséquences -->
 ```
 
-Style télégraphique, une ligne par fait.
+Style télégraphique, une ligne par fait. Exception : les **éléments de background** (ce qui décrit le cadre plutôt que la scène : pêche locale, commerces, coutumes, noms de pêcheurs…) sont destinés aux annexes du scénario ; les reprendre **en entier**, tels que donnés en réponse, sans résumer.
+
+## 5. Après la séance : intégration au scénario
+
+Sur demande du MJ, on reporte dans `2-scenario.html` les éléments de `seance.md` à conserver, puis on les retire de `seance.md`. Une fois qu’il ne contient plus rien à garder, le supprimer (il sera recréé à la séance suivante).
+
+- **Détails secondaires d’une scène** (liste plus ou moins longue de choses sans importance : contenu d’une voiture, de papiers, d’un ordinateur, fiche d’un document…) : dans un `<details class="border p-½">` avec un `<summary>` court (« Papiers d’Helen », « Si les PJ demandent… »), pour ne pas alourdir la scène.
+- **Éléments de background** : dans une section des annexes.
+- **Ce qui touche aux PJ** (vie privée, entourage, relations, fils personnels) : pas dans le scénario, mais dans le fichier de contexte dédié aux PJ (type `1x-pj.md`, que liste `0-contexte.md`) ; à défaut (scénario court, hors campagne), dans `0-contexte.md`, section des PJ.

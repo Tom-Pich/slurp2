@@ -1,6 +1,6 @@
 # Compétences
 
-_Généré le 29/10/2026 à 10:30_
+_Généré le 24/12/2026 à 11:03_
 
 ---
 
@@ -289,7 +289,7 @@ Connaissance des us et coutumes, des traditions, des croyances et du mode de vie
 
 Permet à un voyageur de s'intégrer dans une société étrangère sans commettre d'impair culturel majeur, de comprendre les tabous locaux, les règles d'hospitalité et les valeurs morales de la population.
 
-Culture d'origine (Culture maternelle) : le score par défaut vaut Int + 4 ± _Statut social_. Un jet n'est demandé que pour des traditions régionales oubliées, des superstitions locales rares ou des rites ancestraux complexes. 
+Culture d'origine (Culture maternelle) : le score par défaut vaut _Int_ + 4 ± _Statut social_. Un jet n'est demandé que pour des traditions régionales oubliées, des superstitions locales rares ou des rites ancestraux complexes. 
 
 Ne couvre pas l'étiquette formelle des élites et des cours (voir _Savoir-vivre_).
 
@@ -344,6 +344,14 @@ Connaissance des œuvres écrites, des différents courants littéraires et des 
 ### Médecine – I-6
 
 Diagnostiquer et soigner une maladie. Il existe des spécialisations liées aux médecines « alternatives ». Selon l’univers de jeu, une spécialisation peut être obligatoire ou optionnelle
+
+### Météorologie – I-4
+
+Prévoir l'évolution du temps et comprendre les phénomènes atmosphériques : vent, précipitations, orages, brouillard, gel, etc.
+
+Selon l'époque et la culture, cette compétence repose sur l'observation de la nature (nuages, vent, comportement des animaux) et la tradition orale, sur des instruments (baromètre, thermomètre) ou sur des données satellitaires et des modèles numériques. Le savoir et le matériel disponibles déterminent la précision et l'échéance des prévisions : de quelques heures à un jour ou deux par simple observation, jusqu'à plusieurs jours avec des moyens modernes.
+
+L'étude théorique de l'atmosphère et la conception de modèles relèvent de _Physique_ et de _Mathématiques_.
 
 ### Mythes & légendes – I-4
 

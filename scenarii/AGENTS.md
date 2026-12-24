@@ -20,8 +20,9 @@ Chaque sous-dossier de `scenarii/` est un dossier de scénario (scénario unique
 - `3-campagne.html` : pour une campagne, tous les scénarios déjà joués.
 - `brainstorming.md` : tant que la création n’est pas finalisée ; brainstorming, puis ce qui n’est pas encore intégré au scénario.
 - `notes.md` : mes notes personnelles, à ne pas consulter lors d’un travail conjoint sur un scénario (sauf en séance).
-- `seance.md` : faits improvisés pendant la séance en cours (skill `en-seance`) ; je le vide après chaque séance, une fois le scénario mis à jour.
+- `seance.md` : faits improvisés pendant la séance en cours (skill `en-seance`) ; supprimé après chaque séance, une fois le scénario mis à jour.
 - `assets/` : plans et illustrations.
+- `pj/` : un fichier par PJ créé avec le skill `creation-pj` (questionnaire, réponses du joueur, fiche).
 - D’autres fichiers éventuels : seuls comptent ceux que présente `0-contexte.md`.
 - `_corbeille/` : à ignorer totalement.
 
@@ -72,6 +73,10 @@ D’une ossature validée en brainstorming, d’une version yolo ou d’un déve
 ### Illustrations
 
 Prompts pour générer les illustrations d’un scénario (vues d’ambiance, portraits de PNJ, cartes et plans) dans un style cohérent. Prompts, images et plans vont dans le sous-dossier `assets/` du scénario. Suivre le skill `illustrations`.
+
+### Création de PJ
+
+PJ prétiré ou personnage de campagne : contexte, questionnaire au joueur, puis fiche chiffrée, souvent sur plusieurs sessions. Suivre le skill `creation-pj`.
 
 ### En séance
 

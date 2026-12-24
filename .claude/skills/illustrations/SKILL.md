@@ -11,7 +11,7 @@ Objectif : des prompts **prêts à coller**, fidèles au scénario, qui produise
 
 1. Lire le `0-contexte.md` du scénario, puis les passages du scénario qui décrivent l’image demandée (texte à lire, fiche PNJ, annexe géographie). Pas besoin de relire tout le scénario à chaque image.
 2. Lire `assets/prompts-images.md` dans le dossier du scénario, s’il existe : style déjà validé, images déjà faites. Le sous-dossier `assets/` contient aussi les illustrations et plans générés.
-3. **Palette et ambiance du scénario** : si `0-contexte.md` n’a pas de section « Illustrations », en proposer une (palette de 3-4 couleurs, ambiance en quelques mots, clichés à exclure), tirée du ton et du cadre ; après validation, l’ajouter à `0-contexte.md`.
+3. **Palette et ambiance du scénario** : si `assets/prompts-images.md` n’a pas de section « Illustrations », en proposer une (palette de 3-4 couleurs, ambiance en quelques mots, clichés à exclure), tirée du ton et du cadre ; après validation, l’ajouter au début de `assets/prompts-images.md`, juste après le titre principal.
 
 ## 2. L’outil : Nano Banana (Gemini)
 
@@ -40,13 +40,13 @@ Dans cet ordre :
 
 ## 4. Style par défaut
 
-Socle commun à tous les scénarios ; seule la partie palette change, selon le `0-contexte.md` du scénario :
+Socle commun à tous les scénarios ; seule la partie palette change, selon le `assets/prompts-images.md` du scénario :
 
 ```
 Style: semi-realistic digital painting with subtle ink outlines, textured brushwork, moody graphic novel atmosphere, muted desaturated palette of <PALETTE DU SCÉNARIO>. Not photorealistic, no photographic details.
 ```
 
-Un scénario peut s’écarter du socle (autre genre, autre époque) si son `0-contexte.md` le précise.
+Un scénario peut s’écarter du socle (autre genre, autre époque) si son `assets/prompts-images.md` le précise.
 
 ## 5. Règles par type d’image
 

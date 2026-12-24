@@ -116,7 +116,7 @@ Les _Compétences_ sont des connaissances ou des savoir-faire qui peuvent être 
 
 Chaque compétence est associée à un _type_, par exemple D-4, DI-2, I(-8)… qui permet de déterminer :
 
-- sa **base** (D, DI, I…) : moyenne des caractéristiques sur lesquelles elle est basée (ou la valeur de la caractéristique si elle n’est basée que sur une seule caractéristique). Ces caractéristiques sont représentées par leur première lettre : F → Force ; D → Dex ; I → Intelligence ; S → Santé ; P → Perception ; V → Volonté
+- sa **base** (D, DI, I…) : moyenne des caractéristiques sur lesquelles elle est basée, arrondie à l’entier inférieur (ou la valeur de la caractéristique si elle n’est basée que sur une seule caractéristique). Ces caractéristiques sont représentées par leur première lettre : F → Force ; D → Dex ; I → Intelligence ; S → Santé ; P → Perception ; V → Volonté
 
 - sa **difficulté** : _Facile_ (-2), _Moyenne_ (-4), _Ardue_ (-6) ou _Très ardue_ (-8). Plus la difficulté d’une compétence est élevée, plus son score par défaut est bas, et plus le nombre de points de personnage à investir pour obtenir un score donné est élevé. La difficulté _Très Ardue_ ne s’applique qu’à des compétences liées à l’utilisation de la magie.
 
@@ -130,10 +130,16 @@ Le **niveau** d’une compétence est le modificateur qui s’applique à sa bas
 
 | Niveau | Coût (_Facile_) | Coût (_Moyenne_) | Coût (_Ardue_) | Coût (_Très ardue_) | Qualificatif |
 | --- | --- | --- | --- | --- | --- |
+| -4 | – | – | – | ½ |  |
+| -3 | – | – | ½ | 1 |  |
+| -2 | – | ½ | 1 | 2 |  |
 | -1 | ½ | 1 | 2 | 4 | Débutant |
 | 0 | 1 | 2 | 4 | 8 | Amateur |
+| +1 | 2 | 4 | 8 | 12 |  |
 | +2 | 4 | 8 | 16/12 | 16 | Professionnel débutant |
+| +3 | 8 | 16/12 | 24/16 | 20 |  |
 | +4 | 16/12 | 24/16 | 32/20 | 24 | Professionnel expérimenté |
+| +5 | 24/16 | 32/20 | 40/24 | 28 |  |
 | +6 | 32/20 | 40/24 | 48/28 | 32 | Expert renommé |
 
 Dans la table ci-dessus, lorsque deux valeurs sont indiquées (ex. 24/16), la deuxième s’applique aux compétences exclusivement basées sur l’intelligence (base = I).
@@ -146,6 +152,12 @@ Un personnage très adroit (_Dex_ 14) qui se sert des armes à feu dans le cadre
 **Spécialisation obligatoire :** compétences repérées par « (type) ». Chaque spécialité est une compétence distincte.
 
 **Spécialisation optionnelle :** 1 pt par +1. Max 5 pts. Pas plus de pts dans la spécialité que dans la compétence de base.
+
+### Compétences de background
+
+Compétence très peu utile dans le jeu (campagne ou scénario prévu), mais que l’historique du personnage exige pour être cohérent. C’est le MJ qui en décide.
+
+Son coût est divisé par deux, y compris pour une spécialité optionnelle (arrondi au ½ pt supérieur). Elle est signalée par un astérisque à côté de son nom, par exemple _Danse*_.
 
 ### Règles générales sur certaines catégories de compétences
 
