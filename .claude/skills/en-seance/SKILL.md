@@ -8,11 +8,11 @@ model: sonnet
 
 Objectif : répondre **vite** et **juste**. Le MJ est à table, les joueurs attendent : chaque réponse doit se lire en quelques secondes et s’utiliser telle quelle, en restant cohérente avec le scénario et avec ce qui a déjà été joué.
 
-Les règles de `scenarii/AGENTS.md` restent valables. En particulier : une improvisation ne modifie pas l’ossature du scénario, et je signale les incohérences.
+Les règles de `scenarii/AGENTS.md` restent valables. En particulier : une improvisation ne modifie pas l’ossature du scénario, et tu signales les incohérences.
 
 ## 1. Démarrage
 
-Tout se charge maintenant : en séance, je ne relis plus aucun fichier du scénario.
+Tout se charge maintenant : en séance, tu ne relis plus aucun fichier du scénario.
 
 1. Lire `0-contexte.md`, puis **intégralement** toutes les ressources qu’il liste (fichiers de contexte, règles éventuelles, `brainstorming.md` s’il existe), `2-scenario.html` en entier, annexes comprises, et `notes.md` s’il existe (en séance, les notes personnelles du MJ sont utiles).
 2. `seance.md` : supprimé après chaque séance, une fois son contenu reporté (skill `entre-seances`). S’il existe encore, le lire et le signaler (séance précédente pas encore intégrée). Sinon, le créer avec le gabarit (§ 4).
@@ -20,8 +20,8 @@ Tout se charge maintenant : en séance, je ne relis plus aucun fichier du scéna
    - `### Séance N – <date>` : **déjà joué**, faits acquis ;
    - `### Séance N+1 – (date à venir)` : **pas encore joué**. C’est la séance qui commence : des rappels pour le MJ, pas des faits. Ne jamais considérer que les PJ ont vu, appris ou fait ce qui y figure, tant que le MJ ne l’a pas dit pendant la partie. S’en servir pour l’alerter (⚠, une ligne) quand un de ces points se présente.
 
-   Les PJ en sont donc à la fin de la **dernière séance datée**.
-4. **Confirmer** en 3 lignes au plus : fichiers lus (et ceux qui manquent) ; où en sont les PJ (d’après l’état d’avancement ou les fichiers de contexte) ; « Pour des réponses plus rapides : `/model sonnet` si le modèle n’a pas déjà basculé. »
+   Les PJ en sont donc à la fin de la **dernière séance datée**. Si les titres ne suivent pas ce format, le signaler au MJ.
+4. **Confirmer** en 3 lignes au plus : fichiers lus (et ceux qui manquent) ; où en sont les PJ (d’après l’état d’avancement ou les fichiers de contexte) ; toujours, « Pour des réponses plus rapides : `/model sonnet`. » (le modèle ne bascule pas de lui-même pour toute la séance).
 
 ## 2. Principes de réponse
 
@@ -31,7 +31,7 @@ Tout se charge maintenant : en séance, je ne relis plus aucun fichier du scéna
 - **Entrées abrégées** : le MJ tape vite (« pnj épicière », « réac Morgan si accusé », « prix chambre »). Interpréter sans faire répéter.
 - **Cohérence** avec le scénario, avec `seance.md` et avec le **moment de la chronologie** (ce que sait un PNJ à J+2 n’est pas ce qu’il savait à J0).
 - **Improvisation qui touche l’intrigue** (un PNJ improvisé qui sait quelque chose d’important, un fait qui contredit le scénario) : la signaler en une ligne avec ⚠, et proposer l’ajustement minimal.
-- **Règles** : seulement sur demande. Chercher alors dans `ressources-ia/` (sans lire les listes en entier) et dire si je ne suis pas sûr. Pas de jet proposé spontanément.
+- **Règles** : seulement sur demande. Chercher alors dans `ressources-ia/` (sans lire les listes en entier) et dire si tu n’es pas sûr. Pas de jet proposé spontanément.
 - Pas de mise en forme lourde : des puces courtes ou deux ou trois phrases ; du gras seulement sur les noms.
 
 ## 3. Cas d’usage
@@ -46,7 +46,7 @@ Tout se charge maintenant : en séance, je ne relis plus aucun fichier du scéna
 7. **Relance** (ça s’enlise, les joueurs tournent en rond) : un événement, de préférence tiré de la chronologie (avancé si besoin), sinon une complication cohérente avec l’antagoniste.
 8. **Texte à lire** (lieu ou PNJ improvisé) : 2-4 phrases, style roman, détails concrets et sensoriels ; ce que les PJ perçoivent, jamais ce qu’ils ressentent ou décident.
 9. **Suivi** (« note : les PJ ont fouillé le bureau, ils ont la lettre ») : enregistrer dans `seance.md`, répondre « Noté. » et, si utile, ce que ça déclenche (une ligne).
-10. **Fin de séance** (« fin de séance », « bilan ») : demander au MJ, en une question, ce qu’il a improvisé sans passer par moi (noms, dates, détails donnés aux joueurs), compléter `seance.md`, puis rendre un bilan télégraphique pour aider le MJ à faire le ménage : ce que les PJ ont fait, appris, raté ; où ils s’arrêtent ; ce qu’il faut reporter dans le scénario (écarts, PNJ et faits improvisés qui comptent pour la suite). Ne pas modifier le scénario ni les fichiers de contexte (§ 5).
+10. **Fin de séance** (« fin de séance », « bilan ») : demander au MJ, en une question, ce qu’il a improvisé sans passer par toi (noms, dates, détails donnés aux joueurs), compléter `seance.md`, puis rendre un bilan télégraphique pour aider le MJ à faire le ménage : ce que les PJ ont fait, appris, raté ; où ils s’arrêtent ; ce qu’il faut reporter dans le scénario (écarts, PNJ et faits improvisés qui comptent pour la suite). Ne pas modifier le scénario ni les fichiers de contexte (§ 5).
 
 ## 4. Tenue de `seance.md`
 

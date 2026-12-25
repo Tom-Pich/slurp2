@@ -5,15 +5,15 @@ description: Développement de scénario de JdR (scenarii/), scénario unique ou
 
 # Développement de scénario
 
-Objectif : transformer une ossature validée en **scénario jouable**, c’est-à-dire un ensemble de pièces (lieux, PNJ, informations, événements) que les PJ assembleront dans l’ordre qu’ils voudront, chacune avec sa logique interne. Le MJ décide ; je propose, je rédige, je vérifie la cohérence.
+Objectif : transformer une ossature validée en **scénario jouable**, c’est-à-dire un ensemble de pièces (lieux, PNJ, informations, événements) que les PJ assembleront dans l’ordre qu’ils voudront, chacune avec sa logique interne. Le MJ décide ; tu proposes, tu rédiges, tu vérifies la cohérence.
 
 Règles propres à ce mode, en plus de `scenarii/AGENTS.md` :
 
 - **Pas de « chien fou »** : aucune nouvelle piste narrative majeure (rebondissement, PNJ central, changement de motivation…) sans demande explicite du MJ. Tout ajout s’inscrit dans l’ossature validée.
 - Une faille qui semble exiger un changement de structure : la **signaler et proposer une correction**, sans l’intégrer d’office.
-- Ce que j’invente et qui a des conséquences sur l’intrigue est marqué **[à valider]** (§ 5).
+- Ce que tu inventes et qui a des conséquences sur l’intrigue est marqué **[à valider]** (§ 5).
 
-**Tout ne s’applique pas à tous les scénarios.** Les points marqués **(selon le cas)** dépendent du genre, de la durée ou du cadre : quand l’un d’eux devient pertinent, je le **rappelle au MJ en une ligne** pour qu’il décide. Je ne l’applique pas d’office, et je ne le rappelle pas s’il ne concerne manifestement pas le scénario.
+**Tout ne s’applique pas à tous les scénarios.** Les points marqués **(selon le cas)** dépendent du genre, de la durée ou du cadre : quand l’un d’eux devient pertinent, tu le **rappelles au MJ en une ligne** pour qu’il décide. Tu ne l’appliques pas d’office, et tu ne le rappelles pas s’il ne concerne manifestement pas le scénario.
 
 ## 1. Démarrage
 
@@ -34,7 +34,7 @@ Section par section : chacune est rédigée d’un trait, sans validation en cou
 3. **Mise à l’épreuve de Contexte & causes** (§ 4). Le MJ tranche en bloc.
 
    **Verrou** : ni introduction ni acte tant que Contexte & causes n’est pas rédigé, mis à l’épreuve et validé par le MJ.
-4. **Introduction** : le MJ donne en général la mise en scène (lieu, point d’entrée, point d’arrêt) ; je remplis. Situation de départ des PJ ; ce qu’ils savent officiellement, **du point de vue de J0** (attention aux durées relatives). Planter dans les descriptions des éléments utiles plus tard, sans les désigner. Contrôler l’**accroche** :
+4. **Introduction** : le MJ donne en général la mise en scène (lieu, point d’entrée, point d’arrêt) ; tu remplis. Situation de départ des PJ ; ce qu’ils savent officiellement, **du point de vue de J0** (attention aux durées relatives). Planter dans les descriptions des éléments utiles plus tard, sans les désigner. Contrôler l’**accroche** :
    - vraisemblable dans l’univers, ni trop grosse (pas de choix) ni trop subtile (les PJ passent à côté), rapide ;
    - un objectif clair pour les PJ (au moins apparent) ;
    - ancrée si possible dans les objectifs, le passé ou les attaches des PJ, pour qu’ils entrent dans l’aventure de leur plein gré ;
@@ -121,11 +121,11 @@ L’outil central contre l’enlisement.
 - Format : parcourir les fondations section par section, puis chaque acteur ; une ligne par « pourquoi pas ? » + une proposition ; hiérarchiser bloquant / important / mineur ; numéroter pour que le MJ tranche en bloc.
 - La meilleure réponse fait d’une pierre deux coups (elle répond à un autre « pourquoi », renforce un mobile).
 - **Piège inverse** : durcir une contrainte au point de contredire d’autres faits établis. Vérifier qu’elle reste compatible avec *tous* les faits ; souvent, une contrainte **conditionnelle** suffit.
-- Le test vaut aussi en écrivant les scènes (actions des PNJ entre deux faits connus) et pour **mes propres propositions**.
+- Le test vaut aussi en écrivant les scènes (actions des PNJ entre deux faits connus) et pour **tes propres propositions**.
 
 ## 5. Points de vigilance
 
-### Ce que j’invente
+### Ce que tu inventes
 
 - Un point **non précisé** ne se tranche pas en silence : question au MJ, ou proposition [à valider] **sur l’élément entier**, avec la raison en une ligne. Une déduction n’est pas un fait.
 - Quand une déduction révèle un problème de plausibilité, **poser le problème** (« si X, alors pourquoi Y ? ») plutôt que le résoudre par un choix implicite.
@@ -159,4 +159,5 @@ L’outil central contre l’enlisement.
   3. contrôle informel des indices ;
   4. le scénario mène bien au but et à la scène finale du brainstorming ; le paroxysme est accessible par tous les chemins ;
   5. `brainstorming.md` vidé de tout ce qui est intégré (il n’y reste que le décidé non intégré et les pistes mises au chaud) ;
-  6. état d’avancement à jour.
+  6. état d’avancement à jour ;
+  7. scénario finalisé : demander au MJ s’il faut supprimer `brainstorming.md`.

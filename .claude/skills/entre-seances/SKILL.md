@@ -1,6 +1,6 @@
 ---
 name: entre-seances
-description: Travail sur un scénario de JdR (scenarii/) déjà en partie joué, entre deux séances — bilan de la séance jouée, intégration de seance.md, justification des faits improvisés, ajustement de la suite selon ce que les PJ ont fait, su ou manqué, mise à jour de l’état d’avancement. À utiliser quand le MJ veut faire le point après une séance, ajuster ou compléter un scénario en cours de jeu, ou préparer la séance suivante.
+description: Travail sur un scénario de JdR (scenarii/) déjà en partie joué, entre deux séances — bilan de la séance jouée, intégration de seance.md, justification des faits improvisés, ajustement de la suite selon ce que les PJ ont fait, su ou manqué, mise à jour de l’état d’avancement, clôture d’un épisode de campagne. À utiliser quand le MJ veut faire le point après une séance, ajuster ou compléter un scénario en cours de jeu, préparer la séance suivante, ou clore un épisode de campagne.
 ---
 
 # Entre deux séances
@@ -35,9 +35,9 @@ Le MJ choisit par où commencer ; un point à la fois.
 
 ## 4. Intégration de `seance.md`
 
-Reporter les éléments à conserver, et **signaler au MJ ceux que je choisis de ne pas reporter**. Quand tout est traité, lui demander confirmation, puis supprimer le fichier (il sera recréé à la séance suivante).
+Reporter les éléments à conserver, et **signaler au MJ ceux que tu choisis de ne pas reporter**. Quand tout est traité, lui demander confirmation, puis supprimer le fichier (il sera recréé à la séance suivante).
 
-- **Détails secondaires d’une scène** (contenu d’une voiture, de papiers, d’un ordinateur, fiche d’un document…) : dans un `<details class="border p-½">` avec un `<summary>` court (« Papiers d’Helen », « Si les PJ demandent… »), pour ne pas alourdir la scène.
+- **Détails secondaires d’une scène** (contenu d’une voiture, de papiers…) : dans un `<details>` à part, au format du skill `developpement` (§ 3, « Acte et scène »).
 - **Éléments de background** : dans une section des annexes.
 - **Ce qui touche aux PJ** (vie privée, entourage, relations, fils personnels) : pas dans le scénario, mais dans le fichier de contexte dédié aux PJ (type `1x-pj.md`, que liste `0-contexte.md`) ; à défaut (scénario court, hors campagne), dans `0-contexte.md`, section des PJ.
 - **Déroulement de la séance** : dans le bilan (§ 5).
@@ -46,7 +46,7 @@ Format HTML : skill `developpement`, § 3 (lire cette partie avant d’écrire d
 
 ## 5. Bilan de séance
 
-Dans le fichier qui contient le résumé des séances (`0-contexte.md`, section « État d’avancement », ou un `1x-*.md` selon le scénario), un titre par séance (`### Séance N – date`), avec le moment atteint dans la chronologie. Style télégraphique, une puce par lieu ou par scène, puis :
+Dans le fichier qui contient le résumé des séances (`0-contexte.md`, section « État d’avancement », ou un `1x-*.md` selon le scénario), un titre par séance (`### Séance N – date`), avec le moment atteint dans la chronologie. Si les titres existants ne suivent pas ce format, le signaler au MJ. Style télégraphique, une puce par lieu ou par scène, puis :
 
 - **Ce qu’ils savent** ;
 - **Vu mais pas compris** : ce que les PJ ont vu, et ce qu’ils n’en ont pas déduit ;
@@ -67,6 +67,16 @@ Toujours préciser **qui** a fait quoi (« la fouille de la chambre par Rhys »,
 
 Ce sont des rappels, pas un résumé du scénario : renvoyer aux scènes par leur titre. Rien d’inventé qui ne soit signalé. Après la séance, cette section devient le bilan : dater le titre, remplacer les rappels, reporter dans la nouvelle section N+1 ceux qui restent valables.
 
-## 6. Fin de session
+## 6. Fin d’un épisode de campagne
+
+Quand l’épisode est terminé, rappeler au MJ ce qui n’est pas encore fait, dans cet ordre :
+
+1. **Transfert** de `2-scenario.html` vers `3-campagne.html` : le MJ s’en charge lui-même. Ne pas toucher à `2-scenario.html` tant qu’il n’a pas confirmé que c’est fait.
+2. **Résumé de l’épisode**, avec le MJ, dans le fichier des épisodes joués que liste `0-contexte.md`.
+3. **Nouveau `2-scenario.html`**, avec le MJ, à partir de `scenarii/template-scenario.html`.
+4. **`brainstorming.md`** de l’épisode, s’il existe encore : demander s’il faut le supprimer.
+5. **`0-contexte.md`** : état d’avancement, et ressources à lire si elles changent.
+
+## 7. Fin de session
 
 Bilan à jour, section « Séance N+1 » rédigée, renvois entre scènes et annexes vérifiés, [à valider] restants rappelés au MJ.

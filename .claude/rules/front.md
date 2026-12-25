@@ -13,6 +13,7 @@ paths:
 
 ```bash
 npm run sass      # watch SCSS → styles.min.css (compressé)
+npm run sass-once # compile une seule fois
 npm run webpack   # bundle les entrées JS → scripts/*.min.js
 npm run chat      # serveur WebSocket de chat local (jdr-chat/, port 1337)
 npm run live      # browser-sync en proxy sur site-jdr (vhost Apache local)
@@ -29,7 +30,7 @@ npm run live      # browser-sync en proxy sur site-jdr (vhost Apache local)
 
 ## SCSS
 
-- `sass/main.scss` → `styles.min.css` (versionné).
+- `sass/main.scss` → `styles.min.css` (versionné). **Après modification d’un SCSS, lancer `npm run sass-once`** (`npm run sass` tourne en continu : ne pas le lancer toi-même).
 - Thèmes/modes d’affichage (clair/sombre, compact, thème) pilotés par `data-preset`, `data-theme` et la classe `compact`, stockés dans `$_SESSION["user-options"]` et propagés entre onglets via `BroadcastChannel("display-options")`.
 
 ## Chat WebSocket (`jdr-chat/`)

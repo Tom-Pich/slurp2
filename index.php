@@ -7,6 +7,7 @@ ini_set('error_log', __DIR__ . '/php-errors.log'); // fichier protégé par .hta
 
 use App\Controller\ApiController;
 use App\Controller\CharacterExportController;
+use App\Controller\CharacterImportController;
 use App\Controller\Error404Controller;
 use App\Controller\GenerateMagicController;
 use App\Controller\GenerateSkillsController;
@@ -292,6 +293,16 @@ elseif ($path_segments[1] === "submit") {
 			Firewall::filter(2);
 			Firewall::check(!empty($_POST["id"]));
 			CharacterExportController::exportCharacter($_POST["id"]);
+			break;
+
+		case "/submit/import-character":
+			Firewall::filter(2);
+			Firewall::checkToken();
+			Firewall::check(!empty($_POST["id"]));
+			$character = new Character((int) $_POST["id"]);
+			Firewall::check($character->checkClearance() && $character->status === "Création");
+			$_SESSION["import-result"] = (new CharacterImportController($character))->import($_FILES["character-file"] ?? []);
+			header('Location: /personnage-gestion?perso=' . $character->id);
 			break;
 
 		case "/submit/create-character":

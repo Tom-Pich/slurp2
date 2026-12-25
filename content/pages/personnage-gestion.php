@@ -19,6 +19,9 @@ $character = $payload;
 $character->processCharacter(false, false);
 $attributes_names = ["For", "Dex", "Int", "San", "Per", "Vol"];
 $pdx_names = ["PdV", "PdF", "PdM", "PdE"];
+$can_import = $_SESSION["Statut"] >= 2 && $character->status === "Création";
+$import_result = $_SESSION["import-result"] ?? null; // affiché une seule fois
+unset($_SESSION["import-result"]);
 ?>
 
 <form id="noyau" class="flex fl-wrap gap-1" data-ws-key="<?= WS_KEY ?>" data-session-id="<?= $_SESSION["id"] ?>" enctype="multipart/form-data">
@@ -36,6 +39,19 @@ $pdx_names = ["PdV", "PdF", "PdM", "PdE"];
 			<button type="submit" class="ff-fas btn-primary btn-square fs-450" title="Enregistrer – Ctrl+S">&#xf0c7;</button>
 			<a href="personnage-fiche?perso=<?= $character->id ?>" class="btn btn-primary ff-fas btn-square fs-450" title="Retour à la fiche de perso">&#xf2bb;</a>
 		</div>
+
+		<!-- Import JSON (MJ, personnage en création) -->
+		<?php if ($can_import) { ?>
+			<button data-role="open-dialog" data-dialog-name="import-dialog" type="button" class="btn-primary mt-1 mx-auto">
+				<span class="ff-fas">&#xf56f;</span> importer un fichier JSON
+			</button>
+		<?php }
+		if ($import_result) { ?>
+			<ul class="mt-1 <?= $import_result["success"] ? "clr-valid" : "clr-invalid" ?>">
+				<?php if (!$import_result["success"]) { ?><li><b>Import annulé, rien n’a été modifié.</b></li><?php } ?>
+				<?php foreach ($import_result["messages"] as $message) { ?><li><?= htmlspecialchars($message) ?></li><?php } ?>
+			</ul>
+		<?php } ?>
 
 		<!-- Bilan pts -->
 		<fieldset class="mt-1">
@@ -734,5 +750,23 @@ $pdx_names = ["PdV", "PdF", "PdM", "PdE"];
 	<input hidden name="for-processing[status]" value="<?= $character->status ?>">
 
 </form>
+
+<!-- Import JSON : hors du formulaire principal -->
+<?php if ($can_import) { ?>
+	<dialog data-name="import-dialog">
+		<button data-role="close-modal" class="ff-fas">&#xf00d;</button>
+		<h4>Importer un personnage</h4>
+		<form action="/submit/import-character" method="post" enctype="multipart/form-data" class="flow">
+			<input hidden name="id" value="<?= $character->id ?>">
+			<input hidden name="token" value="<?= $_SESSION["token"] ?>">
+			<p><b>Tout le contenu actuel de « <?= $character->name ?> » sera remplacé</b>, sauf le portrait. Les possessions ne sont importées que si le personnage n’en a aucune.</p>
+			<input type="file" name="character-file" accept=".json,application/json" required>
+			<div class="flex-s jc-center gap-1 mt-2">
+				<button type="submit" class="btn-primary">Remplacer et importer</button>
+				<button type="button" class="btn-primary" data-role="close-modal">Annuler</button>
+			</div>
+		</form>
+	</dialog>
+<?php } ?>
 
 <script src="/scripts/character-edit<?= PRODUCTION ? ".min" : "" ?>.js?v=<?= VERSION ?>" type="module"></script>

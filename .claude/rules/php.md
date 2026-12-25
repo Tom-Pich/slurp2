@@ -21,6 +21,7 @@ Production : https://jdr.pichegru.net ; en local, vhost Apache `site-jdr`.
 - `/personnage-fiche` et `/personnage-gestion` (`?perso=ID`) → pages personnage avec `Character::checkClearance()`.
 - `/wiki/{wiki}/{article}` → articles de `content/wikis/{wiki}/`, déclarés dans `_data.php` (voir `content/wikis/readme.md`).
 - `/questionnaire-pj/{nom}` → questionnaire de PJ, sans compte (`QuestionnaireController`, format du JSON documenté en tête). Les questions (`{nom}.json`) et les réponses (`{nom}-reponses.md`) sont dans `scenarii/{scénario}/pj/`. Envoi : `/submit/questionnaire-pj`.
+- `/submit/import-character` → import d’un personnage en JSON depuis `personnage-gestion` (`CharacterImportController`, format documenté en tête). MJ seulement, personnage au statut « Création », tout ou rien.
 - sinon page standard, déclarée dans `content/pages/_pages-data.php`.
 
 Ajouter une route = ajouter un `case` dans `index.php`.

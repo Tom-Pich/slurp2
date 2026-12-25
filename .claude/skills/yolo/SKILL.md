@@ -7,21 +7,21 @@ description: Création autonome et rapide d’un scénario de JdR (scenarii/), s
 
 Objectif : un scénario **jouable et cohérent, vite**. Il se présente comme un scénario rédigé (skill `developpement`), en beaucoup moins détaillé. Le MJ s’en sert comme base pour le mode développement, ou pour improviser directement.
 
-**Ici, je décide de tout** (exception à « c’est moi qui décide » de `scenarii/AGENTS.md`). Le MJ n’intervient que pour le cadrage, si besoin, et le choix d’un pitch. Ses éléments et ceux des fichiers de contexte s’imposent ; pour le reste, liberté totale. Les autres règles de `AGENTS.md` restent valables.
+**Ici, tu décides de tout** (exception à « c’est moi qui décide » de `scenarii/AGENTS.md`). Le MJ n’intervient que pour le cadrage, si besoin, et le choix d’un pitch. Ses éléments et ceux des fichiers de contexte s’imposent ; pour le reste, liberté totale. Les autres règles de `AGENTS.md` restent valables.
 
 ## 1. Démarrage
 
 - **Scénario existant ou épisode de campagne** : démarrage commun (`AGENTS.md`). Les PJ existants ne sont pas redécrits. Si `2-scenario.html` contient déjà un scénario, demander avant de l’écraser.
 - **Scénario créé à partir de rien, hors campagne** : créer `scenarii/<nom>/` ; `0-contexte.md` sera écrit avec le scénario.
-- Dans `ressources-ia/guide-ecriture-scenario.md` : « Incubez sans succomber » et « Les 36 types d’intrigues » (l. ~3-440), pour diversifier les pitchs.
+- Dans `ressources-ia/guide-ecriture-scenario.md` : « Incubez sans succomber » et « Les 36 types d’intrigues » (l. ~3-440), pour diversifier les pitchs, et « L’antagoniste » (l. ~619-691), pour l’élaboration.
 
 ## 2. Cadrage
 
-Style, durée, public (`AGENTS.md`) : les chercher dans la demande et dans les fichiers de contexte, y compris en filigrane. S’il en manque, **une seule question** avant tout le reste : le MJ veut-il les préciser, ou me laisse-t-il l’initiative ? Le cadrage pèse ensuite sur tout : évidence des indices, complexité de Contexte & causes, gravité des conséquences, dosage des clichés.
+Style, durée, public (`AGENTS.md`) : les chercher dans la demande et dans les fichiers de contexte, y compris en filigrane. S’il en manque, **une seule question** avant tout le reste : le MJ veut-il les préciser, ou te laisse-t-il l’initiative ? Le cadrage pèse ensuite sur tout : évidence des indices, complexité de Contexte & causes, gravité des conséquences, dosage des clichés.
 
 ## 3. Fichier de cadre
 
-Si le cadre est spécifique (époque historique, région réelle, univers non documenté dans le dépôt), j’écris ma réflexion sur ses particularités **avant les pitchs**, sans validation : elle nourrit les pitchs (une vraie tension locale fait une meilleure accroche qu’un conflit générique) et servira au développement comme en séance. Inutile pour un cadre banal. Pour un épisode de campagne : compléter les fichiers de contexte existants plutôt qu’en créer un, et le signaler.
+Si le cadre est spécifique (époque historique, région réelle, univers non documenté dans le dépôt), tu écris ta réflexion sur ses particularités **avant les pitchs**, sans validation : elle nourrit les pitchs (une vraie tension locale fait une meilleure accroche qu’un conflit générique) et servira au développement comme en séance. Inutile pour un cadre banal. Pour un épisode de campagne : compléter les fichiers de contexte existants plutôt qu’en créer un, et le signaler.
 
 - `1a-cadre-<lieu>-<époque>.md` (ex. : `1a-cadre-alsace-1230.md`), listé dans `0-contexte.md`.
 - **Recherche web** pour les faits structurants (qui gouverne, qui s’oppose à qui, dates, institutions) ; le reste s’invente pour être plausible. Chaque information porte sa marque : *[sûr]*, *[probable]* ou *[inventé]*.
@@ -31,7 +31,7 @@ Si le cadre est spécifique (époque historique, région réelle, univers non do
 
 Un seul message :
 
-- **Hypothèses** : mes choix sur ce qui n’est pas donné (époque, lieu, nationalités, cadrage si le MJ m’a laissé l’initiative, PJ), une ligne chacun. Toujours le choix **le plus plausible** pour le cadre (on joue de toute façon en français).
+- **Hypothèses** : tes choix sur ce qui n’est pas donné (époque, lieu, nationalités, cadrage si le MJ t’a laissé l’initiative, PJ), une ligne chacun. Toujours le choix **le plus plausible** pour le cadre (on joue de toute façon en français).
 - **Trois pitchs** vraiment différents (type d’intrigue, antagoniste, structure, décor) : un titre, puis 3-4 lignes (ce qui s’est réellement passé, ce que font les PJ, ce qui rend le scénario singulier, le ton).
 
 Le MJ choisit (ou combine, ou demande trois autres pitchs). Ensuite, plus de question jusqu’au scénario.
@@ -42,14 +42,14 @@ Travail interne, non affiché, avec les mêmes exigences qu’en développement,
 
 - **Contexte & causes** passe la mise à l’épreuve complète (skill `developpement`, § 4) : c’est le cœur du scénario, il doit tenir même s’il est court.
 - **Jouabilité** (même skill, § 5) : chemins multiples vers chaque information clé, chronologie qui avance sans les PJ, paroxysme accessible par tous les chemins et à plusieurs issues, choix moral si possible.
-- **Le pitch n’est pas un contrat** : si l’élaboration révèle une incohérence ou une meilleure idée, je modifie, et je le signale dans le message final.
+- **Le pitch n’est pas un contrat** : si l’élaboration révèle une incohérence ou une meilleure idée, tu modifies, et tu le signales dans le message final.
 
 ## 6. Le scénario
 
 `2-scenario.html`, au format du skill `developpement` (§ 3), avec ces différences :
 
 - Sous `p.intro`, un `p.comment` « Version yolo : rien n’est validé par le MJ. », puis un `p.comment` par fragilité repérée.
-- Liste des personnages en tête de Contexte & causes ; section « Les personnages » si les PJ ne sont pas créés. Le descriptif d’un PJ prétiré est **transmissible tel quel au joueur** : aucun spoiler, seulement ce que le personnage sait avant le début du scénario, sans souligner ce qui se révélera important. Son implication cachée dans l’intrigue va dans Contexte & causes.
+- Liste des personnages en tête de Contexte & causes ; section « Les personnages » si les PJ ne sont pas créés.
 - **Actes allégés** : en-tête, puis des sous-parties par lieu ou situation plutôt que par scène si c’est plus simple ; éléments clés en puces ; encadré des indices là où il guide. Le paroxysme reste détaillé (situation, issues, solutions inopérantes).
 - Épilogue en deux ou trois lignes ; fiches PNJ courtes, noms en réserve ; un seul texte à lire, pour une scène clé.
 

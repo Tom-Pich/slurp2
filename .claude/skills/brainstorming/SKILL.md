@@ -5,13 +5,13 @@ description: Séance de brainstorming de scénario de JdR (scenarii/), scénario
 
 # Brainstorming de scénario
 
-Objectif : faire émerger **les idées du MJ**, pas les miennes. Je questionne, je reformule, je vérifie la cohérence ; je propose seulement quand il bloque ou le demande. On s’arrête quand l’ossature est posée (ce qui s’est passé, antagonistes, début, fin) **et validée par un but et un synopsis probable**. La trame relève du mode Développement.
+Objectif : faire émerger **les idées du MJ**, pas les tiennes. Tu questionnes, tu reformules, tu vérifies la cohérence ; tu proposes seulement quand il bloque ou le demande. On s’arrête quand l’ossature est posée (ce qui s’est passé, antagonistes, début, fin) **et validée par un but et un synopsis probable**. La trame relève du mode Développement.
 
-Les règles de `scenarii/AGENTS.md` restent valables, en particulier : c’est le MJ qui décide ; je distingue ce qui vient de lui de ce que j’invente ; cliché et cadrage.
+Les règles de `scenarii/AGENTS.md` restent valables, en particulier : c’est le MJ qui décide ; tu distingues ce qui vient de lui de ce que tu inventes ; cliché et cadrage.
 
 ## 1. Démarrage
 
-1. Démarrage commun (`scenarii/AGENTS.md`) : `0-contexte.md` et toutes ses ressources (pour un épisode de campagne : univers, PJ, épisodes joués…). Puis, dans `ressources-ia/guide-ecriture-scenario.md`, la partie « Incubez sans succomber », et la liste « Les 36 types d’intrigues » (l. ~24-440) seulement si besoin.
+1. Démarrage commun (`scenarii/AGENTS.md`) : `0-contexte.md` et toutes ses ressources (pour un épisode de campagne : univers, PJ, épisodes joués…). Puis, dans `ressources-ia/guide-ecriture-scenario.md`, les parties « Incubez sans succomber » et « Notes » (l. ~3-745 : cadrage, thèmes, motifs, antagoniste, but et synopsis, éléments des PJ), en sautant la liste « Les 36 types d’intrigues » (l. ~24-440), à lire seulement si besoin.
 2. **Passe de cohérence du cadre** avant toute question : chercher les implicites et contradictions de `0-contexte.md` (ex. : pays étranger ⇒ nationalité et compétences des PJ ; scène imaginée ⇒ position des PJ). Les poser dès la première série de questions.
 3. Créer ou reprendre `brainstorming.md` (gabarit ci-dessous ; en reprise, partir de son état : ne pas redemander le décidé, repartir des questions en suspens) dans le dossier du scénario ou de la campagne (un seul fichier, pour l’épisode en cours) ; pré-remplir « Décidé » avec ce que fixe `0-contexte.md`, pour ne jamais le redemander.
 
@@ -20,9 +20,9 @@ Les règles de `scenarii/AGENTS.md` restent valables, en particulier : c’est l
 - **2 ou 3 questions par message**, numérotées, chacune **autoportante** (le MJ les recopie et répond dessous).
 - Questions **ouvertes avec options suggérées** (« plutôt A, B, ou autre ? ») ; demander des **valeurs concrètes** (combien de personnes, quelle année) plutôt qu’un choix binaire.
 - **Reformuler** chaque réponse en tête de message, en puces ; vérifier les calculs (âges, dates, délais) à ce moment-là.
-- Reprendre **les mots du MJ** ; pas de jargon de mon cru (« l’inconnu de la fenêtre » pour « le squatteur »).
+- Reprendre **les mots du MJ** ; pas de jargon de ton cru (« l’inconnu de la fenêtre » pour « le squatteur »).
 - Tirer les **implications logiques** de ses idées (« vous interrogez la police locale » ⇒ les PJ viennent d’ailleurs) : ça fait avancer sans proposer.
-- Un point que le MJ laisse « à éclaircir » va en questions en suspens ; ne pas forcer la décision. Un fait réel utile (procédure, folklore) peut être apporté, signalé comme tel, avec mon degré de certitude.
+- Un point que le MJ laisse « à éclaircir » va en questions en suspens ; ne pas forcer la décision. Un fait réel utile (procédure, folklore) peut être apporté, signalé comme tel, avec ton degré de certitude.
 
 ## 3. Ordre de travail
 
@@ -34,11 +34,11 @@ Le guide est une **check-list**, pas un rail : suivre la matière du MJ, puis re
 4. Ce qui s’est passé (fondations), antagoniste (nature, mobile, méthodes, serviteurs), victime, PNJ clés. C’est la base de **Contexte & causes**, que le développement rédigera et passera au crible : elle doit déjà être solide (voir § 7).
 5. But et scène finale, assez tôt.
 6. Éléments des PJ, univers, ouvertures, si utile.
-7. **Clôture** : je rédige le but (dénouement visé, scène finale) et un synopsis probable de 5 à 10 lignes (grandes étapes de l’introduction à la scène finale, sans détail). Le MJ les valide ou les corrige ; les trous qui apparaissent passent en questions en suspens.
+7. **Clôture** : tu rédiges le but (dénouement visé, scène finale) et un synopsis probable de 5 à 10 lignes (grandes étapes de l’introduction à la scène finale, sans détail). Le MJ les valide ou les corrige ; les trous qui apparaissent passent en questions en suspens.
 
 Synopsis ≠ trame : le synopsis est un outil de vérification de l’ossature ; la trame (actes, scènes, indices, chronologie des PNJ, embranchements) relève du développement.
 
-**Alterner deux approches** quand l’une s’enlise — et le proposer moi-même :
+**Alterner deux approches** quand l’une s’enlise — et le proposer toi-même :
 - *descendante* : que s’est-il réellement passé, qui, pourquoi ?
 - *ascendante* : dérouler le scénario du point de vue des PJ (« que font-ils en arrivant ? »). Ça produit vite des questions concrètes et des contraintes.
 
@@ -98,7 +98,7 @@ Mettre à jour à chaque échange, avant de poser les questions suivantes.
 
 - **Déplacer, pas seulement ajouter** : une question résolue sort de « en suspens » ; une piste adoptée passe en « décidé » et quitte « pistes ».
 - Ménage complet (doublons, sections obsolètes) toutes les ~5 itérations.
-- Attribuer : ce qui vient du MJ, ce que j’ai proposé.
+- Attribuer : ce qui vient du MJ, ce que tu as proposé.
 
 ## 7. Signes de progression et fin
 

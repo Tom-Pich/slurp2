@@ -1,11 +1,11 @@
 ---
 name: illustrations
-description: Rédaction de prompts pour générer les illustrations d’un scénario de JdR (scenarii/) — vues d’ambiance des lieux, portraits de PNJ et de PJ, cartes et plans — dans un style graphique cohérent (digital painting semi-réaliste par défaut), pour Nano Banana (Gemini). Tient un fichier assets/prompts-images.md par scénario. À utiliser quand le MJ demande des illustrations, des images, des portraits ou des cartes pour un scénario.
+description: Rédaction de prompts pour générer les illustrations d’un scénario de JdR (scenarii/) — vues d’ambiance des lieux, portraits de PNJ et de PJ, cartes et plans — dans un style graphique cohérent (digital painting semi-réaliste par défaut), pour Nano Banana (Gemini). Tient un fichier assets/prompts-images.md par scénario. À utiliser quand le MJ demande des illustrations, des images, des portraits ou des cartes pour un scénario, ou veut en changer le style, la palette ou l’ambiance.
 ---
 
 # Prompts d’illustration
 
-Objectif : des prompts **prêts à coller**, fidèles au scénario, qui produisent une série d’images **homogène** (même style, même palette, d’une image à l’autre). Le MJ choisit les images ; je propose, il valide ou corrige.
+Objectif : des prompts **prêts à coller**, fidèles au scénario, qui produisent une série d’images **homogène** (même style, même palette, d’une image à l’autre). Le MJ choisit les images ; tu proposes, il valide ou corrige.
 
 ## 1. Démarrage
 
@@ -13,6 +13,7 @@ Objectif : des prompts **prêts à coller**, fidèles au scénario, qui produise
 2. Lire `assets/prompts-images.md` dans le dossier du scénario, s’il existe : style déjà validé, images déjà faites. Le sous-dossier `assets/` contient aussi les illustrations et plans générés.
 3. **Palette et ambiance du scénario** : si `assets/prompts-images.md` n’a pas de section « **Palette et ambiance** », en proposer une (style : socle par défaut du § 4 ou écart au socle, palette de 3-4 couleurs, ambiance en quelques mots, clichés à exclure), tirée du ton et du cadre (et des images déjà présentes dans `assets/`, s’il y en a) ; l’écrire au début du fichier, juste après le titre principal, avec la mention « (à valider) » jusqu’à l’accord du MJ.
 4. **Créer `assets/prompts-images.md` s’il n’existe pas** (modèle au § 8), dès le premier prompt demandé et **quel que soit le contexte de l’appel** : demande directe du MJ, ou depuis un autre skill (`creation-pj`…). Ne pas attendre de validation ni demander l’accord du MJ pour le créer. Il contient alors la palette et le style ; les prompts n’y entrent qu’une fois leur image validée (§ 8).
+5. **Changement de palette ou de style** : mettre à jour les sections « Palette et ambiance » et « Style » de `assets/prompts-images.md`, puis demander au MJ si les images déjà validées sont à refaire ; ne plus les joindre comme référence de style.
 
 ## 2. L’outil : Nano Banana (Gemini)
 
@@ -65,7 +66,7 @@ Un scénario peut s’écarter du socle (autre genre, autre époque) si son `ass
 - Montrer le personnage **tel que les PJ le voient**, jamais son secret : un antagoniste jovial a l’air jovial ; au plus, un détail ambigu.
 - Plan taille ou buste, fond suggérant son lieu (bar, chapelle, ferme), flou et peu détaillé.
 - Format 3:4 (portrait).
-- Si la fiche ne suffit pas (traits du visage, couleur d’yeux), compléter et **signaler ce que j’ai inventé**.
+- Si la fiche ne suffit pas (traits du visage, couleur d’yeux), compléter et **signaler ce que tu as inventé**.
 
 ### Portraits de PJ (questionnaire)
 
@@ -77,7 +78,7 @@ Portrait facultatif, affiché en haut du questionnaire en ligne envoyé au joueu
 - **Ne rien révéler** de l’intrigue, décor compris.
 - Tête et épaules, visage lisible en petit (affichage à 220 px de large), fond flou et peu détaillé.
 - Format carré (1:1).
-- **Signaler ce que j’ai inventé**, comme pour un PNJ.
+- **Signaler ce que tu as inventé**, comme pour un PNJ.
 - **Garder l’image dans sa taille d’origine**, sans la réduire ni proposer de le faire : elle resservira dans la fiche de personnage, et le temps de chargement du questionnaire n’est pas un problème. Son nom de fichier va dans la clé `portrait` du JSON.
 
 ### Cartes et plans
@@ -88,23 +89,23 @@ Limites à connaître et à rappeler au MJ : les générateurs **écrivent mal**
 - Décrire la disposition **explicitement** : orientation (« sea to the north »), position relative de chaque élément, distances approximatives. Se limiter aux éléments utiles au jeu.
 - **Carte pour les joueurs** ≠ **carte du MJ** : celle des joueurs ne montre rien de ce qu’ils ne doivent pas encore savoir.
 - Style carte (région, île) : « hand-drawn illustrated map, top-down view, ink and watercolor », avec la palette du scénario.
-- Plan de bâtiment (pièces, étages) : style par défaut **noir et blanc, feutre et crayon**, sans annotation (formule validée : « Top-down floor plan of […], hand-drawn with a black felt-tip pen and pencil on white paper, like a game master's handout. Black and white only. Thick walls drawn as solid black lines, light pencil hatching for shadows, simple furniture seen from above. No text, no labels, no letters, no numbers, no dimensions, no compass rose. »). Le contour, les ouvertures et les annexes suivent l’illustration extérieure validée. Un étage par image, en décrivant chaque pièce et sa position. Générer le rez-de-chaussée d’abord, puis chaque étage avec le plan précédent joint (« exactly the same outline as the reference plan ») ; préciser que l’escalier arrive **au-dessus de sa position à l’étage inférieur**. Si le résultat reste inexploitable, le MJ peut se rabattre sur Dungeondraft (plans) ou Wonderdraft (cartes régionales), plus longs à utiliser : je fournis alors la description pièce par pièce.
+- Plan de bâtiment (pièces, étages) : style par défaut **noir et blanc, feutre et crayon**, sans annotation (formule validée : « Top-down floor plan of […], hand-drawn with a black felt-tip pen and pencil on white paper, like a game master's handout. Black and white only. Thick walls drawn as solid black lines, light pencil hatching for shadows, simple furniture seen from above. No text, no labels, no letters, no numbers, no dimensions, no compass rose. »). Le contour, les ouvertures et les annexes suivent l’illustration extérieure validée. Un étage par image, en décrivant chaque pièce et sa position. Générer le rez-de-chaussée d’abord, puis chaque étage avec le plan précédent joint (« exactly the same outline as the reference plan ») ; préciser que l’escalier arrive **au-dessus de sa position à l’étage inférieur**. Si le résultat reste inexploitable, le MJ peut se rabattre sur Dungeondraft (plans) ou Wonderdraft (cartes régionales), plus longs à utiliser : tu fournis alors la description pièce par pièce.
 
 ## 6. Livraison
 
 - Le prompt dans un bloc de code, prêt à coller.
-- En dessous, en quelques puces : les choix notables, ce que j’ai inventé, la variante à essayer si le résultat déçoit.
+- En dessous, en quelques puces : les choix notables, ce que tu as inventé, la variante à essayer si le résultat déçoit.
 - Une image à la fois, sauf demande contraire.
 
 ## 7. Analyse de l’image produite
 
-Le MJ donne le chemin du fichier (dans `assets/`) : je la lis, puis je la compare :
+Le MJ donne le chemin du fichier (dans `assets/`) : tu la lis, puis tu la compares :
 
 - au **prompt** : éléments manquants, en trop, mal placés ;
 - au **scénario** : fidélité au texte, rien qui révèle un secret ;
 - aux **images déjà validées** : géographie, architecture, style.
 
-Je confirme ou nuance les défauts relevés par le MJ, je signale ceux qu’il n’a pas vus (brièvement s’ils sont mineurs), puis je propose une retouche ciblée (§ 2) ou, si les défauts sont nombreux, une régénération.
+Tu confirmes ou nuances les défauts relevés par le MJ, tu signales ceux qu’il n’a pas vus (brièvement s’ils sont mineurs), puis tu proposes une retouche ciblée (§ 2) ou, si les défauts sont nombreux, une régénération.
 
 **Ce que le générateur ajoute de lui-même devient canon** une fois l’image validée (ex. : un appentis apparu sur une façade) : le noter dans `prompts-images.md` et en tenir compte dans les images et plans suivants.
 
