@@ -11,7 +11,8 @@ Objectif : des prompts **prêts à coller**, fidèles au scénario, qui produise
 
 1. Lire le `0-contexte.md` du scénario, puis les passages du scénario qui décrivent l’image demandée (texte à lire, fiche PNJ, annexe géographie). Pas besoin de relire tout le scénario à chaque image.
 2. Lire `assets/prompts-images.md` dans le dossier du scénario, s’il existe : style déjà validé, images déjà faites. Le sous-dossier `assets/` contient aussi les illustrations et plans générés.
-3. **Palette et ambiance du scénario** : si `assets/prompts-images.md` n’a pas de section « **Palette et ambiance** », en proposer une (style : socle par défaut du § 4 ou écart au socle, palette de 3-4 couleurs, ambiance en quelques mots, clichés à exclure), tirée du ton et du cadre ; après validation, l’ajouter au début de `assets/prompts-images.md`, juste après le titre principal.
+3. **Palette et ambiance du scénario** : si `assets/prompts-images.md` n’a pas de section « **Palette et ambiance** », en proposer une (style : socle par défaut du § 4 ou écart au socle, palette de 3-4 couleurs, ambiance en quelques mots, clichés à exclure), tirée du ton et du cadre (et des images déjà présentes dans `assets/`, s’il y en a) ; l’écrire au début du fichier, juste après le titre principal, avec la mention « (à valider) » jusqu’à l’accord du MJ.
+4. **Créer `assets/prompts-images.md` s’il n’existe pas** (modèle au § 8), dès le premier prompt demandé et **quel que soit le contexte de l’appel** : demande directe du MJ, ou depuis un autre skill (`creation-pj`…). Ne pas attendre de validation ni demander l’accord du MJ pour le créer. Il contient alors la palette et le style ; les prompts n’y entrent qu’une fois leur image validée (§ 8).
 
 ## 2. L’outil : Nano Banana (Gemini)
 
@@ -70,13 +71,14 @@ Un scénario peut s’écarter du socle (autre genre, autre époque) si son `ass
 
 Portrait facultatif, affiché en haut du questionnaire en ligne envoyé au joueur (skill `creation-pj`). Seulement à la demande du MJ.
 
-- Partir du **descriptif destiné au joueur** (`intro` du JSON), puis de la fiche du PJ si elle existe.
+- Partir du **descriptif destiné au joueur** (`intro` du JSON), puis de la fiche du PJ si elle existe. Si le JSON n’est pas encore écrit (cas courant : `creation-pj` propose le portrait dès l’étape du contexte), partir de la description du PJ dans le scénario, sans ses spoilers.
+- **Pose et décor libres** d’un PJ à l’autre : seul le style est commun. Le décor doit être compatible avec le contexte du scénario ou celui du PJ.
 - **Ne rien anticiper** : aucun détail qui correspond à une réponse possible du questionnaire (objet fétiche, signe de richesse, trait de caractère marqué…), sauf si le joueur l’a déjà choisie.
 - **Ne rien révéler** de l’intrigue, décor compris.
 - Tête et épaules, visage lisible en petit (affichage à 220 px de large), fond flou et peu détaillé.
 - Format carré (1:1).
 - **Signaler ce que j’ai inventé**, comme pour un PNJ.
-- Rappeler au MJ de réduire l’image à environ 500 × 500 px : elle est intégrée à la page. Son nom de fichier va dans la clé `portrait` du JSON.
+- **Garder l’image dans sa taille d’origine**, sans la réduire ni proposer de le faire : elle resservira dans la fiche de personnage, et le temps de chargement du questionnaire n’est pas un problème. Son nom de fichier va dans la clé `portrait` du JSON.
 
 ### Cartes et plans
 
@@ -113,7 +115,7 @@ Images, plans et fichier de prompts vont dans le sous-dossier `assets/` du scén
 - lieux et plans : `NN-lieu[-vN].jpeg` (ex. : `02-port-v3.jpeg`, `05-maison-pryce-rdc.jpeg`) ;
 - portraits : `pnj-prenom-nom.jpeg`, `pj-prenom-nom.jpeg`.
 
-Toujours reprendre dans `prompts-images.md` le nom réel du fichier validé. Ajouter chaque prompt validé par le MJ, pas les brouillons, avec : références jointes, retouches appliquées (texte exact), détails inventés, ajouts du générateur devenus canon.
+Toujours reprendre dans `prompts-images.md` le nom réel du fichier validé. N’y inscrire un prompt **que lorsque le MJ a validé l’image** obtenue, jamais avant, avec : références jointes, retouches appliquées (texte exact), détails inventés, ajouts du générateur devenus canon.
 
 ```markdown
 # Prompts d’illustration : <titre du scénario>

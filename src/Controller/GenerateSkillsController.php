@@ -38,7 +38,7 @@ class GenerateSkillsController extends AbstractGenerateController
 
 			foreach ($skills as $skill) {
 				$md .= "### {$skill->name}";
-				$md .= " – {$skill->base}{$skill->readableDifficulty}";
+				$md .= " – {$skill->base}{$skill->readableDifficulty} [id {$skill->id}]";
 				$md .= "\n\n";
 
 				if ($skill->description) {

@@ -404,6 +404,7 @@ elseif ($path_segments[1] === "generate-md") {
 		"magie" => new GenerateMagicController,
 		"avdesav" => new GenerateTraitsController,
 		"competences" => new GenerateSkillsController,
+		default => Firewall::redirect_to_404(),
 	};
 	$controller->generate();
 }

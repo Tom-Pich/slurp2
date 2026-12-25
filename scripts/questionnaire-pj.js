@@ -5,12 +5,13 @@ const form = qs("#questionnaire-form");
 const status = qs("#submit-status");
 const submitBtn = qs("#questionnaire-form button:not([type=button])");
 const storageKey = `questionnaire-${form.elements["nom"].value}`;
+const version = form.elements["version"].value;
 
-// ––– brouillon : conservé même après l’envoi, pour pouvoir modifier ses réponses
+// ––– brouillon : conservé même après l’envoi, pour pouvoir modifier ses réponses ; valable pour une seule version du questionnaire
 function saveDraft() {
-	const draft = [...new FormData(form)].filter(([name, value]) => name.startsWith("r[") && value !== "");
+	const answers = [...new FormData(form)].filter(([name, value]) => name.startsWith("r[") && value !== "");
 	try {
-		localStorage.setItem(storageKey, JSON.stringify(draft));
+		localStorage.setItem(storageKey, JSON.stringify({ version, answers }));
 		return true;
 	} catch {
 		return false; // navigation privée, stockage bloqué…
@@ -18,11 +19,16 @@ function saveDraft() {
 }
 
 function restoreDraft() {
-	let draft = [];
+	let draft = null;
 	try {
-		draft = JSON.parse(localStorage.getItem(storageKey)) ?? [];
+		draft = JSON.parse(localStorage.getItem(storageKey));
+		if (draft && draft.version !== version) {
+			localStorage.removeItem(storageKey);
+			draft = null;
+			qs("#version-notice").hidden = false;
+		}
 	} catch {}
-	draft.forEach(([name, value]) => {
+	draft?.answers.forEach(([name, value]) => {
 		form.querySelectorAll(`[name="${CSS.escape(name)}"]`).forEach((input) => {
 			if (!["radio", "checkbox"].includes(input.type)) input.value = value;
 			else if (input.value === value) input.checked = true;
@@ -69,7 +75,7 @@ form.addEventListener("submit", async (e) => {
 	try {
 		const response = await fetch(form.action, { method: "post", body: new FormData(form), signal: AbortSignal.timeout(20000) });
 		result = await response.json();
-		isInputError = response.status === 422;
+		isInputError = [409, 422].includes(response.status);
 	} catch {}
 
 	if (result?.saved === true) {

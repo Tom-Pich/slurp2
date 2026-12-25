@@ -7,7 +7,7 @@ ini_set("xdebug.var_display_max_data", -1);
 
 $repo = new CharacterRepository;
 $characters = $repo->getAllCharacters();
-$skill_id = 192; // Esquive
+$skill_id = 126; // Culture (maternelle)
 ?>
 
 <h4>Personnages avec une compétence spécifique (<?= $skill_id ?>)</h4>

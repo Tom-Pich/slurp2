@@ -52,8 +52,11 @@ $h = fn($text) => htmlspecialchars((string) $text);
 
 		<noscript><p class="clr-invalid"><b>Active JavaScript pour pouvoir envoyer tes réponses.</b></p></noscript>
 
+		<p id="version-notice" class="clr-invalid" hidden><b>Le questionnaire a été modifié depuis ta dernière visite. Tes réponses précédentes ne correspondent plus : merci de le remplir à nouveau.</b></p>
+
 		<form id="questionnaire-form" class="flow" method="post" action="/submit/questionnaire-pj" autocomplete="off">
 			<input type="hidden" name="nom" value="<?= $h($questionnaire->name) ?>">
+			<input type="hidden" name="version" value="<?= $questionnaire->getVersion() ?>">
 			<div class="visually-hidden" aria-hidden="true">
 				<label>Ne pas remplir <input type="text" name="site-web" tabindex="-1" autocomplete="off"></label>
 			</div>

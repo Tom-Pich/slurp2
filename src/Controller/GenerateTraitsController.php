@@ -38,7 +38,7 @@ class GenerateTraitsController extends AbstractGenerateController
 
 			foreach ($traits as $trait) {
 				$cost = $trait->displayCost();
-				$md  .= "### {$trait->name} ({$cost})\n\n";
+				$md  .= "### {$trait->name} ({$cost}) [id {$trait->id}]\n\n";
 
 				if ($trait->description) {
 					$md .= $this->toPlainText($trait->description) . "\n";

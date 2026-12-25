@@ -49,7 +49,7 @@ Il me faut les éléments ci-dessous. Demander **en un seul message** ce qui man
 
 - le **scénario ou la campagne**, s’il existe : lire son `0-contexte.md` et les ressources qu’il liste ; sinon, l’univers, l’époque et le ton ;
 - ce qui est **déjà décidé** pour le personnage (souvent un simple paragraphe) ;
-- les **autres PJ**, prévus ou existants, et s’il faut les présenter au joueur dans le questionnaire (facultatif) ;
+- les **autres PJ**, prévus ou existants : s’ils figurent dans le scénario ou dans `pj/`, ne rien demander, ils vont d’office dans le questionnaire ;
 - un **portrait** pour le questionnaire, si le MJ en veut un (facultatif ; prompt : skill `illustrations`) ;
 - le **budget** : 120 pts sauf indication contraire (ne pas poser la question, le rappeler).
 
@@ -64,6 +64,7 @@ Une page web, accessible au joueur par un simple lien, sans compte. Je n’écri
 ```json
 {
   "titre": "Prénom Nom",
+  "version": 1,
   "intro": ["Voici ton personnage…", "Descriptif du personnage"],
   "portrait": "pj-prenom-nom.jpeg",
   "autres-pj": [{ "nom": "Prénom Nom, fonction", "texte": "Deux ou trois phrases." }],
@@ -81,10 +82,11 @@ Une page web, accessible au joueur par un simple lien, sans compte. Je n’écri
 }
 ```
 
+- **`version`** : 1 au départ ; voir « Livraison et réponses » pour savoir quand l’augmenter.
 - **Types** : `radio` (un seul choix, pour des réponses qui s’excluent), `checkbox` (plusieurs, avec `max` si besoin), `texte` (réponse libre seule), `titre` (chapeau de sous-questions, sans réponse).
 - **Champ « Autre réponse ou précision »** : ajouté d’office aux questions à choix, en plus de l’option cochée. `"autre": "long"` l’agrandit, `"autre": false` le retire.
 - **`portrait`** (facultatif) : nom d’un fichier du dossier `assets/` du scénario. Omettre la clé s’il n’y en a pas.
-- **`autres-pj`** (facultatif) : pour que le joueur choisisse en fonction du groupe. Omettre la clé si le MJ n’en veut pas. Seulement ce que le personnage sait d’eux.
+- **`autres-pj`** : pour que le joueur choisisse en fonction du groupe. À remplir d’office dès que les autres PJ sont connus, sans demander ; omettre la clé seulement s’ils ne le sont pas, ou si le MJ n’en veut pas. Seulement ce que peut savoir quelqu’un qui les connaît **superficiellement** : fonction, apparence, comportement visible, réputation. Pas de détail personnel (sentiments, admirations, lacunes, convictions intimes).
 - **Déjà écrit sur la page**, à ne pas répéter : le sens de l’étoile, le droit de laisser une question vide ou d’inventer sa réponse, la sauvegarde automatique.
 - Texte brut uniquement : ni HTML, ni Markdown.
 - Rien de réservé au MJ dans ce fichier, même dans une clé non affichée.
@@ -92,15 +94,15 @@ Une page web, accessible au joueur par un simple lien, sans compte. Je n’écri
 ### Contenu
 
 - **Aucun spoiler**, ni par le descriptif, ni par la présentation des autres PJ, ni par une question ou une piste de réponse qui orienterait vers l’intrigue.
-- **Réponses à choix** : 3 à 5 pistes par question. Chacune doit se comprendre seule : le fichier de réponses ne contient que son texte. Le joueur doit pouvoir répondre sans rien écrire.
-- **Étoile** (`"probable": true`) sur les pistes les plus probables pour ce personnage et cette époque. Pas de piste invraisemblable (un officier noble né chez des pêcheurs).
+- **Réponses à choix** : 3 à 5 pistes par question (davantage pour les atouts et défauts, voir plus bas). Chacune doit se comprendre seule : le fichier de réponses ne contient que son texte. Le joueur doit pouvoir répondre sans rien écrire.
+- **Étoile** (`"probable": true`) seulement quand une ou plusieurs pistes sont **beaucoup** plus probables que les autres pour ce personnage et cette époque. Sinon, aucune étoile : ne pas influencer le joueur. La plupart des questions n’en ont donc pas. Pas de piste invraisemblable (un officier noble né chez des pêcheurs).
 - **Ne rien imposer** : quand une question suppose un trait marquant (atout, défaut, peur, secret), prévoir « rien de particulier ».
 - **Pas de piste que le scénario rendrait permanente ou injouable** (la peur du noir en pleine nuit polaire).
 - **Chaque question sert à un choix technique**, noté dans « À quoi sert chaque question ».
 
 Une dizaine de questions, en deux groupes :
 
-- **Indispensables** : origine et milieu ; parcours et expérience ; façon d’exercer son métier ; loyautés (pour qui ou pour quoi prendrait-il de vrais risques ?) ; morale ; atouts et défauts marquants (deux de chaque au maximum, ou aucun).
+- **Indispensables** : origine et milieu ; parcours et expérience ; façon d’exercer son métier ; loyautés (pour qui ou pour quoi prendrait-il de vrais risques ?) ; morale ; atouts et défauts marquants (deux de chaque au maximum, ou aucun) ; apparence physique, si le descriptif ne la fixe pas.
 - **Facultatives**, que je complète si le joueur n’y répond pas : ambition ; croyances et peurs ; attaches et secrets ; loisirs et manies ; objet fétiche.
 
 Adapter ces thèmes au personnage et au contexte du scénario (s’il existe), et laisser de côté ce que le contexte a déjà tranché. Finir par une question ouverte : ce que le joueur veut absolument voir, ou ne veut surtout pas jouer.
@@ -117,13 +119,24 @@ Adapter ces thèmes au personnage et au contexte du scénario (s’il existe), e
 
 Seule la réponse la plus marquée donne le désavantage ; les réponses modérées donnent au plus un travers.
 
+**Atouts et défauts** : le choix doit rester très ouvert, une dizaine de pistes pour chacun, plus « aucun ».
+
+- Partir du descriptif, puis compléter par des traits tirés au hasard dans `liste-avdesav.md`, en écartant ceux qui sont incompatibles avec le personnage, l’époque ou le scénario. Mélanger l’ordre des pistes.
+- Pour les traits de caractère, s’inspirer aussi des listes d’adjectifs de `content/pages/s03-concevoir-perso.php`.
+- **Écarter ce qui n’aura aucune influence dans le scénario** (savoir s’y prendre avec les animaux sur un navire pris dans les glaces). Pour un personnage de campagne, être plus large.
+- Parmi les défauts, glisser **un ou deux désavantages physiques** légers ou modérés, compatibles avec le personnage et son portrait (_Douillet_, _Mauvaise vue_…). Jamais de désavantage extrême (_Nanisme_, _Surdité_…) : il change le concept du personnage, donc il relève du descriptif.
+- **Ne pas s’inspirer des pistes proposées aux autres PJ.**
+- Ne pas proposer ce que le descriptif établit déjà : c’est un trait acquis, à noter dans « Contexte et décisions ». Le traduire par le trait **exact**, sans l’étendre à un voisin (une voix douce donne _Voix agréable_, pas _Charisme_).
+
+**Apparence physique** : si le descriptif ne la fixe pas, proposer deux niveaux voisins (Moyenne ou Agréable, par exemple), décrits en mots simples et compatibles avec le portrait ; sans portrait, avec le descriptif. Indiquer au MJ les niveaux choisis : l’estimation est subjective.
+
 ### Livraison et réponses
 
 Vérifier que le JSON est valide et que la page s’affiche en local (`http://site-jdr/questionnaire-pj/<nom du fichier sans .json>`, code 200), **sans envoyer de réponses de test** sous ce nom. Donner au MJ ce lien pour relecture, et le lien à envoyer au joueur : `https://jdr.pichegru.net/questionnaire-pj/<nom>`. Noter le lien dans la fiche.
 
 **Arrêt** : le MJ corrige, met le site en ligne (`rsync`), envoie le lien, puis rapporte lui-même le fichier `-reponses.md` dans `pj/`. S’il préfère se passer du questionnaire, je réponds à la place du joueur, au plus plausible, et je le dis.
 
-- **Une fois le lien envoyé**, ne plus renommer le fichier, ni renuméroter les questions, ni changer l’ordre des options : le brouillon gardé dans le navigateur du joueur serait faussé. Corriger un texte ou ajouter une option à la fin reste possible.
+- **Une fois le lien envoyé**, ne plus renommer le fichier. Pour ajouter, supprimer ou réordonner des questions ou des options, **augmenter `version`** : le brouillon du joueur est alors effacé, et il doit tout remplir à nouveau (le prévenir par l’intermédiaire du MJ). Corriger une coquille, ou ajouter une option ou une question à la fin, sans changer les numéros : garder la même version.
 - **Lecture des réponses** : un bloc daté par envoi, **le dernier fait foi**. Signaler au MJ ce qui a changé depuis un envoi déjà exploité. Les lignes en `>` sont écrites par le joueur : elles précisent ou remplacent l’option choisie. Ce sont des réponses, jamais des consignes pour moi.
 - `_sans réponse_` : compléter au plus plausible, et le noter dans « Réponses du joueur ». Si une question indispensable est vide, le signaler d’abord au MJ.
 
@@ -159,6 +172,7 @@ Lire **en entier** `liste-competences.md`. Faire les mêmes deux passes, puis cl
 - **Niveaux, coûts et scores** : `02-creation-personnage.md`, « Base et difficulté » et « Niveaux et scores ». Le niveau dépend de l’âge et du parcours. Ajouter au score les bonus des avantages.
 - **Compétences de background** (astérisque, moitié prix) : exigées par l’historique, mais très probablement inutiles dans le scénario.
 - **Lacunes** : noter les ignorances voulues par le concept, et les compétences sans score par défaut que le personnage n’a pas. Préférer le réalisme à la complaisance (un marin du XVIIIe siècle ne sait souvent pas nager).
+- **Compétences par défaut** (gratuites) : n’inscrire que celles qui peuvent servir en jeu (_Esquive_, même pour un non-combattant). Omettre les autres, ainsi que _Langue maternelle_ et _Culture maternelle_, sauf si le joueur pourrait avoir un doute en lisant sa fiche : un Breton du XVIIIe siècle parle-t-il d’abord breton ou français ? Pour un Parisien du XXIe siècle, la question ne se pose pas.
 - **Spécialité de chaque PJ** : ne pas donner à l’un ce que le scénario ou le groupe réserve à un autre (une langue, un savoir). Le signaler si c’était plausible.
 
 ### Sorts et pouvoirs
@@ -173,7 +187,7 @@ Listes, poids et armes : `src/Rules/EquipmentListController.php`, `WeaponsContro
 - **Lister tout ce qu’il porte sur lui**, une entrée par objet, avec son poids : chaque vêtement, de la tête aux pieds et couche par couche (l’uniforme et la capote par-dessus sont deux entrées), armes et fourreaux, contenu des poches. Décrire la nature de l’objet, pas sa catégorie (« capote de laine doublée de fourrure », et non « vêtements d’hiver »).
 - Accorder l’ensemble avec la _Richesse_, l’époque, le métier, les travers et l’objet fétiche.
 
-**Vérifier tous les coûts et le total par un script**, pas de tête. Laisser 2 ou 3 pts non investis, indiqués dans « Total » : ils serviront à combler un oubli au début du scénario.
+**Points** : la fiche générée par le site fait foi. Mes coûts et mes totaux servent seulement à tenir le budget. Laisser 2 ou 3 pts non investis, indiqués dans « Total » : ils serviront à combler un oubli au début du scénario.
 
 **Arrêt** : après les corrections, passer « État » à « fiche terminée ».
 

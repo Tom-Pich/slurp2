@@ -13,6 +13,7 @@ namespace App\Controller;
  * Format du JSON :
  * {
  *   "titre": "Gilles Morvan",
+ *   "version": 2, (facultatif, 1 par défaut ; la changer efface le brouillon gardé dans le navigateur du joueur)
  *   "intro": ["paragraphe", …],
  *   "portrait": "pj-gilles-morvan.webp", (facultatif : fichier du dossier assets/ du scénario, ou URL)
  *   "autres-pj": [{ "nom": "…", "texte": "deux ou trois phrases" }, …], (facultatif)
@@ -57,6 +58,11 @@ class QuestionnaireController
 		return $this->data !== null;
 	}
 
+	public function getVersion(): int
+	{
+		return (int) ($this->data["version"] ?? 1);
+	}
+
 	public function show(): void
 	{
 		header("X-Robots-Tag: noindex, nofollow");
@@ -94,6 +100,9 @@ class QuestionnaireController
 	{
 		// champ piège, invisible pour un humain
 		if (!empty($post["site-web"])) $this->respond(422, "Envoi refusé : le formulaire semble avoir été rempli par un robot.");
+
+		// page ouverte avant un changement de version : les choix ne correspondent peut-être plus aux questions
+		if ((int) ($post["version"] ?? 0) !== $this->getVersion()) $this->respond(409, "Le questionnaire a été modifié entre-temps. Recharge la page pour répondre à la nouvelle version (note d’abord tes textes si tu veux les garder).");
 
 		$answers = is_array($post["r"] ?? null) ? $post["r"] : [];
 		$blocks = []; // un par question

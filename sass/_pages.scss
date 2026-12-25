@@ -440,7 +440,7 @@ body.questionnaire-pj {
 	main { max-width: 720px; margin-inline: auto; padding: var(--ds-1-2) 1em 4em; }
 	h2 { font-size: var(--fs-700); border-bottom: 1px solid var(--grey-700); padding-bottom: .15em; }
 	h3 { font-size: var(--fs-500); --flow-space: 1.5em; }
-	.portrait { width: 220px; align-self: flex-start; border-radius: .75em; @include media($brp-s) { align-self: center; } }
+	.portrait { /* width: 220px; */ align-self: flex-start; border-radius: .75em; @include media($brp-s) { align-self: center; } }
 	.instructions { background-color: var(--grey-900); border-radius: .75em; padding: .75em 1em; }
 	.star { color: var(--clr-warning); }
 	.hint { color: var(--grey-500); font-style: italic; }
