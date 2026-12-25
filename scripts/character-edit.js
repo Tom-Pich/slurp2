@@ -12,16 +12,14 @@ const saveBtn = qs("[type=submit]");
 // Web Socket character ping sender
 const ws = createSocket();
 
-// Portrait select confirmation
+// Portrait preview, before the character is saved
 const addPortrait = qs("[data-role=add-portrait]");
-addPortrait.addEventListener("change", (e) => {
-    const file = /[^\\]+\.([\w]{3,4})$/.exec(e.target.value);
-    const file_extension = file[1];
-    let file_name = file[0];
-    if (!["jpg", "jpeg", "webp", "png"].includes(file_extension)) {
-        file_name = "format invalide";
-    }
-    qs("#file").innerText = file_name;
+addPortrait.addEventListener("change", () => {
+    const file = addPortrait.files[0];
+    const isValid = file && ["image/jpeg", "image/png", "image/gif", "image/webp"].includes(file.type);
+    if (file && !isValid) addPortrait.value = ""; // nothing to send
+    qs("[data-role=portrait-preview]").src = isValid ? URL.createObjectURL(file) : qs("[name=Portrait]").value;
+    qs("#file").innerText = isValid ? "Aperçu : enregistrer pour valider" : file ? "Format invalide" : "";
 });
 
 // Add Quirk input

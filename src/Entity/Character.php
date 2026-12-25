@@ -19,6 +19,8 @@ ini_set("xdebug.var_display_max_data", -1);
 
 class Character
 {
+	private const PORTRAIT_MAX_SIZE = 800; // px, grand côté
+
 	public int $id;
 	public int $id_player;
 	public ?int $id_group;
@@ -682,29 +684,11 @@ class Character
 		}
 
 		// Portrait
-		if (isset($file['image']) && $file['image']['error'] == 0) {
-			if ($file['image']['size'] <= 520000) {
-				$infosfichier = pathinfo($_FILES['image']['name']);
-				$extension_upload = strtolower($infosfichier['extension']);
-				$extensions_autorisees = array('jpg', 'jpeg', 'gif', 'png', 'webp');
-				if (in_array($extension_upload, $extensions_autorisees)) {
-					$nom_fichier = "Perso_" . str_pad($character["id"], 4, '0', STR_PAD_LEFT);
-					$url_dossier = $_SERVER['DOCUMENT_ROOT'] . '/assets/character-portraits/';
-					$dossier = opendir($url_dossier);
-					while (false !== ($fichier_i = readdir($dossier))) {
-						foreach ($extensions_autorisees as $ext) {
-							if ($fichier_i == $nom_fichier . '.' . $ext) {
-								unlink($url_dossier . $fichier_i);
-							}
-						}
-					}
-					closedir($dossier);
-
-					$nom_fichier .= '.' . $extension_upload;
-					setlocale(LC_CTYPE, 'fr_FR');
-					move_uploaded_file($_FILES['image']['tmp_name'], $url_dossier . basename($nom_fichier));
-					$character["Portrait"] = basename($nom_fichier);
-				}
+		if (isset($file["image"]) && $file["image"]["error"] !== UPLOAD_ERR_NO_FILE) {
+			try {
+				$character["Portrait"] = self::savePortrait($file["image"], $character["id"]);
+			} catch (\RuntimeException $e) {
+				$_SESSION["portrait-error"] = $e->getMessage(); // affiché puis effacé par personnage-gestion.php
 			}
 		}
 
@@ -715,6 +699,59 @@ class Character
 		// Update database
 		$repo = new CharacterRepository;
 		$repo->updateCharacterPlayer($character);
+	}
+
+	/**
+	 * savePortrait – convertit l’image envoyée en webp (PORTRAIT_MAX_SIZE px max. sur le grand côté) \
+	 * et supprime l’ancien portrait du personnage
+	 *
+	 * @param  array $image entrée de $_FILES
+	 * @param  int $id id du personnage
+	 * @return string nom du fichier créé
+	 * @throws \RuntimeException message destiné à l’utilisateur
+	 */
+	private static function savePortrait(array $image, int $id): string
+	{
+		if (in_array($image["error"], [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE])) throw new \RuntimeException("Image trop lourde");
+		if ($image["error"] !== UPLOAD_ERR_OK) throw new \RuntimeException("L’envoi de l’image a échoué");
+
+		$infos = @getimagesize($image["tmp_name"]);
+		if (!$infos || !in_array($infos[2], [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_GIF, IMAGETYPE_WEBP])) throw new \RuntimeException("Format d’image invalide");
+		[$width, $height] = $infos;
+		if ($width * $height > 24_000_000) throw new \RuntimeException("Image trop grande (24 mégapixels max.)"); // mémoire de GD : 4 octets/pixel
+
+		$source = @imagecreatefromstring(file_get_contents($image["tmp_name"]));
+		if (!$source) throw new \RuntimeException("Image illisible");
+
+		// redimensionnement, sans agrandir ni recadrer
+		$ratio = min(1, self::PORTRAIT_MAX_SIZE / max($width, $height));
+		$new_width = max(1, (int) round($width * $ratio));
+		$new_height = max(1, (int) round($height * $ratio));
+		$portrait = imagecreatetruecolor($new_width, $new_height);
+		imagealphablending($portrait, false);
+		imagesavealpha($portrait, true);
+		imagecopyresampled($portrait, $source, 0, 0, 0, 0, $new_width, $new_height, $width, $height);
+
+		// orientation des photos de téléphone, perdue à la conversion
+		if ($infos[2] === IMAGETYPE_JPEG && function_exists("exif_read_data")) {
+			$orientation = @exif_read_data($image["tmp_name"])["Orientation"] ?? 1;
+			$angle = [3 => 180, 6 => -90, 8 => 90][$orientation] ?? 0;
+			if ($angle) $portrait = imagerotate($portrait, $angle, 0);
+		}
+
+		// nom unique, pour que le navigateur n’affiche pas l’ancien portrait gardé en cache
+		$folder = $_SERVER["DOCUMENT_ROOT"] . "/assets/character-portraits/";
+		$base_name = "Perso_" . str_pad($id, 4, "0", STR_PAD_LEFT);
+		$file_name = $base_name . "-" . time() . ".webp";
+		if (!imagewebp($portrait, $folder . $file_name, 85)) throw new \RuntimeException("L’enregistrement de l’image a échoué");
+
+		// anciens portraits
+		$old_files = array_merge(glob($folder . $base_name . ".*"), glob($folder . $base_name . "-*"));
+		foreach ($old_files as $old_file) {
+			if (basename($old_file) !== $file_name) unlink($old_file);
+		}
+
+		return $file_name;
 	}
 
 	public static function updateCharacterState(array $post): void

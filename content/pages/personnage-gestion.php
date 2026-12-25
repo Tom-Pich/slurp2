@@ -62,13 +62,17 @@ $pdx_names = ["PdV", "PdF", "PdM", "PdE"];
 
 		<!-- Portrait -->
 		<div>
-			<img src="<?= $character->portrait ?>" class="fit-cover aspect-square mx-auto" style="max-width: 80%;">
+			<img src="<?= $character->portrait ?>" data-role="portrait-preview" class="fit-cover aspect-square mx-auto" style="max-width: 80%;">
 			<label title="Sélectionner une image" class="btn btn-primary mx-auto mt-½">
-				Télécharger image (max. 500 ko)
-				<input type="file" name="image" data-role="add-portrait" hidden>
+				Télécharger image (max. <?= str_replace("M", " Mo", ini_get("upload_max_filesize")) ?>)
+				<input type="file" name="image" accept="image/jpeg,image/png,image/gif,image/webp" data-role="add-portrait" hidden>
 			</label>
 			<p class="mt-½ ta-center fs-300">Utiliser un format proche du carré.</p>
 			<p id="file" class="ta-center clr-grey-500"></p>
+			<?php if (!empty($_SESSION["portrait-error"])) { ?>
+				<p class="ta-center clr-invalid"><?= $_SESSION["portrait-error"] ?></p>
+			<?php unset($_SESSION["portrait-error"]);
+			} ?>
 		</div>
 
 		<!-- Description -->
