@@ -23,7 +23,7 @@ class Skill implements RulesItem
 		"hand-to-hand" => [21, 22, 32, 33],
 		"bow" => [14, 15],
 		"throwing" => [34, 36, 37, 38, 47],
-		"seduction" => [148, 192, 157],
+		"seduction" => [148, 157],
 		//"acrobatics-dodging" => [169, 26],
 		"survival" => [71, 56],
 	];

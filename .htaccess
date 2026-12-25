@@ -24,7 +24,7 @@
     RewriteRule ^(.*)/$ /$1 [L,R=301]
 
     # 4. Sécurité : blocage direct sans redirection (403 Forbidden)
-	RewriteRule ^(content|src|vendor)(/.*)?$ - [F,L]
+	RewriteRule ^(content|src|vendor|sessions)(/.*)?$ - [F,L]
 	RewriteRule ^config\.php$ - [F,L]
 	RewriteRule ^php-errors\.log$ - [F,L]
 

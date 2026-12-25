@@ -1,8 +1,12 @@
 import { activateLoginDialog, activateMobileNav, activateDialogs, applyColorScheme } from "./main-utilities.js";
+import { showAlert } from "./lib/alert.js";
 
 activateLoginDialog();
 activateMobileNav();
 activateDialogs();
+
+// session expirée (voir LogController::checkSessionValidity)
+if (document.querySelector("#login-element[data-session-expired]")) showAlert("Ta session a expiré, reconnecte-toi", "invalid", 5000);
 
 // browser color scheme handling
 const colorSchemeQuery = window.matchMedia("(prefers-color-scheme: dark)");

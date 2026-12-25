@@ -29,18 +29,15 @@ use App\Repository\UserRepository;
 (new DotEnv(__DIR__ . '/.env'))->load();
 require_once "config.php";
 
-/* $session_path = dirname(__DIR__) . "/sessions-jdr"; // hors du site
-if (IS_ONLINE && is_dir($session_path) && is_writable($session_path)) {
+// ––– Sessions –––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+// dossier propre au site : le dossier commun de l’hébergeur est purgé au bout de 24 min
+$session_path = __DIR__ . "/sessions";
+if (is_dir($session_path) && is_writable($session_path)) {
 	session_save_path($session_path);
-	ini_set("session.gc_maxlifetime", "86400"); // 24 h
+	ini_set("session.gc_maxlifetime", "86400"); // 24 h : doit survivre à SESSION_DURATION pour signaler l’expiration
 	ini_set("session.gc_probability", "1");
 	ini_set("session.gc_divisor", "100");
 }
-
-var_dump(ini_get("session.save_handler"), session_save_path(), ini_get("open_basedir"), dirname(__DIR__, 2));
-die(); */
-
-// ––– Sessions –––––––––––––––––––––––––––––––––––––––––––––––––––––––––
 session_start();
 LogController::checkSessionValidity();
 

@@ -28,6 +28,8 @@ Ajouter une route = ajouter un `case` dans `index.php`.
 
 - `Firewall::check(bool)` (sinon 404), `Firewall::filter(int)` compare à `$_SESSION["Statut"]` (0 anonyme, 1 joueur, 2 MJ, 3 admin), `Firewall::checkToken()` pour le CSRF.
 - Toute erreur d’accès renvoie volontairement une 404.
+- Session d’un joueur expirée (`SESSION_DURATION`) ou empreinte de navigateur différente : `LogController::checkSessionValidity()` le repasse en invité **sans rediriger**, et la requête continue. `$_SESSION["session-expired"]` sert à le prévenir (alerte de `main.js`, ou message de la 404).
+- Les sessions sont stockées dans `/sessions` (interdit d’accès web, hors git sauf son `.htaccess`).
 
 ## `src/` (PSR-4 `App\` → `src/`)
 
@@ -46,6 +48,10 @@ Ajouter une route = ajouter un `case` dans `index.php`.
 - `PRODUCTION` bascule entre `*.js` et `*.min.js` dans les templates.
 - `CHARACTER_SHEET_VERSION` choisit le template `personnage-fiche-vN.php`.
 - Secrets dans `.env` (chargé via `App\Lib\DotEnv` dans `$_ENV`).
+
+## Déploiement
+
+Je déploie moi-même, par `rsync`, tout le dossier du site, y compris `scenarii/`, pourtant hors git. Exclusions nécessaires : `/sessions/` et `*-reponses.md` (fichiers écrits par le serveur).
 
 ## Tests
 

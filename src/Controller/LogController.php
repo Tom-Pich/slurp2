@@ -29,7 +29,10 @@ class LogController
 		$passwords_match = $user_exists ? $user->check_password($password) : false;
 
 		if ($user_is_guest || $passwords_match && !$too_many_attempts) {
-			if (!$user_is_guest) session_regenerate_id(true);
+			if (!$user_is_guest) {
+				session_regenerate_id(true);
+				unset($_SESSION["session-expired"]);
+			}
 			$_SESSION["id"] = $user->id;
 			$_SESSION["login"] = $user->login;
 			$_SESSION["Statut"] = $user->status;
@@ -72,8 +75,9 @@ class LogController
 			$invalid_browser_fingerprint = !$user_is_guest && (empty($_SESSION["browser_fingerprint"]) || $_SESSION["browser_fingerprint"] !== LogController::generateBrowserFingerprint());
 
 			if ($user_is_guest) $_SESSION["browser_fingerprint"] = LogController::generateBrowserFingerprint(); // rafraîchît la fingerprint pour un guest (pour les robots).
+			if ($user_is_guest && $session_expired) $_SESSION["attempt"] = 0; // lève le bannissement après une longue inactivité
 			if ($user_is_guest || !$session_expired) $_SESSION["time"] = time();
-			if ($session_expired || $invalid_browser_fingerprint) {
+			if (!$user_is_guest && ($session_expired || $invalid_browser_fingerprint)) {
 				error_log(sprintf(
 					"Logout %s : %s | ip=%s | ua=%s | lang=%s",
 					$_SESSION["login"] ?? "?",
@@ -82,7 +86,11 @@ class LogController
 					$_SERVER['HTTP_USER_AGENT'] ?? '',
 					$_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? ''
 				));
-				LogController::logout();
+				// retour en invité sans redirection : la requête continue, Firewall renvoie une 404 si la page est réservée
+				$_SESSION = [];
+				session_regenerate_id(true);
+				self::login(["login" => "Invité"]);
+				$_SESSION["session-expired"] = true; // effacé par header.php une fois le joueur prévenu, ou par login()
 			};
 		}
 	}

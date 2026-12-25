@@ -5,6 +5,10 @@ global $pages_data;
 $character_repo = new CharacterRepository;
 $characters_list = $character_repo->getCharactersFromUser($_SESSION["id"], with_name: true);
 
+// session expirée : le joueur est prévenu une seule fois (main.js) ; la page 404 a son propre message et conserve le marqueur
+$show_session_expired = !empty($_SESSION["session-expired"]) && $page->name !== "404-error";
+if ($show_session_expired) unset($_SESSION["session-expired"]);
+
 $body_class = $page->bodyClass;
 $body_class .=  $page->displayStyle !== "normal" ? (" " . $page->displayStyle) : "";
 ?>
@@ -55,7 +59,7 @@ $body_class .=  $page->displayStyle !== "normal" ? (" " . $page->displayStyle) :
 		</div>
 
 		<!-- login et bouton connexion/déconnexion -->
-		<div id="login-element" <?= DB_ACTIVE ? "" : "hidden" ?> data-id="<?= $_SESSION["id"] ?>" data-status="<?= $_SESSION["Statut"] ?>">
+		<div id="login-element" <?= DB_ACTIVE ? "" : "hidden" ?> data-id="<?= $_SESSION["id"] ?>" data-status="<?= $_SESSION["Statut"] ?>" <?= $show_session_expired ? "data-session-expired" : "" ?>>
 
 			<div class="flex-s gap-½ ai-center jc-center fs-500">
 				<?php if ($_SESSION["Statut"]) { ?>
