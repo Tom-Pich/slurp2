@@ -29,10 +29,16 @@ use App\Repository\UserRepository;
 (new DotEnv(__DIR__ . '/.env'))->load();
 require_once "config.php";
 
-//ini_set("session.gc_maxlifetime", SESSION_DURATION);
-//session_set_cookie_params(['lifetime' => SESSION_DURATION, 'httponly' => true, 'secure' => IS_ONLINE, 'samesite' => 'Lax']);
+/* $session_path = dirname(__DIR__) . "/sessions-jdr"; // hors du site
+if (IS_ONLINE && is_dir($session_path) && is_writable($session_path)) {
+	session_save_path($session_path);
+	ini_set("session.gc_maxlifetime", "86400"); // 24 h
+	ini_set("session.gc_probability", "1");
+	ini_set("session.gc_divisor", "100");
+}
 
-// $bdd = new \PDO("mysql:host=" . DB_HOST . "; dbname=" . DB_NAME . "; charset=utf8", DB_USER, DB_PASSWORD);
+var_dump(ini_get("session.save_handler"), session_save_path(), ini_get("open_basedir"), dirname(__DIR__, 2));
+die(); */
 
 // ––– Sessions –––––––––––––––––––––––––––––––––––––––––––––––––––––––––
 session_start();

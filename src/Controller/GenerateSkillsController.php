@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Controller\AbstractGenerateController;
+use App\Entity\Skill;
 use App\Repository\SkillRepository;
 
 class GenerateSkillsController extends AbstractGenerateController
@@ -33,6 +34,7 @@ class GenerateSkillsController extends AbstractGenerateController
 			if (empty($skills)) continue;
 
 			$md .= "## {$category}\n\n";
+			$md .= $this->categoryIntro(Skill::CATEGORIES_INTRO[$category] ?? "");
 
 			foreach ($skills as $skill) {
 				$md .= "### {$skill->name}";

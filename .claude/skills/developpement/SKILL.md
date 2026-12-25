@@ -150,8 +150,7 @@ L’outil central contre l’enlisement.
 
 ## 6. Fichiers et passe finale
 
-- **Relire le fichier avant chaque intervention** : le MJ retouche le HTML (indentation en tabulations, titres raccourcis) ; ne jamais travailler de mémoire sur une version précédente. Garder son indentation. Si une retouche du MJ contredit une décision antérieure, la signaler sans la défaire.
-- Les fichiers du MJ peuvent contenir des espaces insécables (avant « : », dans les guillemets) : `Edit` peut alors échouer ; passer par un script ou par numéros de ligne. Après chaque édition, vérifier l’équilibre des balises.
+- Règles communes d’édition : `scenarii/AGENTS.md`, « Modifier les fichiers d’un scénario ».
 - **`brainstorming.md`** : un élément intégré au scénario en est retiré ; ne jamais retirer un élément qui n’a pas été intégré ailleurs. Les événements conditionnels créés en écrivant un acte y sont notés, pour être reportés dans la Chronologie.
 - **`0-contexte.md`** : mettre à jour l’état d’avancement et les ressources quand ils changent.
 - **Passe finale** :

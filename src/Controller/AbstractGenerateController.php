@@ -4,6 +4,18 @@ namespace App\Controller;
 
 abstract class AbstractGenerateController {
 
+	// Convert the general rules of a category (HTML) to Markdown.
+	protected function categoryIntro(string $html): string
+	{
+		if ($html === "") return "";
+
+		$html = str_replace("&shy;", "", $html);
+		$html = preg_replace('/^[ \t]+/m', "", $html); // HTML indentation would break Markdown
+		$html = preg_replace('/<h4[^>]*>(.*?)<\/h4>/i', "\n#### $1\n", $html);
+
+		return $this->toPlainText($html) . "\n\n";
+	}
+
 	// Convert HTML content to plain text suitable for Markdown.
 	protected function toPlainText(string $html): string
 	{

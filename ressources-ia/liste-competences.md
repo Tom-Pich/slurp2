@@ -1,6 +1,6 @@
 # Compétences
 
-_Généré le 24/12/2026 à 11:03_
+_Généré le 24/12/2026 à 18:50_
 
 ---
 
@@ -194,6 +194,44 @@ Optimiser l’efficacité d’un petit groupe en combat (jusqu’à quelques diz
 
 ## Langue
 
+La plupart des langues sont de type I(-4) mais un sabir/créole sera I(-2) et une langue à la structure grammaticale très complexe sera ardue I(-6). La difficulté dépend également de la proximité entre la langue maternelle du personnage et la langue apprise.
+
+Niveau par défaut de la langue maternelle : _Int_ + 4 ± _Statut social_.
+
+#### Signification du score de compétence
+
+**7 : Mots isolés ou transparents** et panneaux. Aucune phrase construite.
+
+**8 : Formules de base et besoins primaires.** Phrases courtes et stéréotypées apprises par cœur (« Où est l'auberge ? », « Combien ça coûte ? »). Compréhension si l'interlocuteur parle très lentement.
+
+**9 : Environnement immédiat.** Décrire son identité, commander un repas, comprendre des indications simples. Vocabulaire strictement limité au concret et à la survie quotidienne.
+
+**10 : Conversations simples et factuelles.** Échanger sur des sujets familiers (météo, travail, routine). Utilisation du passé et du futur basiques. Raconter un fait simple sans nuance.
+
+**11 : Débrouille en voyage.** Comprend l’essentiel d’un discours clair. Peut exprimer un avis simple (« _je ne suis pas d'accord car…_ »), raconter une anecdote, négocier sans subtilité.
+
+**12-13 : Autonomie complète & argumentation.** Participe spontanément à un débat, défend une opinion, comprend un discours rapide sans jargon. C'est le seuil où la langue n'est plus un frein social.
+
+**14-15 : Maîtrise fluide.** Compréhension de l'implicite, de l'ironie, des jeux de mots. Registre soutenu ou familier naturel.
+
+**16-17 : Excellente maîtrise.** Compréhension sans aucun effort, y compris avec accent prononcé ou débit très rapide. Nuances stylistiques fines.
+
+**≥ 18 : Expertise philologique.** Maîtrise des registres archaïques, étymologie, jargon technique ultra-pointu, textes sacrés, argots anciens ou de corporations fermées.
+
+#### Niveau, accents et prononciation
+
+L’accent d’un personnage dépend du **niveau** de sa compétence en langue (incluant les bonus de l’avantage _Don pour les langues_). Pour ce qui est des accents, le niveau est diminué de 1 pour _Mémoire infaillible_ au niveau 1 et de 2 pour _Mémoire infaillible_ au niveau 2.
+
+**≤ -2 :** Accent pouvant gêner la compréhension.
+
+**≥ -1 :** Accent n’empêchant pas la compréhension.
+
+**≥ +2 :** Léger accent.
+
+**≥ +4 :** Accent difficilement perceptible.
+
+**≥ +6 :** Aucun accent.
+
 ### Langage des signes évolué (type) – I(-4)
 
 Comprendre et s’exprimer dans un langage des signes riche et complet.
@@ -219,6 +257,8 @@ Langue moyennement complexe (la plupart des langues). La complexité d’une lan
 Langue à la structure grammaticale très simple _ou_ proche de la langue maternelle du personnage.
 
 ## Sciences &amp; connaissances
+
+Il existe de très nombreuses compétences de type _Sciences & connaissance_. Une compétence de ce type faisant appel à un nombre relativement restreint de savoirs, sans concept complexe est de type [I-2]. Une compétence dont le champ est très vaste et/ou faisant appel à des concepts complexes est de type [I-6]. La liste ci-dessous n’est pas limitative. En cas de besoin, parlez-en à votre MJ webmaster qui ajoutera la compétence nécessaire.
 
 ### Alchimie – I(-8)
 
@@ -410,6 +450,8 @@ Soigner les animaux malades ou blessés.
 Connaissance scientifique des animaux.
 
 ## Professionnelle
+
+Les compétences ci-dessous sont des exemples non limitatifs de compétences professionnelles. En cas de besoin d’une nouvelle compétence, parlez-en à votre MJ webmaster qui ajoutera la compétence nécessaire.
 
 ### Administration – I-4
 
@@ -651,6 +693,8 @@ Déguiser et projeter sa voix à courte distance sans bouger les muscles du visa
 
 ## Plein air
 
+Les sports ne sont pas tous explicités. Une compétence sportive est basée sur F ou FD et sa difficulté est généralement de -2 ou -4. En cas de besoin, parlez-en à votre MJ webmaster qui ajoutera la compétence nécessaire.
+
 ### Connaissance de la Nature – I-4
 
 Connaissance générale de la faune, de la flore et de la nature sous toutes ses formes.
@@ -745,6 +789,8 @@ Maintenir son niveau d'alerte et de concentration lors d'une veille prolongée, 
 Cette compétence ne sert pas à repérer des menaces (ce qui relève de la _Perception_), mais conditionne la réactivité du personnage : un échec applique un malus au jet de _Perception_ qui suit ou accorde un avantage tactique (surprise) aux assaillants.
 
 ## Sociale
+
+Les modificateurs aux JR peuvent s’appliquer aux jets de compétences sociales. Il faut reporter sur la fiche de personnage ceux qui s’appliquent en permanence (_Charisme_, _Apparence_) et garder les autres en tête. Le MJ décidera si tel ou tel autre modificateur aux JR (_Trait de caractère_, _Attitude odieuse_, _Réputation_, _Statut_) peut s’appliquer dans une situation donnée.
 
 ### Acteur – I-2
 
@@ -961,6 +1007,8 @@ En cas d'échec (particulièrement lors d'une tentative par défaut), la cible s
 Manier de petits objets, cartes, pièces de monnaie, etc.
 
 ## Spécifiques
+
+Ces compétences sont spécifiques à un univers de jeu donné. Avant de les choisir, assurez-vous qu’elles soient pertinentes pour votre personnage.
 
 ### Mythe de Cthulhu – I(-6)
 

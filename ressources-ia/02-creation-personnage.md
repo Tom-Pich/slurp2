@@ -161,31 +161,4 @@ Son coût est divisé par deux, y compris pour une spécialité optionnelle (arr
 
 ### Règles générales sur certaines catégories de compétences
 
-#### Langues
-La plupart des langues sont de type I(-4) mais un sabir/créole sera I(-2) et une langue à la structure grammaticale très complexe sera I(-6). La difficulté dépend également de la proximité entre la langue maternelle du personnage et la langue apprise.
-
-**Échelle spécifique des scores de compétence en langue** :  
-- 7 → Pré-A1. Mots isolés ou transparents. Aucune phrase construite.
-- 8 → A1.1 Formules de base et besoins primaires.
-- 9 → A1.2 Environnement immédiat. Vocabulaire strictement limité au concret et à la survie quotidienne.
-- 10 → A2 Conversations simples et factuelles.
-- 11 → B1.1 Débrouille en voyage.
-- 12-13 → B1.2 – B2 Autonomie complète & argumentation.
-- 14-15 → C1 Maîtrise fluide.
-- 16-17 → C2 Excellente maîtrise.
-- ≥ 18 → Expertise philologique. 
-
-#### Sciences & connaissances
-Il existe de très nombreuses compétences de type Sciences & connaissance. Une compétence de ce type faisant appel à un nombre relativement restreint de savoirs, sans concept complexe est de type [I-2]. Une compétence dont le champ est très vaste et/ou faisant appel à des concepts complexes est de type [I-6]. La liste donnée n’est pas limitative. En cas de besoin, parlez-en à votre MJ webmaster qui ajoutera la compétence nécessaire.
-
-#### Professionnelles
-Les compétences données sont des exemples non limitatifs de compétences professionnelles. En cas de besoin d’une nouvelle compétence, parlez-en à votre MJ webmaster qui ajoutera la compétence nécessaire.
-
-#### Plein air
-Les sports ne sont pas tous explicités. Une compétence sportive est basée sur F ou FD et sa difficulté est généralement de -2 ou -4. En cas de besoin, parlez-en à votre MJ webmaster qui ajoutera la compétence nécessaire.
-
-#### Sociales
-Les modificateurs aux JR (_Jet de Réaction_) peuvent s’appliquer aux compétences sociales. Le MJ décidera si tel ou tel modificateur aux JR peut s’appliquer dans une situation donnée.
-
-#### Spécifiques
-Ces compétences sont spécifiques à un univers de jeu donné. Avant de les choisir, assurez-vous qu’elles soient pertinentes pour votre personnage.
+Certaines catégories ont des règles générales : _Langue_ (type, échelle des scores, accents), _Sciences & connaissances_, _Professionnelle_, _Plein air_, _Sociale_, _Spécifiques_. Elles figurent dans `liste-competences.md`, juste sous le titre de la catégorie (`## Langue`, etc.).

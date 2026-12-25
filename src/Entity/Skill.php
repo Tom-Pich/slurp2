@@ -48,6 +48,62 @@ class Skill implements RulesItem
 		185, // pickpocket
 	];
 
+	// Règles générales par catégorie (HTML), affichées dans les règles et reprises dans les listes Markdown.
+	// Clés : noms de catégories tels qu’enregistrés en base.
+	const CATEGORIES_INTRO = [
+		"Professionnelle" => <<<'HTML'
+		<p>Les compétences ci-dessous sont des exemples non limitatifs de compétences professionnelles. En cas de besoin d’une nouvelle compétence, parlez-en à votre MJ webmaster qui ajoutera la compétence nécessaire.</p>
+		HTML,
+
+		"Sciences &amp; connaissances" => <<<'HTML'
+		<p>Il existe de très nombreuses compétences de type <i>Sciences &amp; connaissance</i>. Une compétence de ce type faisant appel à un nombre relativement restreint de savoirs, sans concept complexe est de type [I-2]. Une compétence dont le champ est très vaste et/ou faisant appel à des concepts complexes est de type [I-6]. La liste ci-dessous n’est pas limitative. En cas de besoin, parlez-en à votre MJ webmaster qui ajoutera la compétence nécessaire.</p>
+		HTML,
+
+		"Langue" => <<<'HTML'
+		<p>
+			La plupart des langues sont de type I(-4) mais un sabir/créole sera I(-2) et une langue à la structure grammaticale très complexe sera ardue I(-6). La difficulté dépend également de la proximité entre la langue maternelle du personnage et la langue apprise.<br>
+			Niveau par défaut de la langue maternelle : <i>Int</i> + 4 ± <i>Statut social</i>.
+		</p>
+
+		<h4>Signification du score de compétence</h4>
+		<p>
+			<b>7 : Mots isolés ou transparents</b> et panneaux. Aucune phrase construite.<br>
+			<b>8 : Formules de base et besoins primaires.</b> Phrases courtes et stéréotypées apprises par cœur (« Où est l'auberge ? », « Combien ça coûte ? »). Compréhension si l'interlocuteur parle très lentement.<br>
+			<b>9 : Environnement immédiat.</b> Décrire son identité, commander un repas, comprendre des indications simples. Vocabulaire strictement limité au concret et à la survie quotidienne.<br>
+			<b>10 : Conversations simples et factuelles.</b> Échanger sur des sujets familiers (météo, travail, routine). Utilisation du passé et du futur basiques. Raconter un fait simple sans nuance.<br>
+			<b>11 : Débrouille en voyage.</b> Comprend l’essentiel d’un discours clair. Peut exprimer un avis simple (« <i>je ne suis pas d'accord car…</i> »), raconter une anecdote, négocier sans subtilité.<br>
+			<b>12-13 : Autonomie complète &amp; argumentation.</b> Participe spontanément à un débat, défend une opinion, comprend un discours rapide sans jargon. C'est le seuil où la langue n'est plus un frein social.<br>
+			<b>14-15 : Maîtrise fluide.</b> Compréhension de l'implicite, de l'ironie, des jeux de mots. Registre soutenu ou familier naturel.<br>
+			<b>16-17 : Excellente maîtrise.</b> Compréhension sans aucun effort, y compris avec accent prononcé ou débit très rapide. Nuances stylistiques fines.<br>
+			<b>&ge; 18 : Expertise philologique.</b> Maîtrise des registres archaïques, étymologie, jargon technique ultra-pointu, textes sacrés, argots anciens ou de corporations fermées.
+		</p>
+
+		<h4>Niveau, accents et prononciation</h4>
+
+		<p>L’accent d’un personnage dépend du <b>niveau</b> de sa compétence en langue (incluant les bonus de l’avantage <i>Don pour les langues</i>). Pour ce qui est des accents, le niveau est diminué de 1 pour <i>Mémoire infaillible</i> au niveau 1 et de 2 pour <i>Mémoire infaillible</i> au niveau 2.</p>
+
+		<p>
+			<b>≤ -2 :</b> Accent pouvant gêner la compréhension.<br>
+			<b>≥ -1 :</b> Accent n’empêchant pas la compréhension.<br>
+			<b>≥ +2 :</b> Léger accent.<br>
+			<b>≥ +4 :</b> Accent difficilement perceptible.<br>
+			<b>≥ +6 :</b> Aucun accent.
+		</p>
+		HTML,
+
+		"Sociale" => <<<'HTML'
+		<p>Les modificateurs aux JR peuvent s’appliquer aux jets de compétences sociales. Il faut reporter sur la fiche de personnage ceux qui s’appliquent en permanence (<i>Charisme</i>, <i>Apparence</i>) et garder les autres en tête. Le MJ décidera si tel ou tel autre modificateur aux JR (<i>Trait de caractère</i>, <i>Attitude odieuse</i>, <i>Réputation</i>, <i>Statut</i>) peut s’appliquer dans une situation donnée.</p>
+		HTML,
+
+		"Plein air" => <<<'HTML'
+		<p>Les sports ne sont pas tous explicités. Une compétence sportive est basée sur F ou FD et sa difficulté est généralement de -2 ou -4. En cas de besoin, parlez-en à votre MJ webmaster qui ajoutera la compétence nécessaire.</p>
+		HTML,
+
+		"Spécifiques" => <<<'HTML'
+		<p>Ces compétences sont spécifiques à un univers de jeu donné. Avant de les choisir, assurez-vous qu’elles soient pertinentes pour votre personnage.</p>
+		HTML,
+	];
+
 	public function __construct(array $skill = [])
 	{
 		$this->id = $skill["id"] ?? 0;
@@ -283,7 +339,9 @@ class Skill implements RulesItem
 
 			// score
 			$skill["score"] = $skill["base"] + $skill["niv"] + $skill["modif"];
-			if ($skill["id"] === 26) { $skill["score"] -= 3;}
+			if ($skill["id"] === 26) {
+				$skill["score"] -= 3;
+			}
 			if ($skill["niv"] === $skill["difficulty"] && !$skill["has-default"]) {
 				$skill["virtual-score"] = $skill["score"];
 				$skill["score"] = "–";

@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Controller\AbstractGenerateController;
+use App\Entity\AvDesav;
 use App\Repository\AvDesavRepository;
 
 class GenerateTraitsController extends AbstractGenerateController
@@ -33,6 +34,7 @@ class GenerateTraitsController extends AbstractGenerateController
 			if (empty($traits)) continue;
 
 			$md .= "## {$category}\n\n";
+			$md .= $this->categoryIntro(AvDesav::CATEGORIES_INTRO[$category] ?? "");
 
 			foreach ($traits as $trait) {
 				$cost = $trait->displayCost();

@@ -1,0 +1,72 @@
+---
+name: entre-seances
+description: Travail sur un scénario de JdR (scenarii/) déjà en partie joué, entre deux séances — bilan de la séance jouée, intégration de seance.md, justification des faits improvisés, ajustement de la suite selon ce que les PJ ont fait, su ou manqué, mise à jour de l’état d’avancement. À utiliser quand le MJ veut faire le point après une séance, ajuster ou compléter un scénario en cours de jeu, ou préparer la séance suivante.
+---
+
+# Entre deux séances
+
+Objectif : remettre le scénario **d’accord avec ce qui a été joué**, et préparer la suite. Le scénario est déjà écrit et validé : on ajuste, on ne reconstruit pas. S’il faut écrire un acte entier ou revoir la structure, le dire et passer au skill `developpement`.
+
+## 1. Démarrage
+
+1. Démarrage commun (`scenarii/AGENTS.md`) : `0-contexte.md` et toutes ses ressources, dont `2-scenario.html` en entier ; puis `seance.md` s’il existe.
+2. **Situer les PJ** : moment de la chronologie, lieu, ce qu’ils savent, ce qu’ils croient à tort, ce qu’ils comptent faire.
+3. **Relever les points à traiter**, en liste hiérarchisée (bloquant / important / mineur) :
+   - faits joués absents du scénario ou qui le contredisent ;
+   - faits improvisés sans explication ;
+   - informations clés manquées, et chemins qui restent pour les obtenir ;
+   - manques du scénario révélés par le jeu.
+
+Le MJ choisit par où commencer ; un point à la fois.
+
+## 2. Principes
+
+- **Ce qui a été dit aux joueurs est acquis.** On adapte le scénario au jeu, jamais l’inverse. Seule exception : un détail que tout le monde a oublié, si le MJ le confirme.
+- **Le MJ est la source** pour ce qui s’est passé à table. Si `seance.md` ne le dit pas, lui demander ; ne pas reconstituer.
+- **Ajustement minimal** : ne toucher qu’à ce que le jeu impose ou à ce que demande le MJ. Un indice manqué n’est pas un problème si d’autres mènent à la même conclusion : le dire, et ne rien ajouter.
+- **Ne pas téléguider** : un indice qui mène trop droit au but est mis **en réserve**, avec le moment où l’utiliser, la façon de l’amener, et ce que répond le PNJ si on l’interroge trop tôt.
+
+## 3. Cas d’usage
+
+1. **Justifier un fait improvisé** : chercher l’explication la plus banale compatible avec *tous* les faits établis (dates, lieux, objets, dépositions). Donner de quoi clore la piste vite si les PJ la suivent (sauf si elle peut être transformée en piste réelle) ; si possible, qu’elle leur rapporte une petite information utile.
+2. **Combler un manque** (légende, histoire d’un lieu, passé d’un PNJ) : relever d’abord tout ce que le scénario en dit déjà, puis proposer le texte dans la conversation. L’écrire une fois validé, en général en annexe, avec un renvoi depuis les scènes concernées.
+3. **Faire évoluer la suite** : effets des actions des PJ sur les PNJ (ce qu’ils savent, craignent, décident) et sur la chronologie à venir.
+4. **Préparer la séance suivante** : rédiger la section « Séance N+1 » (§ 5). Sur demande seulement, une préparation plus détaillée dans la conversation (scènes probables, PNJ à avoir en tête).
+
+## 4. Intégration de `seance.md`
+
+Reporter les éléments à conserver, et **signaler au MJ ceux que je choisis de ne pas reporter**. Quand tout est traité, lui demander confirmation, puis supprimer le fichier (il sera recréé à la séance suivante).
+
+- **Détails secondaires d’une scène** (contenu d’une voiture, de papiers, d’un ordinateur, fiche d’un document…) : dans un `<details class="border p-½">` avec un `<summary>` court (« Papiers d’Helen », « Si les PJ demandent… »), pour ne pas alourdir la scène.
+- **Éléments de background** : dans une section des annexes.
+- **Ce qui touche aux PJ** (vie privée, entourage, relations, fils personnels) : pas dans le scénario, mais dans le fichier de contexte dédié aux PJ (type `1x-pj.md`, que liste `0-contexte.md`) ; à défaut (scénario court, hors campagne), dans `0-contexte.md`, section des PJ.
+- **Déroulement de la séance** : dans le bilan (§ 5).
+
+Format HTML : skill `developpement`, § 3 (lire cette partie avant d’écrire dans le scénario).
+
+## 5. Bilan de séance
+
+Dans le fichier qui contient le résumé des séances (`0-contexte.md`, section « État d’avancement », ou un `1x-*.md` selon le scénario), un titre par séance (`### Séance N – date`), avec le moment atteint dans la chronologie. Style télégraphique, une puce par lieu ou par scène, puis :
+
+- **Ce qu’ils savent** ;
+- **Vu mais pas compris** : ce que les PJ ont vu, et ce qu’ils n’en ont pas déduit ;
+- **Fausses hypothèses** en cours ;
+- **Pas encore** : lieux, PNJ et informations non abordés.
+
+Toujours préciser **qui** a fait quoi (« la fouille de la chambre par Rhys », pas « la fouille »). Le bilan doit se comprendre seul, des semaines plus tard.
+
+### Séance N+1 : points d’attention
+
+À la suite du dernier bilan, une section `### Séance N+1 – (date à venir)`, date laissée en blanc : un rappel court (3 à 6 puces, une ou deux lignes chacune) de ce à quoi le MJ doit **faire attention**, déduit du scénario et des séances déjà jouées. Par exemple :
+
+- une information qui peut sortir trop tôt ou court-circuiter la suite, et comment la doser ;
+- une information clé encore manquée, et les chemins qui restent ;
+- une fausse hypothèse des PJ à laisser vivre ou à dissiper ;
+- une promesse faite ou une action des PJ qui appelle une suite ;
+- un événement de la chronologie qui approche.
+
+Ce sont des rappels, pas un résumé du scénario : renvoyer aux scènes par leur titre. Rien d’inventé qui ne soit signalé. Après la séance, cette section devient le bilan : dater le titre, remplacer les rappels, reporter dans la nouvelle section N+1 ceux qui restent valables.
+
+## 6. Fin de session
+
+Bilan à jour, section « Séance N+1 » rédigée, renvois entre scènes et annexes vérifiés, [à valider] restants rappelés au MJ.

@@ -17,6 +17,30 @@ class AvDesav implements RulesItem
 	public string $description;
 	public float $defaultCost;
 
+	// Règles générales par catégorie (HTML), affichées dans les règles et reprises dans les listes Markdown.
+	// Clés : noms de catégories tels qu’enregistrés en base.
+	const CATEGORIES_INTRO = [
+
+		"PNJ" => <<<'HTML'
+		<p>Certains PNJ peuvent vous fournir aide et assis&shy;tance. Le coût de ces PNJ, en tant qu’<i>Avantage</i>, dépend de l’ampleur de l’aide qu’ils peuvent offrir. Cette aide est sincère et sans autre contrepartie qu’une aide équivalente et/ou une loyauté de la part du PJ lorsque nécessaire.<br>
+			Deux valeurs en points sont données : la 1<sup>ère</sup> correspond à une aide occasionnelle, la deuxième à une aide possible en toutes circonstances (sauf cas de force majeure).
+		</p>
+		<ul>
+			<li><b>Aide minime (1 ou 2 pts) :</b> fournir un toit, un coup de main sans risque, prêter une petite somme d’argent.</li>
+			<li><b>Petite aide (3 ou 5 pts) :</b> rendre de petits services liés à son métier ou à sa position, au prix d’un risque léger : accélérer une procédure, faire une petite entorse au règlement, fournir une information peu sensible.</li>
+			<li><b>Aide non négligeable (10 ou 15 pts) :</b> prêter main forte au PJ, prendre des risques raisonnés. Permet en gros de doubler les capacités du PJ.<br></li>
+			<li><b>Aide importante (15 ou 30 pts) :</b> fournir une aide substantielle au PJ, sans laquelle ce dernier pourrait avoir des problèmes sérieux ou échouer dans un objectif important, tirer le PJ d’un problème sérieux.<br></li>
+			<li><b>Aide très importante (30 ou 60 pts) :</b> résout à peu près tous les problèmes du PJ, dans la mesure du possible.</li>
+		</ul>
+
+		<p>D’autres PNJ peuvent être des <i>Désavantages</i> : les <i>Ennemis / Importuns</i> et les <i>Subordonnés</i>.</p>
+		HTML,
+
+		"Caractéristiques secondaires" => <<<'HTML'
+		<p>Modifier les caractéristiques secondaires compte comme un <i>Avantage</i> ou un <i>Désavantage</i>. Ces modifications doivent rester exceptionnelles et justifiées, sauf pour les PdM supplémentaires.</p>
+		HTML,
+	];
+
 	/**
 	 * __construct
 	 *
@@ -78,9 +102,9 @@ class AvDesav implements RulesItem
 	public function displayCostInEditor(): string
 	{
 		$editor_cost = "";
-		foreach ($this->cost as $index => $cost){
-			if($index === 2){
-				$editor_cost .= $cost ? "true" : "false"; 
+		foreach ($this->cost as $index => $cost) {
+			if ($index === 2) {
+				$editor_cost .= $cost ? "true" : "false";
 			} else {
 				$editor_cost .= ($cost . ", ");
 			}
@@ -99,7 +123,7 @@ class AvDesav implements RulesItem
 	 */
 	public function displayInRules(bool $show_edit_link = false, string $edit_req = "avdesav", array $data = ["name" => "", "cost-mult" => 1], bool $lazy = false): void
 	{
-		$edit_link_url = sprintf("gestion-listes?req=%s&id=%d", $edit_req, isset($data["power-id"] ) ? $data["power-id"]: $this->id );
+		$edit_link_url = sprintf("gestion-listes?req=%s&id=%d", $edit_req, isset($data["power-id"]) ? $data["power-id"] : $this->id);
 		$edit_link = $show_edit_link ? "<a href='$edit_link_url' class='edit-link ff-far'>&#xf044;</a>" : "";
 		$name = $data["name"] ? $data["name"] : $this->name;
 		$cost = $this->displayCost($data["cost-mult"]);
@@ -175,18 +199,18 @@ class AvDesav implements RulesItem
 					$attributes["PdE"] += $avdesav['points'] / 2;
 					break;
 
-				case 158 : // modif Réflexes
+				case 158: // modif Réflexes
 					$attributes["Réflexes"] += $avdesav['points'] / 3;
 					break;
 
-				case 159 : // modif Sang-froid
+				case 159: // modif Sang-froid
 					$attributes["Sang-Froid"] += $avdesav['points'] / 3;
 					break;
 
 				case 157: // vitesse
 					$attributes["Vitesse"] += $avdesav['points'] / 5;
 					break;
-				
+
 				case 44: // boiteux
 					$attributes["Vitesse"] *= 0.4;
 					break;
@@ -198,8 +222,8 @@ class AvDesav implements RulesItem
 				case 31: // Résistance à la douleur (pour gérer l’état)
 					$special_traits["resistance-douleur"] = 1;
 					break;
-				
-				case 49 : // Douillet (pour gérer l’état)
+
+				case 49: // Douillet (pour gérer l’état)
 					$special_traits["resistance-douleur"] = -1;
 					break;
 

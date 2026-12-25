@@ -11,7 +11,7 @@ Objectif : des prompts **prêts à coller**, fidèles au scénario, qui produise
 
 1. Lire le `0-contexte.md` du scénario, puis les passages du scénario qui décrivent l’image demandée (texte à lire, fiche PNJ, annexe géographie). Pas besoin de relire tout le scénario à chaque image.
 2. Lire `assets/prompts-images.md` dans le dossier du scénario, s’il existe : style déjà validé, images déjà faites. Le sous-dossier `assets/` contient aussi les illustrations et plans générés.
-3. **Palette et ambiance du scénario** : si `assets/prompts-images.md` n’a pas de section « Illustrations », en proposer une (palette de 3-4 couleurs, ambiance en quelques mots, clichés à exclure), tirée du ton et du cadre ; après validation, l’ajouter au début de `assets/prompts-images.md`, juste après le titre principal.
+3. **Palette et ambiance du scénario** : si `assets/prompts-images.md` n’a pas de section « **Palette et ambiance** », en proposer une (style : socle par défaut du § 4 ou écart au socle, palette de 3-4 couleurs, ambiance en quelques mots, clichés à exclure), tirée du ton et du cadre ; après validation, l’ajouter au début de `assets/prompts-images.md`, juste après le titre principal.
 
 ## 2. L’outil : Nano Banana (Gemini)
 
@@ -30,13 +30,14 @@ Objectif : des prompts **prêts à coller**, fidèles au scénario, qui produise
 
 Dans cet ordre :
 
-1. Format et cadrage (point de vue, plan large ou serré)
-2. Sujet principal
-3. Détails concrets **tirés du scénario** (matériaux, couleurs, objets, météo)
-4. Heure, lumière, saison
-5. Ambiance (deux ou trois adjectifs)
-6. Exclusions
-7. Bloc de style (§ 4), à la fin, sur une ligne commençant par « Style: »
+1. Phrase de référence, si une image est jointe (« Same art style as the reference image. », § 2)
+2. Format et cadrage (point de vue, plan large ou serré)
+3. Sujet principal
+4. Détails concrets **tirés du scénario** (matériaux, couleurs, objets, météo)
+5. Heure, lumière, saison
+6. Ambiance (deux ou trois adjectifs)
+7. Exclusions
+8. Bloc de style (§ 4), à la fin, sur une ligne commençant par « Style: »
 
 ## 4. Style par défaut
 
@@ -53,7 +54,7 @@ Un scénario peut s’écarter du socle (autre genre, autre époque) si son `ass
 ### Vues d’ambiance (lieux)
 
 - **Fidèle au texte lu aux joueurs** : reprendre ses détails, ne rien montrer qu’il ne montre pas. Si le scénario veut qu’un élément reste discret (« montrer sans désigner »), le prompt le rend discret (« barely visible, half-hidden by mist »).
-- **Pas de personnages** par défaut. Jamais les PJ : leur apparence appartient aux joueuses.
+- **Pas de personnages** par défaut. Jamais les PJ : leur apparence appartient aux joueurs.
 - **Exclure les clichés** du cadre que les générateurs ajoutent d’office (ex. : phare et château pour le pays de Galles).
 - Format 16:9.
 
@@ -104,6 +105,13 @@ Toujours reprendre dans `prompts-images.md` le nom réel du fichier validé. Ajo
 
 ```markdown
 # Prompts d’illustration : <titre du scénario>
+
+## Palette et ambiance
+
+- **Style** : socle par défaut (§ 4), ou écart au socle
+- **Palette** : …
+- **Ambiance** : …
+- **Clichés à exclure** : …
 
 ## Style
 <!-- bloc de style complet du scénario, palette comprise -->

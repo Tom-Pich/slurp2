@@ -64,7 +64,7 @@ Une dizaine de questions, en deux groupes :
 - **Indispensables** : origine et milieu ; parcours et expérience ; façon d’exercer son métier ; loyautés (pour qui ou pour quoi prendrait-il de vrais risques ?) ; morale ; atouts et défauts marquants (deux de chaque au maximum, ou aucun).
 - **Facultatives**, que je complète si le joueur n’y répond pas : ambition ; croyances et peurs ; attaches et secrets ; loisirs et manies ; objet fétiche.
 
-Adapter ces thèmes au personnage, et laisser de côté ce que le contexte a déjà tranché. Finir par une question ouverte : ce que le joueur veut absolument voir, ou ne veut surtout pas jouer.
+Adapter ces thèmes au personnage et au contexte du scénario (s’il existe), et laisser de côté ce que le contexte a déjà tranché. Finir par une question ouverte : ce que le joueur veut absolument voir, ou ne veut surtout pas jouer.
 
 **La morale** se cerne par de petites situations adaptées au cadre, une lettre chacune, **sans étoile** (dire au joueur que tout est possible) :
 
@@ -95,7 +95,7 @@ Règles de choix :
 - **Un désavantage peut être pris plusieurs fois**, avec des objets différents (_Sens du devoir_ envers ses collègues, et envers son métier). En revanche, une même contrainte n’est comptée qu’une fois. _Devoir_ (obligation imposée) et _Sens du devoir_ (conviction) sont deux choses distinctes.
 - **-40 pts de désavantages est un repère, pas un plafond.** Au-delà, vérifier que le personnage reste jouable et cohérent, et le signaler.
 - **Cinq travers** au maximum : concrets, jouables à table, tirés des réponses. Pas de travers sans effet en jeu.
-- **Caractéristiques** en dernier, avec les points disponibles, en réservant de quoi payer les compétences (de l’ordre de 60 pts pour un professionnel à 120 pts). Elles doivent correspondre au descriptif.
+- **Caractéristiques** en dernier, avec les points disponibles, en réservant de quoi payer les compétences (de l’ordre de 40 à 60 pts pour un professionnel à 120 pts). Elles doivent correspondre au descriptif.
 - Rédiger « Fonction » (une ligne) et « Description physique » (un seul paragraphe, uniquement ce que les autres peuvent voir).
 - Rédiger « Background » : un ou deux paragraphes sur le **passé** et la **situation** du personnage (origines, famille, formation, parcours, attaches), **pas son caractère**. Il reprend les réponses du joueur et le descriptif, justifie les traits et les compétences, et ne contient aucun spoiler. Signaler au MJ ce que j’y ai inventé pour faire le lien.
 
@@ -132,7 +132,7 @@ Listes, poids et armes : `src/Rules/EquipmentListController.php`, `WeaponsContro
 
 ## Règles constantes
 
-- **Signaler les manques** : si un avantage, un désavantage ou une compétence fait manifestement défaut dans les listes, le dire au lieu de l’inventer ou de forcer un équivalent. Proposer une définition si le MJ le demande, générique (SLURP couvre toutes les époques), avec une difficulté justifiée par comparaison avec des compétences voisines.
+- **Signaler les manques** : si un avantage, un désavantage ou une compétence fait manifestement défaut dans les listes, le dire au lieu de l’inventer ou de forcer un équivalent. Proposer une définition si le MJ le demande, générique (SLURP couvre toutes les époques), avec une difficulté ou un coût justifié par comparaison avec des compétences ou des Avantages / Désavantages voisins.
 - **Dire ce qui est une estimation** : niveau de _Statut_ ou de _Grade_, plausibilité historique non vérifiée, chiffre absent des règles.
 - **Équité entre PJ d’un même scénario** : même budget, et mêmes conventions (_Statut_, _Alphabétisation_…) ; consulter les autres fiches de `pj/`.
 - **Une correction du MJ se répercute partout** : coûts, scores qui en dépendent, total, fichier.

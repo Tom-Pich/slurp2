@@ -15,8 +15,13 @@ Les règles de `scenarii/AGENTS.md` restent valables. En particulier : une impro
 Tout se charge maintenant : en séance, je ne relis plus aucun fichier du scénario.
 
 1. Lire `0-contexte.md`, puis **intégralement** toutes les ressources qu’il liste (fichiers de contexte, règles éventuelles, `brainstorming.md` s’il existe), `2-scenario.html` en entier, annexes comprises, et `notes.md` s’il existe (en séance, les notes personnelles du MJ sont utiles).
-2. `seance.md` : supprimé après chaque séance, une fois son contenu reporté (§ 5). S’il existe encore, le lire et le signaler (séance précédente pas encore intégrée). Sinon, le créer avec le gabarit (§ 4).
-3. **Confirmer** en 3 lignes au plus : fichiers lus (et ceux qui manquent) ; où en sont les PJ (d’après l’état d’avancement ou les fichiers de contexte) ; « Pour des réponses plus rapides : `/model sonnet` si le modèle n’a pas déjà basculé. »
+2. `seance.md` : supprimé après chaque séance, une fois son contenu reporté (skill `entre-seances`). S’il existe encore, le lire et le signaler (séance précédente pas encore intégrée). Sinon, le créer avec le gabarit (§ 4).
+3. **Distinguer le joué du prévu** dans le résumé des séances (`0-contexte.md` ou un `1x-*.md`) :
+   - `### Séance N – <date>` : **déjà joué**, faits acquis ;
+   - `### Séance N+1 – (date à venir)` : **pas encore joué**. C’est la séance qui commence : des rappels pour le MJ, pas des faits. Ne jamais considérer que les PJ ont vu, appris ou fait ce qui y figure, tant que le MJ ne l’a pas dit pendant la partie. S’en servir pour l’alerter (⚠, une ligne) quand un de ces points se présente.
+
+   Les PJ en sont donc à la fin de la **dernière séance datée**.
+4. **Confirmer** en 3 lignes au plus : fichiers lus (et ceux qui manquent) ; où en sont les PJ (d’après l’état d’avancement ou les fichiers de contexte) ; « Pour des réponses plus rapides : `/model sonnet` si le modèle n’a pas déjà basculé. »
 
 ## 2. Principes de réponse
 
@@ -31,7 +36,7 @@ Tout se charge maintenant : en séance, je ne relis plus aucun fichier du scéna
 
 ## 3. Cas d’usage
 
-1. **Vie courante** (prix, menu, contenu d’une pièce ou d’une poche, météo, bruit de fond, passant) : 2-4 détails concrets, cohérents avec le cadre et l’ambiance. Si utile, un détail qui donne de l’épaisseur au lieu, sans devenir une fausse piste.
+1. **Vie courante** (prix, menu, contenu d’une pièce ou d’une poche, météo, bruit de fond, passant) : 2-4 détails concrets, cohérents avec le cadre et l’ambiance. Si utile, un détail qui donne de l’épaisseur au lieu, sans devenir une fausse piste : dans une liste (papiers, poche, voiture…), pas d’élément qui appelle une explication (rendez-vous, réservation, nom inconnu, date proche des faits) sans donner cette explication, banale, au MJ.
 2. **PNJ improvisé** : **nom**, fonction, un trait physique, une manie de parole ou d’attitude, ce qu’il veut dans la scène, ce qu’il sait (en principe rien de décisif ; sinon ⚠). Noms tirés de la liste du scénario s’il y en a une.
    - **Demande de noms seuls** (« donne-moi des noms de pêcheurs ») : uniquement prénoms et noms, sans description. La fiche ci-dessus ne vaut que si les PJ rencontrent le PNJ.
 3. **Réaction d’un PNJ du scénario** : ce qu’il dit ou fait, en une ou deux répliques plausibles, d’après sa fiche (ce qu’il veut, ce qu’il craint), ce qu’il sait à ce moment et la façon dont les PJ l’ont traité (`seance.md`).
@@ -41,13 +46,13 @@ Tout se charge maintenant : en séance, je ne relis plus aucun fichier du scéna
 7. **Relance** (ça s’enlise, les joueurs tournent en rond) : un événement, de préférence tiré de la chronologie (avancé si besoin), sinon une complication cohérente avec l’antagoniste.
 8. **Texte à lire** (lieu ou PNJ improvisé) : 2-4 phrases, style roman, détails concrets et sensoriels ; ce que les PJ perçoivent, jamais ce qu’ils ressentent ou décident.
 9. **Suivi** (« note : les PJ ont fouillé le bureau, ils ont la lettre ») : enregistrer dans `seance.md`, répondre « Noté. » et, si utile, ce que ça déclenche (une ligne).
-10. **Fin de séance** (« fin de séance », « bilan ») : compléter `seance.md`, puis rendre un bilan télégraphique pour aider le MJ à faire le ménage : ce que les PJ ont fait, appris, raté ; où ils s’arrêtent ; ce qu’il faut reporter dans le scénario (écarts, PNJ et faits improvisés qui comptent pour la suite). Ne modifier le scénario ou les fichiers de contexte que si le MJ le demande.
+10. **Fin de séance** (« fin de séance », « bilan ») : demander au MJ, en une question, ce qu’il a improvisé sans passer par moi (noms, dates, détails donnés aux joueurs), compléter `seance.md`, puis rendre un bilan télégraphique pour aider le MJ à faire le ménage : ce que les PJ ont fait, appris, raté ; où ils s’arrêtent ; ce qu’il faut reporter dans le scénario (écarts, PNJ et faits improvisés qui comptent pour la suite). Ne pas modifier le scénario ni les fichiers de contexte (§ 5).
 
 ## 4. Tenue de `seance.md`
 
 Dans le dossier du scénario ; il ne couvre que la séance en cours. **Répondre d’abord, puis noter** dans la foulée : la note ne doit pas retarder la réponse.
 
-On y note tout ce qui crée un fait : PNJ nommé, détail établi qui pourrait revenir, information obtenue ou manquée par les PJ, attitude d’un PNJ envers eux, écart au scénario. On n’y note pas les détails sans lendemain.
+On y note tout ce qui crée un fait : PNJ nommé, détail établi qui pourrait revenir, information obtenue ou manquée par les PJ, attitude d’un PNJ envers eux, écart au scénario. On n’y note pas les détails sans lendemain. En revanche, tout **contenu que les PJ peuvent examiner** (papiers, voiture, ordinateur, document…) est un fait établi, même s’il paraît anodin : les joueurs peuvent s’en saisir plus tard.
 
 ```markdown
 # Séance du <date> – <titre du scénario>
@@ -62,7 +67,7 @@ On y note tout ce qui crée un fait : PNJ nommé, détail établi qui pourrait r
 <!-- détails du cadre réutilisables hors de la scène (vie locale, métiers, coutumes, listes de noms…) : réponse reprise en entier -->
 
 ## Informations
-<!-- obtenues (→ ce qu’elles ouvrent) / manquées -->
+<!-- obtenues (→ ce qu’elles ouvrent) / vues mais non comprises (ce que les PJ ont vu, ce qu’ils n’en ont pas déduit) / manquées -->
 
 ## PNJ du scénario rencontrés
 <!-- nom : attitude envers les PJ, ce qu’ils lui ont appris ou fait -->
@@ -71,12 +76,11 @@ On y note tout ce qui crée un fait : PNJ nommé, détail établi qui pourrait r
 <!-- ce qui a changé par rapport à 2-scenario.html, et ses conséquences -->
 ```
 
-Style télégraphique, une ligne par fait. Exception : les **éléments de background** (ce qui décrit le cadre plutôt que la scène : pêche locale, commerces, coutumes, noms de pêcheurs…) sont destinés aux annexes du scénario ; les reprendre **en entier**, tels que donnés en réponse, sans résumer.
+Style télégraphique, une ligne par fait. Deux exceptions, à reprendre **en entier**, telles que données en réponse, sans résumer :
 
-## 5. Après la séance : intégration au scénario
+- les **listes de contenu examinable** (dans « Faits improvisés ») ;
+- les **éléments de background** (ce qui décrit le cadre plutôt que la scène : pêche locale, commerces, coutumes, noms de pêcheurs…), destinés aux annexes du scénario.
 
-Sur demande du MJ, on reporte dans `2-scenario.html` les éléments de `seance.md` à conserver, puis on les retire de `seance.md`. Une fois qu’il ne contient plus rien à garder, le supprimer (il sera recréé à la séance suivante).
+## 5. Après la séance
 
-- **Détails secondaires d’une scène** (liste plus ou moins longue de choses sans importance : contenu d’une voiture, de papiers, d’un ordinateur, fiche d’un document…) : dans un `<details class="border p-½">` avec un `<summary>` court (« Papiers d’Helen », « Si les PJ demandent… »), pour ne pas alourdir la scène.
-- **Éléments de background** : dans une section des annexes.
-- **Ce qui touche aux PJ** (vie privée, entourage, relations, fils personnels) : pas dans le scénario, mais dans le fichier de contexte dédié aux PJ (type `1x-pj.md`, que liste `0-contexte.md`) ; à défaut (scénario court, hors campagne), dans `0-contexte.md`, section des PJ.
+L’intégration de `seance.md` au scénario ne se fait pas ici : skill `entre-seances`, de préférence dans une nouvelle session.

@@ -1,6 +1,6 @@
 # Avantages & Désavantages
 
-_Généré le 23/10/2026 à 05:57_
+_Généré le 24/12/2026 à 18:50_
 
 ---
 
@@ -180,12 +180,6 @@ Le personnage « sent » les gens. Il a droit à un jet d’_Int_ pour avoir une
 
 +4 aux JR face à des plantes intelligentes. +3 à toutes les compétences liées aux plantes, +1 aux sorts et pouvoirs liés aux végétaux. Pas de maltraitance gratuite des plantes.
 
-### Familiarité culturelle (1/2 pts)
-
-Le personnage est familier d’une culture autre que sa culture native. Un coût de 2 pts correspond à une culture extrêmement différente de la culture native du personnage (culture alien).
-
-Une culture couvre un spectre large : occidentaux, asiatiques, moyen-orientaux…
-
 ### Faveur (variable)
 
 Un PNJ doit une faveur au personnage. En termes de règle, cet avantage est une version à usage unique des avantages _Contact_ ou _Protecteur_ (voir la catégorie PNJ). 1/5ème du coût correspondant.
@@ -338,14 +332,15 @@ N’oubliez pas de rappeler à votre MJ l’existence de cet avantage si votre p
 
 ### Acouphènes (-5/-10 pts)
 
-Le personnage perçoit en permanence un son parasite interne (sifflement, bourdonnement ou grésillement) d'origine traumatique, pathologique ou lié à l'âge. Ce trouble perturbe l'audition fine, le sommeil et s'amplifie sous la pression.
+Le personnage perçoit en permanence un son parasite interne (sifflement, bourdonnement ou grésillement). Ce trouble perturbe l'audition et le sommeil et s'amplifie sous la pression.
 
-**• Acouphènes modérés (-5 pts) :** le son est continu mais tolérable au repos. Le personnage subit un malus de -2 aux jets de _Per_ pour entendre ou écouter des bruits discrets (chuchotements, approche feutrée) ou pour comprendre une conversation dans un environnement bruyant. Dans le silence complet, l'absence de masquage sonore perturbe le repos : faire un jet de _San_ pour réussir à s'endormir ; en cas d'échec, le personnage perd 1 PdF sur ceux que la nuit devait lui permettre de récupérer.
-Dès le niveau de stress _Moyen_, le sifflement redouble d'intensité : le malus de -2 s'applique désormais à _tous_ les jets de _Per_ pour entendre ou écouter, et les jets de _Sang-Froid_ pour contrôler son stress en situation subissent un malus de -1.
+- **Acouphènes modérés (-5 pts) :** le son est continu mais tolérable. -1 aux jets de _Per_ pour entendre/écouter. Une conversation dans un environnement bruyant pourra nécessiter un jet de _Per_ pour être complètement comprise.
+Dans le silence complet, l'absence de masquage sonore perturbe le repos. Même effets que le premier niveau d’_Insomnie_, mais les PdF perdus sont divisé par deux (arrondi au supérieur).
+_Niveau de stress Moyen :_ le sifflement redouble d'intensité. -2 aux jets de _Per_ et les jets de _Sang-Froid_ pour contrôler son stress en situation subissent un malus de -1.
 
-**• Acouphènes sévères (-10 pts) :** Le son est strident ou pulsatile. Les pénalités pour entendre ou écouter passent à -3 en _Per_ et le personnage ne peut localiser précisément la direction d'un bruit discret. Dans le silence complet, il subit automatiquement les effets du premier niveau d'_Insomnies_.
-Dès le niveau de stress _Moyen_ : le vacarme intérieur amplifie la désorientation, infligeant un malus supplémentaire de -1 aux jets d'_Int_ et de _Per_ (qui s'ajoute aux malus habituels du stress).
-Au niveau de stress _Fort_ : la surcharge sensorielle et l'angoisse provoquent la perte immédiate de 1 PdE supplémentaire.
+- **Acouphènes sévères (-10 pts) :** Le son est strident ou pulsatile. -2 en _Per_ pour écouter/entendre et le personnage ne peut localiser précisément la direction d'un bruit discret. Dans le silence complet, il subit automatiquement les effets du premier niveau d'_Insomnies_.
+_Niveau de stress Moyen :_ le vacarme intérieur amplifie la désorientation, infligeant un malus supplémentaire de -1 aux jets d'_Int_ et de _Per_ (qui s'ajoute aux malus habituels du stress).
+_Niveau de stress Fort :_ la surcharge sensorielle et l'angoisse provoquent la perte immédiate de 1 PdE supplémentaire.
 Tout jet de _Sang-Froid_ pour contrôler son stress en situation subit un malus de -2.
 
 ### Albinisme (-10 pts)
@@ -564,11 +559,12 @@ Le personnage appartient à une culture techniquement en retard sur le NT moyen 
 
 ### Secret (-5 à -30 pts)
 
-Un secret doit avoir des conséquences néfastes s’il est découvert et il doit toujours y avoir une telle possibilité, à la discrétion du MJ (sinon, ce n’est pas un désavantage). Le coût de ce désavantage dépend des conséquences, pour le personnage, de la découverte de son secret.
- • Gêne sérieuse : -5 pts
- • Rejet total : -10 pts
- • Emprisonnement ou exil : -20 pts
- • Mort : -30 pts
+Le personnage a un secret qui doit avoir des conséquences néfastes s’il est découvert. Il doit toujours y avoir une telle possibilité, à la discrétion du MJ (sinon, ce n’est pas un désavantage). Le coût de ce désavantage dépend des conséquences, pour le personnage, de la découverte de son secret.
+
+- Gêne sérieuse : -5 pts
+- Rejet total : -10 pts
+- Emprisonnement ou exil : -20 pts
+- Mort : -30 pts
 
 ### Terne (-5 pts/niv)
 
@@ -662,9 +658,12 @@ Ce désavantage est l’inverse de _Réflexes de combat_. S’il y a risque de b
 ### Phobies (-1 à -40 pts)
 
 Le personnage souffre d’une peur irrationnelle de quelque chose ou d’une situation. Il doit faire un jet de _Sang-froid_ à chaque fois qu’il se trouve confronté à sa phobie. En cas de réussite, la peur est toujours présente mais maîtrisée, -2 à tous les jets. Faire un jet de _Sang-froid_ toutes les 10 minutes tant que l’objet de la phobie est présent. Les jets de _Sang-froid_ sont soumis à des modificateurs circonstanciels définis par le MJ.
- Phobie grave : jet de _Sang-froid_ à -3. Valeur en points double.
- Objet de la phobie : anecdotique (-1 pt) ; relativement facile à éviter (-5 pts) ; assez commun (-10 pts) ; très handicapant (-15 pts) ; exposition quasi-permanente (-20 pts).
- Une phobie amusante : _Petite nature_. Le personnage a peur de tout ce qui est « dégoûtant » (-5 pts).
+
+**Objet de la phobie :** anecdotique (-1 pt) ; relativement facile à éviter (-5 pts) ; assez commun (-10 pts) ; très handicapant (-15 pts) ; exposition quasi-permanente (-20 pts).
+
+**Phobie grave :** jet de _Sang-froid_ à -3. Valeur en points double.
+
+Une phobie amusante : _Petite nature_. Le personnage a peur de tout ce qui est « dégoûtant » (-5 pts).
 
 ### Prosopagnosie (-10 pts)
 
@@ -811,7 +810,7 @@ Le personnage aime que l’on voie comme un gros dépensier, il aime exagéréme
 
 ### Entêtement (-5/-10 pts)
 
-Le personnage met un point d’honneur à avoir toujours raison et les autres ont de la peine à endurer votre assurance.
+Le personnage met un point d’honneur à avoir toujours raison et les autres ont de la peine à endurer son assurance.
 
 ### Fanatisme (-15 pts)
 
@@ -898,6 +897,8 @@ Le personnage a du mal à gérer certaines de ses émotions. Citons, par exemple
 
 ## Caractéristiques secondaires
 
+Modifier les caractéristiques secondaires compte comme un _Avantage_ ou un _Désavantage_. Ces modifications doivent rester exceptionnelles et justifiées, sauf pour les PdM supplémentaires.
+
 ### PdE (-2/2 pts/niv)
 
 Modificateur de _PdE_
@@ -924,13 +925,25 @@ Modificateur de _Sang-Froid_
 
 ## PNJ
 
+Certains PNJ peuvent vous fournir aide et assistance. Le coût de ces PNJ, en tant qu’_Avantage_, dépend de l’ampleur de l’aide qu’ils peuvent offrir. Cette aide est sincère et sans autre contrepartie qu’une aide équivalente et/ou une loyauté de la part du PJ lorsque nécessaire.
+
+Deux valeurs en points sont données : la 1ère correspond à une aide occasionnelle, la deuxième à une aide possible en toutes circonstances (sauf cas de force majeure).
+
+- **Aide minime (1 ou 2 pts) :** fournir un toit, un coup de main sans risque, prêter une petite somme d’argent.
+- **Petite aide (3 ou 5 pts) :** rendre de petits services liés à son métier ou à sa position, au prix d’un risque léger : accélérer une procédure, faire une petite entorse au règlement, fournir une information peu sensible.
+- **Aide non négligeable (10 ou 15 pts) :** prêter main forte au PJ, prendre des risques raisonnés. Permet en gros de doubler les capacités du PJ.
+- **Aide importante (15 ou 30 pts) :** fournir une aide substantielle au PJ, sans laquelle ce dernier pourrait avoir des problèmes sérieux ou échouer dans un objectif important, tirer le PJ d’un problème sérieux.
+- **Aide très importante (30 ou 60 pts) :** résout à peu près tous les problèmes du PJ, dans la mesure du possible.
+
+D’autres PNJ peuvent être des _Désavantages_ : les _Ennemis / Importuns_ et les _Subordonnés_.
+
 ### Allié (10 à 30 pts)
 
 Un Allié est un PNJ en qui le personnage peut avoir toute confiance et qu’il considère d’égal à égal. Il peut lui fournir une aide _Non négligeable_ voire _Importante_.
 
-### Ami / Famille (1/2 pts)
+### Ami / Famille (1 à 5 pts)
 
-Ce PNJ aime / apprécie sincèrement le person­nage et peut lui fournir une _Aide minime_.
+Ce PNJ aime / apprécie sincèrement le person­nage et peut lui fournir une _Aide minime_ ou une _Petite aide_.
 
 ### Animal familier (0 à 20 pts)
 
@@ -945,32 +958,49 @@ Un _Contact_ fournit des informations. Son coût dépend du type d’information
 - Assez importante : 6 pts
 - Ultra secrète ou classifiée : 8 pts
 
-Pour déterminer si le _Contact_ peut fournir une information donnée, faire un jet sous 12.
+Pour déterminer si le _Contact_ peut fournir une information donnée, faire un jet sous 12, à +2 pour une information d’un niveau _inférieur_ et -4 pour une information d’un niveau _supérieur_.
 
-+2 pour une information d’un niveau inférieur
--4 pour une information d’un niveau supérieur.
-
-Sur un échec critique, le _Contact_ se trompe ou ment.
-
-Sur un échec normal, il ne pourra rien sur l’instant, mais essayez dans 1d jours. Un 2e échec signifie qu’il ne trouve pas l’info ou ne peut pas vous aider.
+Sur un échec critique, le _Contact_ se trompe ou ment. Sur un échec normal, il ne pourra rien sur l’instant, mais essayez dans 1d jours. Un 2e échec signifie qu’il ne trouve pas l’info ou ne peut pas vous aider.
 
 Ce service n’est pas gratuit, à moins que le contact ne soit également un _Ami_.
 
-### Ennemi (-5 à -40 pts)
+### Ennemi / Importun (variable)
 
-Une personne ou un groupe en veut *personnel­lement* au personnage.
+Une personne ou un groupe en veut au personnage, ou lui complique la vie sans forcément lui vouloir de mal. Le MJ fait intervenir ce PNJ aux moments qu'il juge opportuns.
 
-- Individu assez puissant : -5 pts
-- Redoutable spécimen ou groupe de 3 à 5 personnes moyennes : -10 pts
-- Groupe moyen (6 à 20 personnes) : -20 pts
-- Organisation importante ou groupe de taille moyenne comprenant des spécimens redoutables : -30 pts
-- Gouvernement entier, guilde de puissants magiciens, organisation de super-héros, ou autres groupes composés de spécimens redoutables : -40 pts
+**Puissance (valeur de base)**, relative à celle du personnage au moment de sa création :
 
-La valeur donnée suppose que l’_Ennemi_ veut activement nuire au personnage, sans nécessairement le tuer.
+- **Individu ordinaire**, sans pouvoir particulier (ex-conjoint, voisin, collègue…) : -2 pts 
+- **Individu assez puissant** : -5 pts
+- **Redoutable spécimen** ou **groupe de 3 à 5 personnes** moyennes : -10 pts
+- **Groupe moyen** (6 à 20 personnes) : -20 pts
+- **Organisation importante** ou groupe de taille moyenne comprenant des spécimens redoutables : -30 pts
+- **Gouvernement entier**, guilde de puissants magiciens, organisation de super-héros, ou autres groupes composés de spécimens redoutables : -40 pts
 
-Si l’inimitié est telle que l’_Ennemi_ a juré la perte du personnage (mort ou équivalent), multiplier cette valeur par 1,5
+**Intention :**
 
-Si, au contraire, l’_Ennemi_ ne mettra des bâtons dans les roues du personnage que lorsque l’occasion se présente, diviser cette valeur par deux.
+- **Importuner :** le PNJ ne veut aucun mal au personnage, mais lui complique la vie par ses exigences, ses reproches ou ses problèmes : ×0,5
+- **Nuire ou harceler :** le PNJ cherche délibérément à causer du tort au personnage ou à lui empoisonner la vie, sans vouloir sa mort : ×1
+- **A juré sa perte :** l'Ennemi veut la mort du personnage, sa ruine totale ou un sort équivalent : ×1,5
+
+**Fréquence des interventions (à l'appréciation du MJ) :**
+
+- **Très souvent :** le PNJ fait presque partie du quotidien du personnage. Il prend l’initiative et se manifeste dès que les circonstances du scénario le permettent : ×1,5
+- **Régulièrement :** le PNJ se manifeste de façon récurrente, sans être omniprésent : ×1
+- **De temps en temps :** le PNJ ne provoque pas les occasions, mais profite de celles qui se présentent : ×0,5
+
+La fréquence se juge sur la durée de la campagne. Si les circonstances rendent toute intervention invraisemblable pendant un certain temps (mission d’infiltration, voyage lointain…), le MJ se rattrape plus tard.
+
+Un PNJ qui n’a aucune chance d’intervenir dans le scénario ou la campagne ne rapporte aucun point.
+
+Le coût est arrondi au demi-point inférieur (-3,75 donne -4). S’il n’atteint pas -1,5 pt, c’est un _Travers_ (-1 pt) et non un _Désavantage_. Au-delà de -40 pts, l’accord du MJ est nécessaire.
+
+_Exemples :_
+
+- **Ex-femme** qui appelle sans cesse le personnage pour des cartons à débarrasser ou des frais à partager : individu ordinaire, importuner, très souvent : -2 × 0,5 × 1,5 = -1,5 pt.
+- **Policier corrompu** qui profite de chaque occasion pour gêner le personnage : individu assez puissant, nuire, de temps en temps : -5 × 1 × 0,5 = -2,5 pts.
+- **Parrain de la mafia** qui adore le personnage et lui réclame des « petits services » : organisation importante, importuner, régulièrement : -30 × 0,5 × 1 = -15 pts.
+- **Famille mafieuse** qui veut venger l’un des siens : organisation importante, a juré sa perte, régulièrement : -30 × 1,5 × 1 = -45 pts (avec l’accord du MJ).
 
 ### Groupe d’alliés (15/30 pts)
 
