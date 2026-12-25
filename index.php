@@ -13,6 +13,7 @@ use App\Controller\GenerateSkillsController;
 use App\Controller\GenerateTraitsController;
 use App\Controller\LogController;
 use App\Controller\PageController;
+use App\Controller\QuestionnaireController;
 use App\Entity\AvDesav;
 use App\Entity\Character;
 use App\Entity\Creature;
@@ -383,6 +384,13 @@ elseif ($path_segments[1] === "submit") {
 			$_SESSION["user-options"][$option] = $value;
 			break;
 
+		case "/submit/questionnaire-pj":
+			Firewall::check(is_string($_POST["nom"] ?? null)); // pas de token : la session a pu expirer pendant la saisie
+			$questionnaire = new QuestionnaireController($_POST["nom"]);
+			Firewall::check($questionnaire->exists());
+			$questionnaire->submit($_POST);
+			break;
+
 		default:
 			Firewall::redirect_to_404();
 	}
@@ -413,6 +421,13 @@ elseif (in_array($path_segments[1], ["personnage-fiche", "personnage-gestion"]) 
 	$page_data["category"] = "character-page";
 	$page = new PageController($page_data);
 	$page->show($character);
+}
+
+// questionnaires de création de PJ
+elseif ($path_segments[1] === "questionnaire-pj" && !empty($path_segments[2]) && count($path_segments) === 2) {
+	$questionnaire = new QuestionnaireController($path_segments[2]);
+	Firewall::check($questionnaire->exists());
+	$questionnaire->show();
 }
 
 // wiki pages

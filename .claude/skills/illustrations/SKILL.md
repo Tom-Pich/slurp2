@@ -1,6 +1,6 @@
 ---
 name: illustrations
-description: Rédaction de prompts pour générer les illustrations d’un scénario de JdR (scenarii/) — vues d’ambiance des lieux, portraits de PNJ, cartes et plans — dans un style graphique cohérent (digital painting semi-réaliste par défaut), pour Nano Banana (Gemini). Tient un fichier assets/prompts-images.md par scénario. À utiliser quand le MJ demande des illustrations, des images, des portraits ou des cartes pour un scénario.
+description: Rédaction de prompts pour générer les illustrations d’un scénario de JdR (scenarii/) — vues d’ambiance des lieux, portraits de PNJ et de PJ, cartes et plans — dans un style graphique cohérent (digital painting semi-réaliste par défaut), pour Nano Banana (Gemini). Tient un fichier assets/prompts-images.md par scénario. À utiliser quand le MJ demande des illustrations, des images, des portraits ou des cartes pour un scénario.
 ---
 
 # Prompts d’illustration
@@ -66,6 +66,18 @@ Un scénario peut s’écarter du socle (autre genre, autre époque) si son `ass
 - Format 3:4 (portrait).
 - Si la fiche ne suffit pas (traits du visage, couleur d’yeux), compléter et **signaler ce que j’ai inventé**.
 
+### Portraits de PJ (questionnaire)
+
+Portrait facultatif, affiché en haut du questionnaire en ligne envoyé au joueur (skill `creation-pj`). Seulement à la demande du MJ.
+
+- Partir du **descriptif destiné au joueur** (`intro` du JSON), puis de la fiche du PJ si elle existe.
+- **Ne rien anticiper** : aucun détail qui correspond à une réponse possible du questionnaire (objet fétiche, signe de richesse, trait de caractère marqué…), sauf si le joueur l’a déjà choisie.
+- **Ne rien révéler** de l’intrigue, décor compris.
+- Tête et épaules, visage lisible en petit (affichage à 220 px de large), fond flou et peu détaillé.
+- Format carré (1:1).
+- **Signaler ce que j’ai inventé**, comme pour un PNJ.
+- Rappeler au MJ de réduire l’image à environ 500 × 500 px : elle est intégrée à la page. Son nom de fichier va dans la clé `portrait` du JSON.
+
 ### Cartes et plans
 
 Limites à connaître et à rappeler au MJ : les générateurs **écrivent mal** (texte déformé) et **respectent mal une disposition précise**.
@@ -99,7 +111,7 @@ Je confirme ou nuance les défauts relevés par le MJ, je signale ceux qu’il n
 Images, plans et fichier de prompts vont dans le sous-dossier `assets/` du scénario (le créer s’il n’existe pas). Nommage suggéré au MJ :
 
 - lieux et plans : `NN-lieu[-vN].jpeg` (ex. : `02-port-v3.jpeg`, `05-maison-pryce-rdc.jpeg`) ;
-- portraits : `pnj-prenom-nom.jpeg`.
+- portraits : `pnj-prenom-nom.jpeg`, `pj-prenom-nom.jpeg`.
 
 Toujours reprendre dans `prompts-images.md` le nom réel du fichier validé. Ajouter chaque prompt validé par le MJ, pas les brouillons, avec : références jointes, retouches appliquées (texte exact), détails inventés, ajouts du générateur devenus canon.
 
@@ -121,6 +133,9 @@ Toujours reprendre dans `prompts-images.md` le nom réel du fichier validé. Ajo
 <!-- prompt complet ; remarques : référence utilisée, retouches -->
 
 ## PNJ
+### <Nom>
+
+## PJ
 ### <Nom>
 
 ## Cartes

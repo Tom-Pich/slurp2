@@ -20,6 +20,7 @@ Production : https://jdr.pichegru.net ; en local, vhost Apache `site-jdr`.
 - `/generate-md/{magie|avdesav|competences}` → génération Markdown des listes (`Generate*Controller`), écrite dans `ressources-ia/`. Ne jamais éditer ces fichiers à la main : modifier la source, puis régénérer. Les entrées viennent de la base de données, les généralités par catégorie, des constantes `AvDesav::CATEGORIES_INTRO` et `Skill::CATEGORIES_INTRO`.
 - `/personnage-fiche` et `/personnage-gestion` (`?perso=ID`) → pages personnage avec `Character::checkClearance()`.
 - `/wiki/{wiki}/{article}` → articles de `content/wikis/{wiki}/`, déclarés dans `_data.php` (voir `content/wikis/readme.md`).
+- `/questionnaire-pj/{nom}` → questionnaire de PJ, sans compte (`QuestionnaireController`, format du JSON documenté en tête). Les questions (`{nom}.json`) et les réponses (`{nom}-reponses.md`) sont dans `scenarii/{scénario}/pj/`. Envoi : `/submit/questionnaire-pj`.
 - sinon page standard, déclarée dans `content/pages/_pages-data.php`.
 
 Ajouter une route = ajouter un `case` dans `index.php`.

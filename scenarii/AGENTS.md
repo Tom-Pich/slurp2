@@ -21,7 +21,7 @@ Chaque sous-dossier de `scenarii/` est un dossier de scénario (scénario unique
 - `notes.md` : mes notes personnelles, à ne pas consulter lors d’un travail conjoint sur un scénario (sauf en séance).
 - `seance.md` : faits improvisés pendant la séance en cours (skill `en-seance`) ; supprimé après chaque séance, une fois le scénario mis à jour (skill `entre-seances`).
 - `assets/` : plans et illustrations.
-- `pj/` : un fichier par PJ créé avec le skill `creation-pj` (questionnaire, réponses du joueur, fiche).
+- `pj/` : PJ créés avec le skill `creation-pj`. Pour chacun : la fiche (`.md`), le questionnaire en ligne (`.json`) et les réponses du joueur (`-reponses.md`, écrites par le site, à ne pas modifier).
 - D’autres fichiers éventuels : seuls comptent ceux que présente `0-contexte.md`.
 - `_corbeille/` : à ignorer totalement.
 

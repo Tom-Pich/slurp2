@@ -433,3 +433,23 @@ body.wiki {
 	:is(div, p, ul, details).admin { border: .5px solid var(--grey-700); padding: .5em; }
 	ul.admin { padding-left:1.5em; }
 }
+
+body.questionnaire-pj {
+	p { text-align: left; }
+	.visually-hidden { width: 1px; overflow: hidden; } // évite un débordement horizontal sur mobile
+	main { max-width: 720px; margin-inline: auto; padding: var(--ds-1-2) 1em 4em; }
+	h2 { font-size: var(--fs-700); border-bottom: 1px solid var(--grey-700); padding-bottom: .15em; }
+	h3 { font-size: var(--fs-500); --flow-space: 1.5em; }
+	.portrait { width: 220px; align-self: flex-start; border-radius: .75em; @include media($brp-s) { align-self: center; } }
+	.instructions { background-color: var(--grey-900); border-radius: .75em; padding: .75em 1em; }
+	.star { color: var(--clr-warning); }
+	.hint { color: var(--grey-500); font-style: italic; }
+	fieldset { padding: .5em 1em 1em; min-width: 0; }
+	.option { display: flex; gap: .75em; align-items: baseline; padding-block: .4em; cursor: pointer; }
+	.option input { flex-shrink: 0; }
+	input[type=text], textarea { width: 100%; padding: .5em; margin-top: .5em; font-size: 1rem; }
+	textarea { min-height: 5em; }
+	[data-role=clear-choice] { color: var(--grey-500); font-size: var(--fs-300); text-decoration: underline; }
+	fieldset:not(:has(:checked)) [data-role=clear-choice] { display: none; }
+	p#submit-status { text-align: center; font-weight: 700; &.valid { color: light-dark(green, lightgreen); } &.invalid { color: var(--clr-invalid); } }
+}
