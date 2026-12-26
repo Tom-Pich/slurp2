@@ -32,6 +32,7 @@ Budget : 120 pts. État : <étape en cours, ce qu’on attend, date>.
 ## Fonction
 ## Description physique
 ## Background
+## Résumé (MJ)
 ## Caractéristiques
 ## Avantages, désavantages et travers
 ## Compétences
@@ -160,6 +161,7 @@ Règles de choix :
 - **Caractéristiques** en dernier, avec les points disponibles, en réservant de quoi payer les compétences (de l’ordre de 40 à 60 pts pour un professionnel à 120 pts). Elles doivent correspondre au descriptif.
 - Rédiger « Fonction » (une ligne) et « Description physique » (un seul paragraphe, uniquement ce que les autres peuvent voir).
 - Rédiger « Background » : un ou deux paragraphes sur le **passé** et la **situation** du personnage (origines, famille, formation, parcours, attaches), **pas son caractère**. Il reprend les réponses du joueur et le descriptif, justifie les traits et les compétences, et ne contient aucun spoiler. Signaler au MJ ce que tu y as inventé pour faire le lien.
+- Rédiger « Résumé (MJ) », 50 à 120 mots : rôle, passé saillant, attaches, objectif, et ce que le joueur ignore. **Ne pas répéter** la description, les traits ni les compétences, sauf pour préciser un effet que leur nom ne dit pas. Il ouvre la fiche exportée pour le travail sur les scénarios ; le joueur ne le voit jamais.
 
 Dans le message : le tableau des traits, les points restants, ce qui a été écarté et pourquoi, les choix à trancher. Signaler les traits qui pèseront sur le scénario (un _Pacifisme_ face à une issue violente, par exemple) : c’est au MJ de dire s’il veut ce dilemme.
 
@@ -217,6 +219,7 @@ Créer `<prenom-nom>-import.json` à partir de la fiche validée. Format complet
   "Description": "…",
   "Background": "…",
   "Notes": "…",
+  "Résumé": "…",
   "Objets": [{ "Nom": "Capote de laine", "Lieu": "pi", "Poids": 2.5, "Notes": "RD 1" }]
 }
 ```
@@ -230,14 +233,15 @@ Créer `<prenom-nom>-import.json` à partir de la fiche validée. Format complet
 - **`Lieu`** : `pi` pour ce qu’il porte sur lui, `pe` pour le reste. Le joueur range ensuite ses affaires lui-même.
 - **Noms d’objets** : 50 caractères au maximum, détails dans `Notes`. Pas de guillemets droits dans les noms, les labels et les notes d’objets.
 - **`Notes`** : fonction et accès qu’elle donne, plus ce qui ne se voit nulle part ailleurs sur la fiche.
-- **Le joueur lit tout**, sauf la clé facultative `Secret` d’un objet (notes du MJ) : pas de spoiler, pas de numéro de question ni de mention « estimé ».
+- **`Résumé`** : la section « Résumé (MJ) » de la fiche. Absent, le résumé déjà saisi sur le site est conservé.
+- **Le joueur lit tout**, sauf `Résumé` et la clé facultative `Secret` d’un objet (notes du MJ) : pas de spoiler, pas de numéro de question ni de mention « estimé ».
 
 Vérifier que le JSON est valide, puis rappeler au MJ la marche à suivre, **d’abord en local** : créer un personnage dans le gestionnaire du MJ, l’importer depuis sa page d’édition (statut « Création »), y envoyer le portrait.
 
 **Arrêt** : demander au MJ si le personnage importé lui convient.
 
 - **Non** : reprendre les ajustements avec lui (caractéristiques, traits, compétences, possessions), les reporter dans la fiche `.md`, régénérer le fichier d’import **à partir de la fiche**, puis recommencer l’import. Autant de fois que nécessaire. Le nouvel import remplace tout, sauf les possessions, ignorées si le personnage en a déjà : **si elles changent, et seulement dans ce cas**, le MJ recopie d’abord la base de prod en local.
-- **Oui** : passer « État » à « fiche terminée ». Le MJ refait l’import en prod, puis rattache le personnage à son groupe et à son joueur.
+- **Oui** : passer « État » à « fiche terminée ». Le MJ refait l’import en prod, puis rattache le personnage à son groupe et à son joueur. Quand tous les PJ sont prêts, il exporte le groupe depuis la gestion MJ ; les fiches vont dans `0-contexte.md` ou un `1x-*.md` (`scenarii/AGENTS.md`, « Les PJ »).
 
 ## Règles constantes
 

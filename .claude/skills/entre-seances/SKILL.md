@@ -39,7 +39,7 @@ Reporter les éléments à conserver, et **signaler au MJ ceux que tu choisis de
 
 - **Détails secondaires d’une scène** (contenu d’une voiture, de papiers…) : dans un `<details>` à part, au format du skill `developpement` (§ 3, « Acte et scène »).
 - **Éléments de background** : dans une section des annexes.
-- **Ce qui touche aux PJ** (vie privée, entourage, relations, fils personnels) : pas dans le scénario, mais dans le fichier de contexte dédié aux PJ (type `1x-pj.md`, que liste `0-contexte.md`) ; à défaut (scénario court, hors campagne), dans `0-contexte.md`, section des PJ.
+- **Ce qui touche aux PJ** (vie privée, entourage, relations, fils personnels) : pas dans le scénario, ni dans les fiches des PJ (générées par le site, remplacées à chaque export), mais dans la section « PJ : fils personnels » de `0-contexte.md`, à créer si besoin. Quand elle s’allonge, proposer de la reverser dans les résumés (§ 6, point 5).
 - **Déroulement de la séance** : dans le bilan (§ 5).
 
 Format HTML : skill `developpement`, § 3 (lire cette partie avant d’écrire dans le scénario).
@@ -75,7 +75,8 @@ Quand l’épisode est terminé, rappeler au MJ ce qui n’est pas encore fait, 
 2. **Résumé de l’épisode**, avec le MJ, dans le fichier des épisodes joués que liste `0-contexte.md`.
 3. **Nouveau `2-scenario.html`**, avec le MJ, à partir de `scenarii/template-scenario.html`.
 4. **`brainstorming.md`** de l’épisode, s’il existe encore : demander s’il faut le supprimer.
-5. **`0-contexte.md`** : état d’avancement, et ressources à lire si elles changent.
+5. **Résumés des PJ** : si la section « PJ : fils personnels » contient des éléments durables, proposer pour chaque PJ concerné un résumé à jour (il remplace l’ancien ; contenu et longueur : `scenarii/AGENTS.md`, « Les PJ »). Le MJ le saisit en prod, puis refait l’export du groupe. Ne retirer de la section les notes reversées qu’une fois le nouvel export en place. Si les fiches ont changé (points dépensés, équipement), rappeler aussi de refaire l’export.
+6. **`0-contexte.md`** : état d’avancement, et ressources à lire si elles changent.
 
 ## 7. Fin de session
 

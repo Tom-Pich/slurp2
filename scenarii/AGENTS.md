@@ -23,9 +23,20 @@ Chaque sous-dossier de `scenarii/` est un dossier de scénario (scénario unique
 - `notes.md` : mes notes personnelles, à ne pas consulter lors d’un travail conjoint sur un scénario (sauf en séance).
 - `seance.md` : faits improvisés pendant la séance en cours (skill `en-seance`) ; supprimé après chaque séance, une fois le scénario mis à jour (skill `entre-seances`).
 - `assets/` : plans et illustrations.
-- `pj/` : ne sert qu’à la création des PJ (skill `creation-pj`). Pour chacun : la fiche (`.md`), le questionnaire en ligne (`-<code>.json`), les réponses du joueur (`-<code>-reponses.md`, écrites par le site, à ne pas modifier) et le fichier d’import (`-import.json`). Pour tout autre travail, les PJ doivent figurer dans `0-contexte.md` ou un `1x-*.md` : s’ils n’y sont pas alors que le scénario est bien avancé, ou qu’un dossier `pj/` existe, demande-moi quoi faire.
+- `pj/` : ne sert qu’à la création des PJ (skill `creation-pj`). Pour chacun : la fiche (`.md`), le questionnaire en ligne (`-<code>.json`), les réponses du joueur (`-<code>-reponses.md`, écrites par le site, à ne pas modifier) et le fichier d’import (`-import.json`). Pour tout autre travail, voir « Les PJ » ci-dessous.
 - D’autres fichiers éventuels : seuls comptent ceux que présente `0-contexte.md`.
 - `_corbeille/` : à ignorer totalement.
+
+### Les PJ
+
+- **PJ créés** : fiches générées par le site (export d’un groupe, depuis la gestion MJ), dans une section « PJ » de `0-contexte.md` (scénario court) ou dans un `1x-*.md` au nom libre (`1c-pj.md`, `1b-personnages.md`…), que `0-contexte.md` désigne. **Ne jamais modifier ces fiches** : la base de prod fait foi, et chaque export les remplace. Tu n’y as pas accès : pour une correction, propose-moi le texte.
+- **Résumé (MJ)**, en tête de chaque fiche : ce que le reste de la fiche ne dit pas (rôle, passé saillant, attaches, objectif, secrets, effet particulier d’un trait), en 50 à 120 mots. La personnalité se lit surtout dans les avantages, désavantages et travers. Il peut contenir ce que le joueur ignore : ne rien en reprendre dans un texte qui lui est destiné. « À rédiger » : propose-moi un texte.
+- **Ce qui évolue en jeu** (vie privée, relations, fils personnels) : section « PJ : fils personnels » de `0-contexte.md`, distincte des fiches. J’en reverse de temps en temps l’essentiel dans le résumé (skill `entre-seances`).
+- **PJ prétirés pas encore créés** : brève description dans le scénario, section « Les personnages ».
+- **PJ en cours de création** : dossier `pj/`.
+- **Brainstorming d’un scénario isolé** : il peut n’y avoir aucun PJ.
+
+Si les PJ ne sont nulle part alors que le scénario est bien avancé, ou si un dossier `pj/` existe encore, demande-moi quoi faire.
 
 ## Ce qu’est un scénario de JdR
 

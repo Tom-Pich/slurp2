@@ -25,6 +25,7 @@ use App\Repository\SkillRepository;
  *   "Compétences": [{ "id": 196, "liste": "Langue complexe", "label": "Latin" (facultatif), "niv": -3 (facultatif : niveau par défaut) }],
  *   "MPP": [], "Sorts": [], "Pouvoirs": [], "Psi": [], (facultatifs, format de la base)
  *   "Description": "…", "Background": "…", "Notes": "…", (facultatifs)
+ *   "Résumé": "…", (facultatif, pour le MJ seulement ; absent, le résumé existant est conservé)
  *   "Objets": [{ "Nom": "…", "Lieu": "pi", "Poids": 2.5, "Notes": "…", "Secret": "…" }] (Poids, Notes, Secret facultatifs)
  * }
  */
@@ -65,6 +66,7 @@ class CharacterImportController
 		$character_repo->beginTransaction();
 		try {
 			$character_repo->updateCharacterPlayer($character_data);
+			if (isset($data["Résumé"])) $character_repo->updateCharacterSummary($id, strip_tags(trim($data["Résumé"])));
 
 			$has_equipment = !empty($equipment_repo->getCharacterEquipment($id));
 			if (!$has_equipment) {
@@ -112,7 +114,7 @@ class CharacterImportController
 	/** données prêtes pour CharacterRepository::updateCharacterPlayer() */
 	private function parseCharacter(array $data): array
 	{
-		$known_keys = ["Nom", "Pts", "Caractéristiques", "Avdesav", "Compétences", "Objets", ...self::RAW_LISTS, ...self::TEXTS];
+		$known_keys = ["Nom", "Pts", "Caractéristiques", "Avdesav", "Compétences", "Objets", "Résumé", ...self::RAW_LISTS, ...self::TEXTS];
 		$this->checkKeys($data, $known_keys, "Fichier");
 
 		$character = [
@@ -144,6 +146,8 @@ class CharacterImportController
 			if (!is_string($text)) $this->errors[] = "$key : texte attendu.";
 			else $character[$key] = strip_tags($text);
 		}
+
+		if (isset($data["Résumé"]) && !is_string($data["Résumé"])) $this->errors[] = "Résumé : texte attendu.";
 
 		foreach (["Caractéristiques", "Avdesav", "Compétences", ...self::RAW_LISTS] as $key) {
 			$character[$key] = json_encode($character[$key], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);

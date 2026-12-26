@@ -12,6 +12,7 @@ use App\Controller\Error404Controller;
 use App\Controller\GenerateMagicController;
 use App\Controller\GenerateSkillsController;
 use App\Controller\GenerateTraitsController;
+use App\Controller\GroupExportController;
 use App\Controller\LogController;
 use App\Controller\PageController;
 use App\Controller\QuestionnaireController;
@@ -26,6 +27,7 @@ use App\Entity\Skill;
 use App\Entity\Spell;
 use App\Lib\DotEnv;
 use App\Lib\Firewall;
+use App\Repository\GroupRepository;
 use App\Repository\UserRepository;
 
 (new DotEnv(__DIR__ . '/.env'))->load();
@@ -293,6 +295,13 @@ elseif ($path_segments[1] === "submit") {
 			Firewall::filter(2);
 			Firewall::check(!empty($_POST["id"]));
 			CharacterExportController::exportCharacter($_POST["id"]);
+			break;
+
+		case "/submit/export-group": // GET
+			Firewall::filter(2);
+			$group = (new GroupRepository)->getGroup((int) ($_GET["groupe"] ?? 0));
+			Firewall::check($group && ($_SESSION["Statut"] === 3 || $group->id_gm === $_SESSION["id"]));
+			(new GroupExportController($group))->download();
 			break;
 
 		case "/submit/import-character":

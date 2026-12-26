@@ -837,6 +837,7 @@ class Character
 
 		// Update database
 		$repo->updateCharactermanager($character);
+		if (isset($post["Résumé"])) $repo->updateCharacterSummary($character["id"], strip_tags(trim($post["Résumé"])));
 	}
 
 	public static function updateCharacterPdM(array $post): void

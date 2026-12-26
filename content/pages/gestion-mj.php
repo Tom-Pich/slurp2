@@ -90,7 +90,12 @@ usort($characters, function ($a, $b) use ($statusOrder) {
 	<?php foreach ($groups as $group) { ?>
 		<details data-group="<?= $group->id ?>">
 			<summary>
-				<h3><?= $group->id ?? "X" ?>. <?= $group->name ?></h3>
+				<div class="flex-s gap-½ ai-center">
+					<h3><?= $group->id ?? "X" ?>. <?= $group->name ?></h3>
+					<?php if ($group->id !== NULL) { ?>
+						<a href="/submit/export-group?groupe=<?= $group->id ?>" class="ff-fas btn nude" title="télécharger les fiches des PJ du groupe (.md, pour les scénarios)" download>&#xf56e;</a>
+					<?php } ?>
+				</div>
 			</summary>
 			<div class="grid col-auto-fill gap-½ mt-½" style="--col-min-width: 370px">
 				<?php
@@ -152,7 +157,7 @@ usort($characters, function ($a, $b) use ($statusOrder) {
 							<a href="personnage-fiche?perso=<?= $perso->id ?>" target="_blank" class="ff-fas fs-500 btn nude" title="voir la fiche">
 								&#xf2c2;
 							</a>
-							<button type="button" data-role="export-character" title="exporter en txt" class="nude ff-fas fs-500" data-id="<?= $perso->id ?>">
+							<button type="button" data-role="export-character" title="sauvegarder sur le serveur (.md)" class="nude ff-fas fs-500" data-id="<?= $perso->id ?>">
 								&#xf56e;
 							</button>
 						</div>
@@ -193,7 +198,6 @@ usort($characters, function ($a, $b) use ($statusOrder) {
 							<input type="text" name="État[San]" value="<?= $perso->state["San"] ?? "" ?>" class="fl-1 ta-center" placeholder="San" title="Modif Santé">
 							<input type="text" name="État[Per]" value="<?= $perso->state["Per"] ?? "" ?>" class="fl-1 ta-center" placeholder="Per" title="Modif Perception">
 							<input type="text" name="État[Vol]" value="<?= $perso->state["Vol"] ?? "" ?>" class="fl-1 ta-center" placeholder="Vol" title="Modif Volonté">
-
 						</div>
 
 						<!-- Modificateurs caractéristiques ligne 2 -->
@@ -214,6 +218,12 @@ usort($characters, function ($a, $b) use ($statusOrder) {
 						<div class="flex-s gap-½ mt-½">
 							<textarea name="État[Autres]" placeholder="Autres éléments d’état" title="Autres éléments d’état" style="min-height: 5em;"><?= trim($perso->state["Autres"] ?? "") ?></textarea>
 						</div>
+
+						<!-- Résumé du MJ -->
+						<details class="mt-½">
+							<summary class="fw-700" title="Ce que la fiche ne dit pas : rôle, passé, attaches, secrets. Jamais visible par le joueur.">Résumé (MJ seulement)</summary>
+							<textarea name="Résumé" placeholder="Rôle, passé saillant, attaches, objectif, ce que le joueur ignore (50 à 120 mots). Ne pas répéter la description, les traits ni les compétences." class="mt-½" style="min-height: 5em; field-sizing: content"><?= htmlspecialchars($character_repo->getCharacterSummary($perso->id)) ?></textarea>
+						</details>
 
 						<!-- Détails du personnage -->
 						<div class="mt-½ flow" data-role="character-summary">
@@ -254,14 +264,14 @@ usort($characters, function ($a, $b) use ($statusOrder) {
 					<i>Combat MN</i>,
 					<i>Culture générale</i>,
 					<i>Diplomatie</i>,
-					<i>Escalade</i>, 
+					<i>Escalade</i>,
 					<i>Esquive</i>,
 					<i>Furtivité</i>,
 					<i>Observation</i>,
 					<i>Perception empathique</i>
 				</p>
 			</label>
-			
+
 			<!-- Contemporain -->
 			<label class="card">
 				<p><input type="checkbox" name="kit_contemporain"> <b>Contemporain</b></p>

@@ -57,6 +57,23 @@ class CharacterRepository extends AbstractRepository
 	}
 
 	/**
+	 * getCharacterSummary – résumé du MJ, à ne jamais montrer au joueur \
+	 * volontairement absent de l’entité Character, chargée aussi côté joueur
+	 */
+	public function getCharacterSummary(int $id): string
+	{
+		$query = $this->db->prepare("SELECT Résumé FROM persos WHERE id = ?");
+		$query->execute([$id]);
+		return $query->fetch(\PDO::FETCH_COLUMN) ?: "";
+	}
+
+	public function updateCharacterSummary(int $id, string $summary): void
+	{
+		$query = $this->db->prepare("UPDATE persos SET Résumé = ? WHERE id = ?");
+		$query->execute([$summary, $id]);
+	}
+
+	/**
 	 * getCharactersFromGroup – array of ids
 	 *
 	 * @param  int $group_id
