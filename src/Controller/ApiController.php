@@ -191,9 +191,11 @@ class ApiController
 
 	public function getCharacter(Character $character)
 	{
+		$raw_members = $character->state["Membres"] ?? ""; // avant sa mise en forme par processCharacter()
 		$character->processCharacter();
 		$character_array = get_object_vars($character);
 		$this->response["data"] = $character_array;
+		$this->response["data"]["raw_members"] = $raw_members;
 		$this->sendResponse();
 	}
 

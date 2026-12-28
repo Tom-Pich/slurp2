@@ -233,7 +233,7 @@ use App\Rules\WeaponsController;
 			<div class="px-½ bg-black flex-s jc-center ai-center clr-white fw-700" data-role="opponent-number"></div>
 			<div class="fl-1">
 				<div class="flex-s gap-¼">
-					<input type="text" class="fl-1" name="name" placeholder="Nom" title="Nom du protagoniste">
+					<input type="text" class="fl-1" name="name" placeholder="Nom" title="Nom du protagoniste, ou id_xx pour charger un personnage">
 					<select name="category" style="width: 7ch" title="Catégorie – voir l’aide">
 						<option value="std">std</option>
 						<option value="nbh">nbh</option>
@@ -260,6 +260,7 @@ use App\Rules\WeaponsController;
 	<h4>Widget Protagonistes</h4>
 	<div class="mt-1 flow">
 		<p>Pour pouvoir utiliser les widgets <i>État général et PdV</i>, <i>Effets d’une blessure</i> et <i>Hémorragie</i>, il est nécessaire de remplir au moins une entrée protagoniste. Ces widgets se servent des caractéristiques des protagonistes.</p>
+		<p><b>Charger un personnage :</b> dans le champ <i>Nom</i>, taper <b>id_</b> suivi du numéro du personnage (par exemple id_34), puis Entrée. Il faut avoir accès à ce personnage. Les valeurs sont celles du moment : pour les actualiser, retaper le code.</p>
 		<p><b>Catégorie :</b> sélectionner la « catégorie » du protagoniste. Les effets des blessures en dépendent.</p>
 		<ul>
 			<li><b>std :</b> standard – le protagoniste est une créature biologique de type animal. Les règles standard des blessures s’appliquent.</li>

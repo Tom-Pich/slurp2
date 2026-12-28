@@ -160,6 +160,11 @@ const woundEffectsWidget = new Widget("wound-effect", async function () {
     const opponentIndex = this.form["opponent-selector"].value;
     const opponent = opponents.list[opponentIndex];
     //console.log(opponent)
+
+    // an empty field would be read as 0 by the server
+    const isComplete = opponent && [opponent.dex, opponent.san, opponent.pdvm].every(Number.isInteger);
+    if (!isComplete) return "Données manquantes dans le widget <i>Protagonistes</i>";
+
     const rawDmg = roll(this.form["raw-dmg"].value).result;
     const rolls = [];
     for (let i = 0; i < 7; i++) rolls.push(roll("3d").result);

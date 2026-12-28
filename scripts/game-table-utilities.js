@@ -3,6 +3,8 @@ import { calculate, explicitSign } from "./utilities.js";
 import { showSpinningWheel, hideSpinningWheel } from "./main-utilities.js";
 import { roll, scoreTester } from "./dice-utilities.js";
 import { flushMsg } from "./ws-utilities.js";
+import { fetchResult } from "./fetch-utilities.js";
+import { showAlert } from "./lib/alert.js";
 
 export class Widget {
     constructor(name, action) {
@@ -44,26 +46,45 @@ export class Opponents {
             const wrapper = this.template.content.cloneNode(true);
             wrapper.querySelector("[data-role=opponent-wrapper]").dataset.index = index;
             wrapper.querySelector("[data-role=opponent-number]").innerText = index + 1;
-            wrapper.querySelector("[name=name]").value = opp.name ?? "";
-            wrapper.querySelector("[name=category]").value = opp.category ?? "std";
-            wrapper.querySelector("[name=dex]").value = opp.dex ?? "";
-            wrapper.querySelector("[name=san]").value = opp.san ?? "";
-            wrapper.querySelector("[name=pain-resistance]").value = opp.painResistance ?? "";
-            wrapper.querySelector("[name=pdvm]").value = opp.pdvm ?? "";
-            wrapper.querySelector("[name=pdv]").value = opp.pdv ?? "";
-            wrapper.querySelector("[name=members]").value = opp.members ?? "";
+            this.fillFields(wrapper, opp);
             this.wrapper.appendChild(wrapper);
         });
     }
 
-    updateOpponents(event) {
+    fillFields(wrapper, opp) {
+        wrapper.querySelector("[name=name]").value = opp.name ?? "";
+        wrapper.querySelector("[name=category]").value = opp.category ?? "std";
+        wrapper.querySelector("[name=dex]").value = opp.dex ?? "";
+        wrapper.querySelector("[name=san]").value = opp.san ?? "";
+        wrapper.querySelector("[name=pain-resistance]").value = opp.painResistance ?? "";
+        wrapper.querySelector("[name=pdvm]").value = opp.pdvm ?? "";
+        wrapper.querySelector("[name=pdv]").value = opp.pdv ?? "";
+        wrapper.querySelector("[name=members]").value = opp.members ?? "";
+    }
+
+    async updateOpponents(event) {
         const wrapper = event.target.closest("[data-role=opponent-wrapper]");
         const index = parseInt(wrapper.querySelector("[data-role=opponent-number]").innerText) - 1;
         const param = event.target.name === "pain-resistance" ? "painResistance" : event.target.name;
 
+        // id_xx in name field: load character data
+        const characterId = param === "name" && event.target.value.trim().match(/^id_(\d+)$/i)?.[1];
+        if (characterId) {
+            try {
+                const character = await this.fetchCharacter(characterId);
+                this.fillFields(wrapper, character);
+                Object.assign(this.list[index], character);
+            } catch (err) {
+                console.error(err);
+                showAlert("Personnage introuvable ou accès refusé", "invalid");
+                return;
+            }
+        }
+
         // data validation
         if (["dex", "san", "pdvm", "pdv"].includes(param)) event.target.value = calculate(event.target.value);
-        if (["dex", "san", "pdvm"].includes(param) && event.target.value <= 0) event.target.value = "";
+        if (["san", "pdvm"].includes(param) && event.target.value <= 0) event.target.value = "";
+        if (param === "dex" && event.target.value < 0) event.target.value = ""; // 0 is valid (unconscious character)
         if (param === "painResistance" && ![-1, 0, 1].includes(parseInt(event.target.value))) event.target.value = "";
         if (param === "members") event.target.value = event.target.value.toUpperCase();
 
@@ -94,10 +115,28 @@ export class Opponents {
         let i = 1;
         numberWrappers.forEach((w) => {
             w.innerText = i;
+            w.closest("[data-role=opponent-wrapper]").dataset.index = i - 1; // used by other widgets
             i++;
         });
 
         if (param === "name") this.updateOpponentSelectors();
+    }
+
+    // load a character and convert it to opponent format
+    async fetchCharacter(id) {
+        const data = new FormData();
+        data.append("id", id);
+        const character = await fetchResult("/api/get-character", data);
+        return {
+            name: character.name,
+            category: character.special_traits["type-perso"] === "ins" ? "ins" : "std",
+            dex: character.attributes.Dex,
+            san: Math.max(character.attributes.San, 1), // 0 is rejected by other widgets
+            painResistance: character.special_traits["resistance-douleur"],
+            pdvm: character.pdxm.PdVm,
+            pdv: character.state.PdV,
+            members: character.raw_members,
+        };
     }
 
     updateOpponentSelectors() {

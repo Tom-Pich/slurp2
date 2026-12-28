@@ -258,7 +258,7 @@ class WoundController
 		];
 
 		// missing vital data
-		if ($pdvm <= 0 || $dex <= 0 || $san <= 0 || count($rolls) < 7) {
+		if ($pdvm <= 0 || $dex < 0 || $san <= 0 || count($rolls) < 7) {
 			$result["erreur"] = true;
 			return $result;
 		}
