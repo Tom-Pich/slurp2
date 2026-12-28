@@ -1,0 +1,16 @@
+/* Interface commune des scènes 3D (accueil, viseur, messages, alertes) */
+html, body { margin: 0; height: 100%; background: #05070a; overflow: hidden; font-family: Georgia, serif; color: #cfd3d2; }
+canvas { position: fixed; inset: 0; display: block; touch-action: none; }
+#accueil { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; gap: 1rem; padding: 1rem; background: rgba(5, 7, 10, .72); cursor: pointer; }
+#accueil[hidden], [hidden] { display: none !important; }
+h1 { font-weight: normal; font-size: clamp(2rem, 6vw, 3.4rem); margin: 0; }
+#accueil p { margin: 0; line-height: 1.7; }
+button { font: inherit; color: inherit; background: rgba(20, 25, 30, .75); border: 1px solid #77807f; border-radius: 4px; padding: .7rem 1.4rem; cursor: pointer; }
+button:hover, button:focus-visible { background: #2d373d; }
+#lancer { justify-self: center; font-size: 1.15rem; }
+#viseur { position: fixed; left: 50%; top: 50%; width: 5px; height: 5px; margin: -3px; border-radius: 50%; background: #fff; opacity: .3; pointer-events: none; }
+#message { position: fixed; left: 50%; top: 57%; transform: translateX(-50%); padding: .3rem .8rem; background: rgba(5, 7, 10, .6); pointer-events: none; white-space: nowrap; }
+#tactile { position: fixed; bottom: 1.2rem; left: 1.2rem; right: 1.2rem; display: flex; justify-content: space-between; pointer-events: none; }
+#tactile button { pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; }
+#alertes { position: fixed; top: .8rem; left: .8rem; right: .8rem; z-index: 2; cursor: pointer; }
+#alertes p { margin: 0 0 .4rem; padding: .5rem .8rem; width: fit-content; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; background: #6b1d16; color: #fff; font: .9rem sans-serif; }

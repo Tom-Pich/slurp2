@@ -22,7 +22,7 @@ Chaque sous-dossier de `scenarii/` est un dossier de scénario (scénario unique
 - `brainstorming.md` : tant que la création n’est pas finalisée ; brainstorming, puis ce qui n’est pas encore intégré au scénario. Une fois la création finalisée, demande-moi s’il faut le supprimer.
 - `notes.md` : mes notes personnelles, à ne pas consulter lors d’un travail conjoint sur un scénario (sauf en séance).
 - `seance.md` : faits improvisés pendant la séance en cours (skill `en-seance`) ; supprimé après chaque séance, une fois le scénario mis à jour (skill `entre-seances`).
-- `assets/` : plans et illustrations.
+- `assets/` : plans et illustrations ; `assets/3d/` : scènes 3D explorables (une page HTML par lieu).
 - `pj/` : ne sert qu’à la création des PJ (skill `creation-pj`). Pour chacun : la fiche (`.md`), le questionnaire en ligne (`-<code>.json`), les réponses du joueur (`-<code>-reponses.md`, écrites par le site, à ne pas modifier) et le fichier d’import (`-import.json`). Pour tout autre travail, voir « Les PJ » ci-dessous.
 - D’autres fichiers éventuels : seuls comptent ceux que présente `0-contexte.md`.
 - `_corbeille/` : à ignorer totalement.
@@ -86,6 +86,10 @@ D’une ossature validée en brainstorming, d’une version yolo ou d’un déve
 
 Prompts pour générer les illustrations d’un scénario (vues d’ambiance, portraits de PNJ et de PJ, cartes et plans) dans un style cohérent. Prompts, images et plans vont dans le sous-dossier `assets/` du scénario. Suivre le skill `illustrations`.
 
+### Scène 3D
+
+Lieu du scénario que les joueurs explorent dans leur navigateur, à partir d’un simple lien : création ou retouche. Liens et variantes réservées au MJ sont notés dans `2-scenario.html`, à la scène concernée. Suivre le skill `scene-3d`.
+
 ### Création de PJ
 
 PJ prétiré ou personnage de campagne : contexte, questionnaire au joueur, fiche chiffrée, puis import sur le site, souvent sur plusieurs sessions. Suivre le skill `creation-pj`.
@@ -105,6 +109,7 @@ Scénario déjà en partie joué : bilan de la séance, intégration de `seance.
 - **Signale les incohérences et les failles**, y compris dans mes propres idées.
 - **Distingue** ce qui vient des fichiers de contexte de ce que tu inventes.
 - **Règles de SLURP** : appuie-toi sur `ressources-ia/` ; pour une compétence, un avantage ou un sort, cherche dans les listes (volumineuses : seulement au besoin, et pas en entier, sauf si un skill le prévoit). N’invente pas de règle sans le dire.
+- **Séances** : ne planifie pas le découpage en séances et n’estime pas combien il en reste ; je le vois en jouant. Le nombre de séances ne sert qu’à cadrer la taille du scénario à sa création.
 
 ## Modifier les fichiers d’un scénario
 
@@ -113,7 +118,8 @@ Valable dans tous les modes.
 - **Relire le fichier avant chaque intervention** : je le retouche entre-temps ; ne travaille jamais de mémoire sur une version précédente. Garde mon indentation. Si une de mes retouches contredit une décision antérieure, signale-le sans la défaire.
 - **Espaces insécables** : mes fichiers peuvent en contenir (avant « : », dans les guillemets), et une recherche de texte exacte échoue alors ; passe par un script tolérant ou par numéros de ligne. N’en ajoute pas toi-même.
 - **HTML** : vérifie l’équilibre des balises après chaque édition.
-- **[à valider]** (`.clr-red`) : marque dans le texte tout ce que tu inventes et qui a des conséquences sur l’intrigue, tant que je ne l’ai pas validé. Exception : le mode yolo, où rien n’est validé par définition.
+- **Rouge** (`.clr-red`) : dans un scénario en cours de jeu, ajout ou modification qui n’a **pas été joué**, même validé : je risque de l’oublier, le rouge me le signale à la relecture. Ce qui a été improvisé en séance puis intégré reste en couleur normale (je l’ai joué, je l’ai en mémoire) ; si un passage mêle les deux, seule la partie non jouée est en rouge. Le laisser jusqu’à ce que je demande de le retirer. Le rouge seul ne veut pas dire « à valider ».
+- **[À valider]** : cette mention, écrite en rouge dans le texte, signale ce que tu inventes et qui a des conséquences sur l’intrigue, tant que je ne l’ai pas validé ; ensuite, retirer la mention. Exception : le mode yolo, où rien n’est validé par définition.
 
 ## Styles rédactionnels
 

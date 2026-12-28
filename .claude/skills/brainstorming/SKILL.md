@@ -11,7 +11,7 @@ Les règles de `scenarii/AGENTS.md` restent valables, en particulier : c’est l
 
 ## 1. Démarrage
 
-1. Démarrage commun (`scenarii/AGENTS.md`) : `0-contexte.md` et toutes ses ressources (pour un épisode de campagne : univers, PJ, épisodes joués…). Puis, dans `ressources-ia/guide-ecriture-scenario.md`, les parties « Incubez sans succomber » et « Notes » (l. ~3-745 : cadrage, thèmes, motifs, antagoniste, but et synopsis, éléments des PJ), en sautant la liste « Les 36 types d’intrigues » (l. ~24-440), à lire seulement si besoin.
+1. Démarrage commun (`scenarii/AGENTS.md`) : `0-contexte.md` et toutes ses ressources (pour un épisode de campagne : univers, PJ, épisodes joués…). Puis, dans `ressources-ia/guide-ecriture-scenario.md`, les parties « Incubez sans succomber » et « Notes » (l. ~3-745 : cadrage, linéaire ou ouvert, thèmes, motifs, antagoniste, but et synopsis, éléments des PJ), en sautant la liste « Les 36 types d’intrigues » (l. ~24-440), à lire seulement si besoin.
 2. **Passe de cohérence du cadre** avant toute question : chercher les implicites et contradictions de `0-contexte.md` (ex. : pays étranger ⇒ nationalité et compétences des PJ ; scène imaginée ⇒ position des PJ). Les poser dès la première série de questions.
 3. Créer ou reprendre `brainstorming.md` (gabarit ci-dessous ; en reprise, partir de son état : ne pas redemander le décidé, repartir des questions en suspens) dans le dossier du scénario ou de la campagne (un seul fichier, pour l’épisode en cours) ; pré-remplir « Décidé » avec ce que fixe `0-contexte.md`, pour ne jamais le redemander.
 

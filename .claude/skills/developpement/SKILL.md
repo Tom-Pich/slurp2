@@ -5,7 +5,7 @@ description: Développement de scénario de JdR (scenarii/), scénario unique ou
 
 # Développement de scénario
 
-Objectif : transformer une ossature validée en **scénario jouable**, c’est-à-dire un ensemble de pièces (lieux, PNJ, informations, événements) que les PJ assembleront dans l’ordre qu’ils voudront, chacune avec sa logique interne. Le MJ décide ; tu proposes, tu rédiges, tu vérifies la cohérence.
+Objectif : transformer une ossature validée en **scénario jouable**, c’est-à-dire un ensemble de pièces (lieux, PNJ, informations, événements) que les PJ assembleront dans l’ordre qu’ils voudront (à moins qu’il ne s’agissent d’un scénario linéaire), chacune avec sa logique interne. Le MJ décide ; tu proposes, tu rédiges, tu vérifies la cohérence.
 
 Règles propres à ce mode, en plus de `scenarii/AGENTS.md` :
 
@@ -46,8 +46,6 @@ Section par section : chacune est rédigée d’un trait, sans validation en cou
 9. **Annexes** : PNJ, géographie.
 10. **Passe finale** (§ 6).
 
-Ne pas planifier le découpage en séances : le MJ le voit en jouant.
-
 ## 3. Format du scénario
 
 Écrire **directement en HTML** dans `2-scenario.html`, en partant du gabarit `scenarii/template-scenario.html` (à copier dans le dossier du scénario ; pour une campagne, ajouter sous le titre le lien vers `3-campagne.html`) ; styles dans `scenarii/scenarii.css`. Le gabarit est un point de départ, pas un moule : la forme se choisit pour la clarté de lecture.
@@ -61,7 +59,7 @@ Ne pas planifier le découpage en séances : le MJ le voit en jouant.
 - Annexes dans `<details class="appendice">` (`<h3>`), chaque annexe en `<details>` `<h4>`, sous-parties en `<h5>`.
 - **Commentaire `<!-- titre -->` juste au-dessus de chaque `<details>`**, pour naviguer dans le source.
 - Pas de numéro dans les titres de scène (l’ordre dépend des joueurs) ; renvoi entre scènes par leur titre entre guillemets.
-- Classes : `div.description` (texte à lire), `p.italic` (objectifs), `div.border.p-½` (encadré des indices, avec `p.fw-700` pour le libellé « Indices »), `details.border.p-½` (détails secondaires d’une scène), `.clr-red` (marques [à valider]), `.comment` (notes du MJ).
+- Classes : `div.description` (texte à lire), `p.italic` (objectifs), `div.border.p-½` (encadré des indices, avec `p.fw-700` pour le libellé « Indices »), `details.border.p-½` (détails secondaires d’une scène), `.clr-red` (ajouts non joués, mention [À valider] ; voir `scenarii/AGENTS.md`), `.comment` (notes du MJ).
 
 ### Contexte & causes
 
@@ -96,7 +94,8 @@ Ce qui se passe si les PJ ne font rien. Tous les scénarios n’en appellent pas
 
 ### Annexes PNJ et géographie
 
-- **PNJ principaux** : physique, caractère, ce qu’il veut et ce qu’il craint, comment le jouer (réactions selon l’attitude des PJ). Aucune caractéristique chiffrée. Ne pas répéter ce que disent les scènes : la fiche dit *comment* le jouer.
+- **Scène ou annexe ?** Une information sur un PNJ ou un lieu qui peut servir dans plusieurs scènes (domicile, habitudes, ce qu’un PNJ sait ou dit en général, par exemple sur une légende) va dans sa fiche en annexe ; la scène ne garde que ce qui lui est propre, avec un renvoi. Pas de principe absolu : deux lignes peuvent rester dans la scène ; on regroupe en annexe quand la matière s’étoffe et peut revenir à plusieurs occasions. Un PNJ secondaire qui s’étoffe ainsi reçoit sa propre fiche.
+- **PNJ principaux** : physique, caractère, ce qu’il veut et ce qu’il craint, comment le jouer (réactions selon l’attitude des PJ). Aucune caractéristique chiffrée. La fiche dit *comment* le jouer, et ce qu’il sait ou dit indépendamment d’une scène ; ne pas y répéter ce qui n’appartient qu’à une scène.
 - **PNJ secondaires** : une ligne chacun (physique, ébauche de caractère).
 - (Selon le cas) quelques **PNJ génériques** et une liste de noms, pour improviser en séance.
 - **Lieux** : déjà décrits dans les scènes ; en annexe, un mémo géographique (positions, distances, temps de trajet) suffit. (Selon le cas) un lieu qui sert à plusieurs scènes (donjon, ville, vaisseau) a sa fiche : bref descriptif (architecture, ambiance, localisation) et son rôle dans l’histoire.

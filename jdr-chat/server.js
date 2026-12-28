@@ -4,9 +4,7 @@ const fs = require("fs");
 const WebSocketServer = require("websocket").server;
 
 const { Message, refreshUserList, sendMessage, sanitize } = require('./lib/mystuff');
-const {local} = require("./env"); // false on VPS, true on localhost
-
-const wsKey = "a78D_Kj!45";
+const {local, wsKey} = require("./env"); // false on VPS, true on localhost
 let server
 
 global.connections = [];
@@ -73,6 +71,9 @@ ws.on('request', function (request) {
 			connection.sendUTF('{"type":"heartbeat"}');
 			return;
 		}
+
+		// le contenu doit être du texte, sinon il échappe à sanitize() (injection de JS)
+		if (["chat-init", "chat-message", "chat-roll"].includes(message.type) && typeof message.content !== "string") return;
 
 		Object.entries(message).forEach( ([property, value]) => message[property] = sanitize(value) ) // sanitizing message
 		console.log(message)

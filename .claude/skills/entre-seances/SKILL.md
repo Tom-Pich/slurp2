@@ -23,6 +23,7 @@ Le MJ choisit par où commencer ; un point à la fois.
 
 - **Ce qui a été dit aux joueurs est acquis.** On adapte le scénario au jeu, jamais l’inverse. Seule exception : un détail que tout le monde a oublié, si le MJ le confirme.
 - **Le MJ est la source** pour ce qui s’est passé à table. Si `seance.md` ne le dit pas, lui demander ; ne pas reconstituer.
+- **Scénario et résumé séparés** : ce qui est indépendant des PJ (un chemin boueux, le nom d’un PNJ, le contenu d’un ordinateur) va dans le scénario ; ce qui découle de leurs actions (indice manqué, PNJ vexé, voiture embourbée) va dans le résumé de séance (§ 5). Le scénario doit pouvoir être joué par un autre groupe, sans rien présumer du déroulement de cette partie.
 - **Ajustement minimal** : ne toucher qu’à ce que le jeu impose ou à ce que demande le MJ. Un indice manqué n’est pas un problème si d’autres mènent à la même conclusion : le dire, et ne rien ajouter.
 - **Ne pas téléguider** : un indice qui mène trop droit au but est mis **en réserve**, avec le moment où l’utiliser, la façon de l’amener, et ce que répond le PNJ si on l’interroge trop tôt.
 
@@ -35,14 +36,15 @@ Le MJ choisit par où commencer ; un point à la fois.
 
 ## 4. Intégration de `seance.md`
 
-Reporter les éléments à conserver, et **signaler au MJ ceux que tu choisis de ne pas reporter**. Quand tout est traité, lui demander confirmation, puis supprimer le fichier (il sera recréé à la séance suivante).
+Reporter les éléments à conserver, et **signaler au MJ ceux que tu choisis de ne pas reporter**. **Retirer de `seance.md` au fur et à mesure**, sans attendre qu’il le demande, ce qui vient d’être transcrit dans un autre fichier (vérifier d’abord que la transcription est complète) : le fichier ne contient plus que ce qui reste à traiter. Quand il est vide, demander confirmation au MJ, puis le supprimer (il sera recréé à la séance suivante).
 
 - **Détails secondaires d’une scène** (contenu d’une voiture, de papiers…) : dans un `<details>` à part, au format du skill `developpement` (§ 3, « Acte et scène »).
 - **Éléments de background** : dans une section des annexes.
+- **PNJ et lieux** : ce qui peut resservir dans plusieurs scènes va dans leur fiche en annexe, pas dans la scène où c’est apparu (critère : skill `developpement`, § 3, « Annexes PNJ et géographie »).
 - **Ce qui touche aux PJ** (vie privée, entourage, relations, fils personnels) : pas dans le scénario, ni dans les fiches des PJ (générées par le site, remplacées à chaque export), mais dans la section « PJ : fils personnels » de `0-contexte.md`, à créer si besoin. Quand elle s’allonge, proposer de la reverser dans les résumés (§ 6, point 5).
 - **Déroulement de la séance** : dans le bilan (§ 5).
 
-Format HTML : skill `developpement`, § 3 (lire cette partie avant d’écrire dans le scénario).
+Format HTML : skill `developpement`, § 3 (lire cette partie avant d’écrire dans le scénario). Ce qui n’a pas été joué s’écrit en rouge, ce qui vient de la séance en couleur normale (`scenarii/AGENTS.md`).
 
 ## 5. Bilan de séance
 
@@ -80,4 +82,4 @@ Quand l’épisode est terminé, rappeler au MJ ce qui n’est pas encore fait, 
 
 ## 7. Fin de session
 
-Bilan à jour, section « Séance N+1 » rédigée, renvois entre scènes et annexes vérifiés, [à valider] restants rappelés au MJ.
+Bilan à jour, section « Séance N+1 » rédigée, renvois entre scènes et annexes vérifiés, [À valider] restants et passages en rouge rappelés au MJ.
