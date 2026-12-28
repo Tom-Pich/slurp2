@@ -7,8 +7,9 @@ import { fetchResult } from "./fetch-utilities.js";
 import { showAlert } from "./lib/alert.js";
 
 export class Widget {
-    constructor(name, action) {
-        this.form = qs(`[data-name=${name}] form`);
+    // target: widget name or form element
+    constructor(target, action) {
+        this.form = typeof target === "string" ? qs(`[data-name=${target}] form`) : target;
         this.action = action.bind(this);
         this.form.addEventListener("submit", async (e) => {
             e.preventDefault();
@@ -143,33 +144,113 @@ export class Opponents {
         const opponentSelects = qsa("[name=opponent-selector]");
 
         opponentSelects.forEach((selector) => {
-            // update options list
-            selector.innerHTML = "";
-            if (Object.entries(this.list[0]).length === 0) {
-                // if no opponent
-                const option = ce("option");
-                option.value = "";
-                option.innerText = "–";
-                selector.appendChild(option);
-            } else {
-                this.list.forEach((opp, index) => {
-                    if (!opp.name) return;
-                    const option = ce("option");
-                    option.value = index;
-                    option.innerText = opp.name;
-                    selector.appendChild(option);
-                });
+            // first call: display stored choice and store future ones
+            if (selector.options.length === 0) {
+                this.fillSelector(selector, localStorage.getItem("selected-opponent") ?? 0);
+                if (selector.selectedIndex === -1) selector.selectedIndex = 0;
+                selector.addEventListener("change", (e) => localStorage.setItem("selected-opponent", e.target.value));
+                return;
             }
 
-            // store choice on change
-            selector.addEventListener("change", (e) => {
-                localStorage.setItem("selected-opponent", e.target.value);
-            });
-
-            // display previous choice
-            const selectedOpponentIndex = localStorage.getItem("selected-opponent") ?? 0;
-            if (selector.children[selectedOpponentIndex]) selector.children[selectedOpponentIndex].selected = true;
+            // next calls: keep the same opponent, or no selection if it was deleted
+            // if there was no opponent yet: nth form of the widget → nth opponent
+            const selected = selector.selectedOptions[0];
+            const formIndex = [...selector.form.parentElement.querySelectorAll("form")].indexOf(selector.form);
+            this.fillSelector(selector, selected?.value === "" ? formIndex : this.list.indexOf(selected?.opponent));
         });
+
+        this.wrapper.dispatchEvent(new Event("opponents-updated"));
+    }
+
+    // fill a selector with opponents and select the one at given index (none if not found)
+    fillSelector(selector, selectedIndex) {
+        selector.innerHTML = "";
+        this.list.forEach((opp, index) => {
+            if (!opp.name) return;
+            const option = ce("option");
+            option.value = index;
+            option.innerText = opp.name;
+            option.opponent = opp; // to find it again if its index changes
+            selector.appendChild(option);
+        });
+
+        // if no opponent
+        if (selector.options.length === 0) {
+            const option = ce("option");
+            option.value = "";
+            option.innerText = "–";
+            selector.appendChild(option);
+            return;
+        }
+
+        selector.value = selectedIndex; // no selection if there is no such option
+    }
+}
+
+// rows of wound effects widget, each one being a standard Widget
+export class WoundRows {
+    constructor(rows, opponents, action) {
+        const fieldset = qs("[data-name=wound-effect]");
+        this.wrapper = fieldset.querySelector("[data-role=wounds-wrapper]");
+        this.template = fieldset.querySelector("template");
+        this.opponents = opponents;
+        this.action = action;
+
+        if (rows.length === 0) rows = [{ "opponent-selector": 0 }];
+        rows.forEach((row) => this.addRow(row));
+
+        fieldset.querySelector("[data-role=add-wound-row]").addEventListener("click", () => {
+            // copy last row, nth row → nth opponent (no selection if there is none)
+            const rows = this.getRows();
+            this.addRow({ ...rows.at(-1), "opponent-selector": rows.length });
+            this.save();
+        });
+        this.wrapper.addEventListener("change", (e) => {
+            this.updateBulletType(e.target.form);
+            this.save();
+        });
+        opponents.wrapper.addEventListener("opponents-updated", () => this.save()); // opponents index may have changed
+    }
+
+    // row: { input name: value }
+    addRow(row) {
+        const form = this.template.content.cloneNode(true).querySelector("form");
+        this.opponents.fillSelector(form.elements["opponent-selector"], row["opponent-selector"]);
+        Object.entries(row).forEach(([name, value]) => {
+            if (name !== "opponent-selector" && form.elements[name]) form.elements[name].value = value;
+        });
+        this.updateBulletType(form);
+
+        form.querySelector("[data-role=delete-wound-row]").addEventListener("click", () => {
+            form.remove();
+            this.updateDeleteButtons();
+            this.save();
+        });
+
+        this.wrapper.appendChild(form);
+        new Widget(form, this.action);
+        this.updateDeleteButtons();
+    }
+
+    getRows() {
+        return [...this.wrapper.querySelectorAll("form")].map((form) => Object.fromEntries(new FormData(form)));
+    }
+
+    save() {
+        localStorage.setItem("wounds", JSON.stringify(this.getRows()));
+    }
+
+    // last remaining row can’t be deleted
+    updateDeleteButtons() {
+        const buttons = this.wrapper.querySelectorAll("[data-role=delete-wound-row]");
+        buttons.forEach((btn) => (btn.style.display = buttons.length === 1 ? "none" : ""));
+    }
+
+    // bullet type is only relevant for bullets
+    updateBulletType(form) {
+        const bulletTypeSelector = form.elements["bullet-type"];
+        bulletTypeSelector.disabled = !["b0", "b1", "b2", "b3"].includes(form.elements["dmg-type"].value);
+        if (bulletTypeSelector.disabled) bulletTypeSelector.value = "std";
     }
 }
 

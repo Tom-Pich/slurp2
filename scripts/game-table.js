@@ -1,7 +1,7 @@
 import { qs, qsa, ce } from "./lib/dom-utils.js";
 import { roll, scoreTester } from "./dice-utilities.js";
 import { fetchResult, fetchDamageExpression, getLocalisation } from "./fetch-utilities.js";
-import { Widget, Opponents, Scores } from "./game-table-utilities.js";
+import { Widget, Opponents, Scores, WoundRows } from "./game-table-utilities.js";
 import { int } from "./utilities.js";
 
 // reset older version of localStorage
@@ -56,9 +56,9 @@ const weaponDamageWidget = new Widget("widget-damage-location", async function (
     const damages = roll(dmgExpression.value);
     const localisation = await getLocalisation();
 
-    // updating wounds effect widget
-    qs("[data-name=wound-effect] [name=raw-dmg]").value = damages.result;
-    qs("[data-name=wound-effect] [name=localisation]").value = localisation[1];
+    // updating wounds effect widget – disabled for now
+    // qs("[data-name=wound-effect] [name=raw-dmg]").value = damages.result;
+    // qs("[data-name=wound-effect] [name=localisation]").value = localisation[1];
 
 	if (damages.expression === "0d") return `Localisation : ${localisation[0]}`
 	if (damages.expression.slice(0,3) === "0d+") return `Dégâts : ${damages.result} – ${localisation[0]}`
@@ -156,7 +156,38 @@ const generalStateWidget = new Widget("general-health-state", async function () 
     return formattedMsg;
 });
 
-const woundEffectsWidget = new Widget("wound-effect", async function () {
+// add damages to an opponent member (code ex: "BH") and return the message to display
+async function updateMember(opponent, opponentWrapper, code, damages) {
+    if (!damages) return "Membre : aucun dégât";
+
+    // parse existing wounds
+    const members = {};
+    for (const entry of String(opponent.members ?? "").split(/[,;]/)) {
+        if (!entry.trim()) continue;
+        const match = entry.trim().toUpperCase().match(/^([BMJP][HF])[\s:]+(\d+)$/);
+        if (!match) return `${code} +${damages} : à noter à la main, le champ <i>Blessures membres</i> est illisible`;
+        members[match[1]] = (members[match[1]] ?? 0) + int(match[2]);
+    }
+    const total = (members[code] ?? 0) + damages;
+
+    const data = new FormData();
+    data.append("pdvm", opponent.pdvm);
+    data.append("pdv", opponent.pdv ?? opponent.pdvm);
+    data.append("pain-resistance", opponent.painResistance ?? 0);
+    data.append("members", `${code} ${total}`);
+    const response = await fetchResult("/api/general-state", data);
+    const [name, state] = Object.entries(response.members)[0];
+
+    members[code] = Math.min(total, Math.ceil(state["max-damage"]));
+    const membersInput = opponentWrapper.querySelector("[name=members]");
+    membersInput.value = Object.entries(members).map(([key, value]) => `${key} ${value}`).join(", ");
+    membersInput.dispatchEvent(new Event("change", { bubbles: true }));
+
+    return `${name} : +${damages}, total ${members[code]} (${state.description})`;
+}
+
+const woundsData = JSON.parse(localStorage.getItem("wounds")) ?? [];
+new WoundRows(woundsData, opponents, async function () {
     const opponentIndex = this.form["opponent-selector"].value;
     const opponent = opponents.list[opponentIndex];
     //console.log(opponent)
@@ -169,7 +200,10 @@ const woundEffectsWidget = new Widget("wound-effect", async function () {
     const rolls = [];
     for (let i = 0; i < 7; i++) rolls.push(roll("3d").result);
 
+    const [localisation, side] = this.form.localisation.value.split("-"); // side: h, f or undefined
+
     const data = new FormData(this.form);
+    data.set("localisation", localisation);
     data.append("category", opponent.category ?? "std");
     data.append("dex", opponent.dex);
     data.append("san", opponent.san);
@@ -184,8 +218,12 @@ const woundEffectsWidget = new Widget("wound-effect", async function () {
 
     if (result.erreur) return "Données manquantes dans le widget <i>Protagonistes</i>";
 
-    let formattedMsg = `<b>${opponent.name} – ${result["dégâts bruts"]} ( ${result["type dégâts"]} ${result["localisation"]})</b>`;
-    formattedMsg += `<br>Dégâts effectifs : ${result["dégâts effectifs"]}`;
+    const opponentWrapper = qs(`[data-role="opponent-wrapper"][data-index="${opponentIndex}"]`);
+    const isMember = result["dégâts membre"] !== "";
+    const sideName = isMember ? { h: " habile", f: " faible" }[side] : "";
+
+    let formattedMsg = `<b>${opponent.name} – ${result["dégâts bruts"]} ( ${result["type dégâts"]} ${result["localisation"]}${sideName})</b>`;
+    if (!isMember) formattedMsg += `<br>Dégâts effectifs : ${result["dégâts effectifs"]}`; // always 0 for members
     if (result["recul"]) formattedMsg += `<br>Recul de ${result["recul"]} m.`;
     if (result["mort"]) formattedMsg += `<br>${result["mort"]}`;
     const immediateDeath = result["mort"] && result["mort"].includes("😵");
@@ -194,28 +232,20 @@ const woundEffectsWidget = new Widget("wound-effect", async function () {
         if (result["sonné"] && !result["perte de conscience"]) formattedMsg += `<br>${result["sonné"]}`;
         if (result["perte de conscience"]) formattedMsg += `<br>Le personnage perd conscience.`;
         if (result["chute"] && !result["perte de conscience"]) formattedMsg += `<br>Le personnage chûte.`;
-        if (result["dégâts membre"]) formattedMsg += `<br>${result["dégâts membre"]}`;
-        if (result["état membre"] !== "") formattedMsg += ` (${result["état membre"]})`;
+    }
+    if (isMember) {
+        const code = (localisation[0] + side).toUpperCase();
+        const memberDamages = int(result["dégâts membre"].match(/\d+$/)?.[0]); // ex: "Bras 4"
+        const memberMsg = await updateMember(opponent, opponentWrapper, code, memberDamages);
+        if (!immediateDeath) formattedMsg += `<br>${memberMsg}`;
     }
 
     // update opponent pdv
-    const pdvInput = qs(`[data-role="opponent-wrapper"][data-index="${opponentIndex}"]`).querySelector("[name=pdv]");
+    const pdvInput = opponentWrapper.querySelector("[name=pdv]");
     pdvInput.value = result["pdv"];
     pdvInput.dispatchEvent(new Event("change", { bubbles: true }));
 
     return formattedMsg;
-});
-
-// unfreeze bullet type in woundEffectsWidget
-const dmgTypeSelector = woundEffectsWidget.form["dmg-type"];
-dmgTypeSelector.addEventListener("change", (e) => {
-    const bulletTypeSelector = woundEffectsWidget.form["bullet-type"];
-    if (["b0", "b1", "b2", "b3"].includes(dmgTypeSelector.value)) {
-        bulletTypeSelector.disabled = false;
-    } else {
-        bulletTypeSelector.value = "std";
-        bulletTypeSelector.disabled = true;
-    }
 });
 
 const bleedingWidget = new Widget("bleeding-widget", async function () {

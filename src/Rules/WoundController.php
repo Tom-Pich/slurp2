@@ -88,33 +88,34 @@ class WoundController
 	];
 
 	public const member_abbreviation = [
-		"BD" => ["full-name" => "bras droit", "member" => "bras"],
-		"BG" => ["full-name" => "bras gauche", "member" => "bras"],
-		"MD" => ["full-name" => "main droite", "member" => "main"],
-		"MG" => ["full-name" => "main gauche", "member" => "main"],
-		"JD" => ["full-name" => "jambe droite", "member" => "jambe"],
-		"JG" => ["full-name" => "jambe gauche", "member" => "jambe"],
-		"PD" => ["full-name" => "pied droit", "member" => "pied"],
-		"PG" => ["full-name" => "pied gauche", "member" => "pied"],
+		// H : côté habile, F : côté faible
+		"BH" => ["full-name" => "bras habile", "member" => "bras"],
+		"BF" => ["full-name" => "bras faible", "member" => "bras"],
+		"MH" => ["full-name" => "main habile", "member" => "main"],
+		"MF" => ["full-name" => "main faible", "member" => "main"],
+		"JH" => ["full-name" => "jambe habile", "member" => "jambe"],
+		"JF" => ["full-name" => "jambe faible", "member" => "jambe"],
+		"PH" => ["full-name" => "pied habile", "member" => "pied"],
+		"PF" => ["full-name" => "pied faible", "member" => "pied"],
 	];
 
 	public const localisation = [
-		3 => ["Main arrière", "main"],
-		4 => ["Main avant", "main"],
+		3 => ["Main faible", "main"],
+		4 => ["Main habile", "main"],
 		5 => ["Crâne", "crane"],
 		6 => ["Cou", "cou"],
 		7 => ["Visage (ou crâne)", "visage"],
-		8 => ["Bras (avant)", "bras"],
+		8 => ["Bras habile", "bras"],
 		9 => ["Torse", "torse"],
 		10 => ["Torse", "torse"],
 		11 => ["Torse", "torse"],
 		12 => ["Torse", "torse"],
 		13 => ["Torse", "torse"],
-		14 => ["Jambe (avant)", "jambe"],
+		14 => ["Jambe habile", "jambe"],
 		15 => ["Cœur (ou torse)", "coeur"],
-		16 => ["Bras (arrière)", "bras"],
-		17 => ["Jambe (arrière)", "jambe"],
-		18 => ["Jambe (arrière)", "jambe"]
+		16 => ["Bras faible", "bras"],
+		17 => ["Jambe faible", "jambe"],
+		18 => ["Jambe faible", "jambe"]
 	];
 
 	public static function getGeneralEffects(int $pdv, int $pdvm, int $pain_resistance = 0)

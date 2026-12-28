@@ -211,7 +211,7 @@ usort($characters, function ($a, $b) use ($statusOrder) {
 
 						<!-- Blessures aux membres -->
 						<div class="flex-s gap-½ mt-½">
-							<input type="text" name="État[Membres]" value="<?= $perso->state["Membres"] ?? "" ?>" class="fl-1" placeholder="Membres" title="Ex format : BG 4 ; JD 2 ; PD D">
+							<input type="text" name="État[Membres]" value="<?= $perso->state["Membres"] ?? "" ?>" class="fl-1" placeholder="Membres" title="Ex format : BF 4 ; JH 2">
 						</div>
 
 						<!-- Autres éléments d’état -->
@@ -451,7 +451,7 @@ usort($characters, function ($a, $b) use ($statusOrder) {
 			<li><b>Gérer les modificateurs de caractéristiques :</b> si vous avez besoin de modifier une caractéristique indépendamment de l’effet d’un élément d’état (fatigue, encombrement, blessure…), par exemple par l’effet d’un sort ou d’une potion.</li>
 			<li><b>Gérer le stress</b></li>
 			<li><b>Gérer le modificateur de magie :</b> en cas de fluide faible, par exemple. Il n’affecte que les sorts (pas les pouvoirs).</li>
-			<li>Gérer les blessures aux membres : attention à bien respecter l’écriture (J pour jambe, P pour pied, B pour bras, M pour main, G pour gauche et D pour droite, puis le nombre de pts de dégâts subis). Par exemple : JD 4, BD 1.</li>
+			<li>Gérer les blessures aux membres : attention à bien respecter l’écriture (J pour jambe, P pour pied, B pour bras, M pour main, H pour le côté habile et F pour le côté faible, puis le nombre de pts de dégâts subis). Par exemple : JH 4, BH 1. Le côté habile est le droit pour un droitier.</li>
 			<li><b>Autres éléments d’état :</b> notez ici des indications libres (une par ligne). Elles apparaîtront sur la fiche de perso.</li>
 		</ul>
 		<p>Vous avez également trois boutons : <span class="ff-far">&#xf0c7;</span> pour sauvegarder les modifications (provoquera une mise à jour de la fiche du perso automatiquement), <span class="ff-far">&#xf2c2;</span> pour voir la fiche complète du personnage et <span class="ff-fas">&#xf56e;</span> pour créer une sauvegarde du personnage dans son état actuel dans un fichier .txt. Moi seul ai accès à ce fichier.</p>

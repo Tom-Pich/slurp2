@@ -248,7 +248,7 @@ use App\Rules\WeaponsController;
 				<div class="flex-s gap-¼ mt-¼">
 					<input type="text" name="pdvm" class="ta-center" placeholder="PdVm" title="PdV maxi" style="width: 6ch">
 					<input type="text" name="pdv" class="ta-center" placeholder="PdV" title="PdV actuels">
-					<input type="text" class="fl-1" name="members" placeholder="Blessures membres" title="Blessures aux membres – par exemple BD 2, PG 1">
+					<input type="text" class="fl-1" name="members" placeholder="Blessures membres" title="Blessures aux membres – par exemple BH 2, PF 1">
 				</div>
 			</div>
 		</div>
@@ -270,7 +270,7 @@ use App\Rules\WeaponsController;
 			<li><b>ci :</b> créatures insectoïde – ces créatures possèdent 6 pattes (ou plus) et sont très résistantes à la douleur.</li>
 		</ul>
 		<p><b>Résistance à la douleur :</b> -1 pour <i>Douillet</i> ou 1 pour <i>Résistance à la douleur</i>. Sinon, mettre 0 ou laisser vide.</p>
-		<p><b>Blessure membres :</b> Mettre la première lettre du membre (Bras, Main, Jambe, Pied) et la première lettre du côté (Droit ou Gauche), puis indiquer les dégâts reçus. Séparer les différents membres par une virgule. Exemple : MD 1, BG 3 signifie une blessure de 1 pt à la main droite et une blessure de 3 points au bras guache.</p>
+		<p><b>Blessure membres :</b> Mettre la première lettre du membre (Bras, Main, Jambe, Pied) et la première lettre du côté (Habile ou Faible), puis indiquer les dégâts reçus. Séparer les différents membres par une virgule. Exemple : MH 1, BF 3 signifie une blessure de 1 pt à la main habile et une blessure de 3 points au bras faible. Le widget <i>Effets d’une blessure</i> met ce champ à jour automatiquement.</p>
 
 		<p><b>Pour supprimer</b> un protagoniste, effacer son nom.</p>
 	</div>
@@ -382,7 +382,7 @@ use App\Rules\WeaponsController;
 
 		<p>Le maniement de l’arme (1 main, 2 mains optionnel ou 2 mains) est à vérifier sur les caractéristiques de l’arme utilisée.</p>
 
-		<p>Le widget <i>Effets d’une blessure</i> est automatiquement mis à jour à chaque utilisation de ce wdiget.</p>
+		<!-- <p>Le widget <i>Effets d’une blessure</i> est automatiquement mis à jour à chaque utilisation de ce wdiget.</p> -->
 	</div>
 </dialog>
 
@@ -454,53 +454,64 @@ use App\Rules\WeaponsController;
 	<legend class="flex-s gap-1 ai-center">
 		Effets d’une blessure
 		<div class="flex-s gap-½">
+			<button class="nude ff-fas" data-role="add-wound-row" title="Ajouter une ligne (copie de la dernière, pour le protagoniste suivant)">&#xf055;</button>
 			<button class="nude ff-fas" data-role="open-dialog" data-dialog-name="wound-effect-dialog" title="mode d’emploi">&#xf059;</button>
 		</div>
 	</legend>
-	<form class="flex-s gap-½ ai-center">
+	<div class="flex gap-1 fl-column" data-role="wounds-wrapper"><!-- Filled with JS --></div>
+	<template>
+		<form class="flex-s gap-½ ai-center">
 
-		<div class="fl-1">
-			<div class="flex-s gap-½">
-				<select class="fl-1" name="opponent-selector" title="Sélectionner un protagoniste" required><!-- filled with JS --></select>
-				<input type="text" style="width: 6ch" class="ta-center" name="raw-dmg" placeholder="xd±y" title="Dégâts bruts">
-				<input type="text" style="width: 6ch" class="ta-center" name="rd" placeholder="RD" title="RD localisation">
+			<div class="fl-1">
+				<div class="flex-s gap-½">
+					<select class="fl-1" name="opponent-selector" title="Sélectionner un protagoniste" required><!-- filled with JS --></select>
+					<input type="text" style="width: 6ch" class="ta-center" name="raw-dmg" placeholder="xd±y" title="Dégâts bruts">
+					<input type="text" style="width: 6ch" class="ta-center" name="rd" placeholder="RD" title="RD localisation">
+				</div>
+
+				<div class="mt-½ flex-s gap-½">
+					<select class="fl-1" name="dmg-type" style="width: 6ch">
+						<option value="br">Broyage</option>
+						<option value="tr" selected>Tranchant</option>
+						<option value="pe">Perforant</option>
+						<option value="mn">Mains nues</option>
+						<option value="b1">Balle</option>
+						<option value="b0">Balle (–)</option>
+						<option value="b2">Balle (+)</option>
+						<option value="b3">Balle (++)</option>
+						<option value="exp">Explosion</option>
+					</select>
+					<select class="fl-1" name="bullet-type" disabled style="width: 6ch">
+						<option value="std">standard</option>
+						<option value="bpa">perce-armure</option>
+						<option value="bpc">pointe creuse</option>
+					</select>
+					<select class="fl-1" name="localisation" style="width: 6ch" required>
+						<option value="torse">Torse</option>
+						<option value="coeur">Cœur</option>
+						<option value="crane">Crâne</option>
+						<option value="visage">Visage</option>
+						<option value="cou">Cou</option>
+						<option value="jambe-h">Jambe habile</option>
+						<option value="jambe-f">Jambe faible</option>
+						<option value="bras-h">Bras habile</option>
+						<option value="bras-f">Bras faible</option>
+						<option value="pied-h">Pied habile</option>
+						<option value="pied-f">Pied faible</option>
+						<option value="main-h">Main habile</option>
+						<option value="main-f">Main faible</option>
+						<option value="oeil">Œil</option>
+						<option value="org_gen">Org. gén.</option>
+					</select>
+				</div>
 			</div>
 
-			<div class="mt-½ flex-s gap-½">
-				<select class="fl-1" name="dmg-type" style="width: 6ch">
-					<option value="br">Broyage</option>
-					<option value="tr" selected>Tranchant</option>
-					<option value="pe">Perforant</option>
-					<option value="mn">Mains nues</option>
-					<option value="b1">Balle</option>
-					<option value="b0">Balle (–)</option>
-					<option value="b2">Balle (+)</option>
-					<option value="b3">Balle (++)</option>
-					<option value="exp">Explosion</option>
-				</select>
-				<select class="fl-1" name="bullet-type" disabled style="width: 6ch">
-					<option value="std">standard</option>
-					<option value="bpa">perce-armure</option>
-					<option value="bpc">pointe creuse</option>
-				</select>
-				<select class="fl-1" name="localisation" style="width: 6ch">
-					<option value="torse">Torse</option>
-					<option value="coeur">Cœur</option>
-					<option value="crane">Crâne</option>
-					<option value="visage">Visage</option>
-					<option value="cou">Cou</option>
-					<option value="jambe">Jambe</option>
-					<option value="bras">Bras</option>
-					<option value="pied">Pied</option>
-					<option value="main">Main</option>
-					<option value="oeil">Œil</option>
-					<option value="org_gen">Org. gén.</option>
-				</select>
+			<div class="flex fl-column gap-1 ai-center">
+				<button class="nude" title="Calculer les effets de la blessure">🎲</button>
+				<button type="button" class="nude ff-fas clr-white" data-role="delete-wound-row" title="Supprimer cette ligne">&#xf057;</button>
 			</div>
-		</div>
-
-		<button class="nude">🎲</button>
-	</form>
+		</form>
+	</template>
 </fieldset>
 <dialog data-name="wound-effect-dialog">
 	<button data-role="close-modal" class="ff-fas">&#xf00d;</button>
@@ -514,8 +525,9 @@ use App\Rules\WeaponsController;
 			<li>Préciser la <b>RD de la localisation</b> (elle vaut 0 si le champ est vide).</li>
 			<li>Sélectionner un <b>type de dégâts</b>.</li>
 			<li>Si les dégâts sont causés par une balle, sélectionner un <b>type de balle</b> (si ce n’est pas le cas, le sélecteur est désactivé).</li>
-			<li>Sélectionner une <b>localisation</b>.</li>
+			<li>Sélectionner une <b>localisation</b>. Pour un membre, « habile » désigne le côté de la main directrice (le droit pour un droitier), « faible » l’autre côté.</li>
 		</ol>
+		<p>Le bouton <b>+</b> ajoute une ligne en copiant la dernière, mais pour le protagoniste suivant : la 2<sup>e</sup> ligne vise le 2<sup>e</sup> protagoniste, etc. S’il n’y en a pas, il faut choisir la cible. Les lignes sont conservées dans le navigateur. Si le protagoniste d’une ligne est supprimé, il faut en choisir un autre pour cette ligne.</p>
 	</div>
 </dialog>
 
