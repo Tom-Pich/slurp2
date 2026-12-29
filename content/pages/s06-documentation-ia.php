@@ -1,24 +1,27 @@
-<p class="intro">Dans cette page, vous trouverez des liens vers des fichiers <i>markdown</i> conçus pour fournir du contexte clair à l’IA.</p>
+<p class="intro">Dans cette page, vous trouverez un pack pour créer vos scénarios avec l’IA, ainsi que des fichiers <i>markdown</i> qui lui fournissent un contexte clair sur SLURP.</p>
 
 <article>
-	<h2>Soignez votre prompt</h2>
+	<h2>Pack MJ : créer un scénario avec l’IA</h2>
 
-	<p>Il est hors de mon propos ici de vous apprendre à bien vous servir de l’IA, mais voici tout de même quelques grandes lignes. Pour en savoir plus, vous pouvez aller voir la <a href="https://www.pichegru.net/divers/comment-utiliser-l-ia-intelligemment#id_auto_14">page</a> traitant du sujet destinée à mes élèves de spécialité NSI 😜.</p>
+	<p>Ce pack transforme une IA généraliste (ChatGPT, Claude, Gemini, Mistral…) en <b>assistant pour vos scénarios</b>, quel que soit votre système de jeu. Il ne demande aucune connaissance technique et une version gratuite suffit. L’IA vous questionne, traque les incohérences et rédige avec vous.</p>
 
+	<p><b><a href="/ressources-ia/pack-mj.zip" download>Télécharger le pack MJ</a></b> (fichier zip)</p>
+
+	<p>Il propose cinq modes de travail :</p>
 	<ul>
-		<li>Indiquez-lui le <b>rôle</b> qu’elle doit jouer.</li>
-		<li>Énoncez clairement <b>ce que vous attendez d’elle</b>.</li>
-		<li>Fournissez-lui un <b>contexte clair et adapté</b> : format <i><a href="https://docs.forge.apps.education.fr/modeles/tutoriels/tutomd/">markdown</a></i>, ni trop court (sinon ses réponses risquent d’être trop générales ou inadaptées) ni trop long (au risque qu’elle se perde dans le contexte).</li>
-		<li>Créez régulièrement une <b>nouvelle conversation</b>. Si une conversation devient trop longue, l’IA s’embrouille dans le contexte.</li>
+		<li><b>Brainstorming</b> – faire émerger et clarifier vos idées, jusqu’au synopsis.</li>
+		<li><b>Développement</b> – transformer ces idées en scénario jouable, section par section.</li>
+		<li><b>Yolo</b> – choisir un pitch parmi trois et laisser l’IA écrire un scénario allégé.</li>
+		<li><b>En séance</b> – obtenir pendant la partie un PNJ, un détail ou une réaction.</li>
+		<li><b>Entre deux séances</b> – faire le bilan et ajuster la suite.</li>
 	</ul>
 
-	<p>N’oubliez pas, dans votre prompt initial, de précisez le rôle que vous souhaitez lui attribuer :</p>
-
-	<p class="border p-½ bg-grey-900">
-		Agis en tant qu’assistant MJ pour le système SLURP.<br>
-		Voici le contexte : [Fichiers et autre contexte entré à la main].<br>
-		Ma demande : [...]
-	</p>
+	<p>Pour commencer :</p>
+	<ol>
+		<li>Décompressez le fichier zip et lisez <i>LISEZMOI.md</i> (il s’ouvre avec n’importe quel éditeur de texte, comme le Bloc-notes).</li>
+		<li>Dans une nouvelle conversation avec votre IA, joignez <i>00-demarrage.md</i> et collez le message indiqué dans <i>LISEZMOI.md</i>.</li>
+		<li>Laissez-vous guider : l’IA vous demandera les autres fichiers dont elle a besoin.</li>
+	</ol>
 </article>
 
 <article>

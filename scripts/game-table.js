@@ -65,7 +65,7 @@ const weaponDamageWidget = new Widget("widget-damage-location", async function (
     return `Dégâts (${damages.expression}) : ${damages.result} – ${localisation[0]}`;
 });
 
-// update dmg expression live
+// update dmg expression live in weaponDamageWidget
 let debounceTimer;
 ["strength", "code", "hands"].forEach((input) => {
     weaponDamageWidget.form[input].addEventListener("input", () => {

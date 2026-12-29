@@ -94,11 +94,15 @@ Ce qui se passe si les PJ ne font rien. Tous les scénarios n’en appellent pas
 
 ### Annexes PNJ et géographie
 
-- **Scène ou annexe ?** Une information sur un PNJ ou un lieu qui peut servir dans plusieurs scènes (domicile, habitudes, ce qu’un PNJ sait ou dit en général, par exemple sur une légende) va dans sa fiche en annexe ; la scène ne garde que ce qui lui est propre, avec un renvoi. Pas de principe absolu : deux lignes peuvent rester dans la scène ; on regroupe en annexe quand la matière s’étoffe et peut revenir à plusieurs occasions. Un PNJ secondaire qui s’étoffe ainsi reçoit sa propre fiche.
+- **Scène ou annexe ?** Se demander : est-ce **toujours vrai**, à n’importe quel moment du scénario ?
+  - **Oui → annexe** : accès à un lieu, disposition des pièces, mobilier et contenu ordinaire ; domicile, habitudes et savoir d’un PNJ.
+  - **Non → scène** : événement, présence d’un PNJ, objet ou trace laissés par l’intrigue, indice, ambiance à lire.
+  - La scène garde un renvoi vers l’annexe, sans la recopier.
+  - Pas de principe absolu : deux lignes peuvent rester dans la scène ; on regroupe en annexe quand la matière s’étoffe et peut revenir à plusieurs occasions. Un PNJ secondaire qui s’étoffe ainsi reçoit sa propre fiche.
 - **PNJ principaux** : physique, caractère, ce qu’il veut et ce qu’il craint, comment le jouer (réactions selon l’attitude des PJ). Aucune caractéristique chiffrée. La fiche dit *comment* le jouer, et ce qu’il sait ou dit indépendamment d’une scène ; ne pas y répéter ce qui n’appartient qu’à une scène.
 - **PNJ secondaires** : une ligne chacun (physique, ébauche de caractère).
 - (Selon le cas) quelques **PNJ génériques** et une liste de noms, pour improviser en séance.
-- **Lieux** : déjà décrits dans les scènes ; en annexe, un mémo géographique (positions, distances, temps de trajet) suffit. (Selon le cas) un lieu qui sert à plusieurs scènes (donjon, ville, vaisseau) a sa fiche : bref descriptif (architecture, ambiance, localisation) et son rôle dans l’histoire.
+- **Lieux** : déjà décrits dans les scènes ; en annexe, un mémo géographique (positions, distances, temps de trajet) suffit. (Selon le cas) un lieu qui sert à plusieurs scènes (donjon, ville, vaisseau) a sa fiche : bref descriptif (architecture, ambiance, localisation) et son rôle dans l’histoire. Même chose pour un lieu d’une seule scène dès que ses détails permanents la rendent touffue (plus de quelques lignes) : lui créer sa propre annexe, par zone (accès, étages, dépendances), en accord avec ses plans s’il y en a.
 
 ## 4. Mise à l’épreuve de Contexte & causes
 

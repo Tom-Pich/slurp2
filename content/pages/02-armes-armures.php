@@ -203,6 +203,7 @@ use App\Rules\WeaponsController;
 			<li><b>Chargeur :</b> 3 secondes</li>
 			<li><b>Fronde :</b> 3 secondes</li>
 			<li><b>Revolver :</b> 2 secondes +1 seconde par balle</li>
+			<li><b>Arme à poudre :</b> 20 secondes</li>
 		</ul>
 		<p>Un jet de compétence à -3 (ou -2 avec <i>Réflexes de combat</i>) réduit ce temps de 1 seconde, sauf avec les armes à poudre noire (temps de rechargement diminué de 10%).</p>
 	</details>
@@ -226,6 +227,21 @@ use App\Rules\WeaponsController;
 			<b>Munition perce-armure :</b> RD et dégâts nets ÷2<br>
 			<b>Munition à pointe creuse :</b> encore appelée <i>hollow pointe</i> ou <i>balle dum-dum</i> – RD ×2 et dégâts nets ×1,5. Face à ce type de munition, une RD 0 devient RD 1.
 		</p>
+
+		<!-- Dégâts et calibres -->
+		<details class="border p-½">
+			<summary class="fw-700">Dégâts et calibres</summary>
+
+			<p>Régle générale :</p>
+
+			<ul class="pl-1">
+				<li><b>Moins de 4 mm / .16 :</b> dégâts de type (–)</li>
+				<li><b>De 4 mm à moins de 8 mm / .31 :</b> (–) pour les munitions de faible vélocité (arme de poing et arme à poudre). Normal pour les fusils. Ex : .32 ACP, .25 ACP, .22 LR.</li>
+				<li><b>De 8 mm à moins de 10 mm / .39 :</b> pas de modificateur de dégâts.</li>
+				<li><b>De 10 mm à moins de 15 mm / .59 :</b> dégâts de type (+)</li>
+				<li><b>15 mm et plus :</b> dégâts de type (++)</li>
+			</ul>
+		</details>
 
 		<h4>Vitesse de tir (VdT)</h4>
 		<p>
@@ -430,6 +446,18 @@ use App\Rules\WeaponsController;
 <!-- Armes à feu -->
 <article>
 	<h2>Armes à feu</h2>
+
+	<!-- Armes à poudre -->
+	 <details>
+		<summary>
+			<h3>Armes à poudre</h3>
+		</summary>
+
+		<?php
+		$weapons = array_filter(WeaponsController::firearms, fn($weapon) => $weapon["cat"] === "arme-a-poudre");
+		WeaponsController::displayWeaponsList($weapons, true, table_title: "Générique NT4/5");
+		?>
+	 </details>
 
 	<!-- Armes de poing -->
 	<details>

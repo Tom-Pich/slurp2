@@ -119,6 +119,8 @@ class WeaponsController
 	];
 
 	const firearms = [
+		['nom' => 'Pistolet à silex .51 NT4', 'deg' => '2d-1(+), 10/75, 1, 1, -2', 'Fm' => 10, 'pds' => 1.4, 'cat' => 'arme-a-poudre',],
+
 		['nom' => 'Pistolet .45ACP', 'deg' => '2d(+), 15/180, 3, 7, -2', 'Fm' => 10, 'pds' => 1.4, 'cat' => 'arme-de-poing-nt6',],
 		['nom' => 'Pistolet 9mmP', 'deg' => '2d+2, 15/150, 3, 8, -1', 'Fm' => 9, 'pds' => 1.1, 'cat' => 'arme-de-poing-nt6',],
 		['nom' => 'Revolver .38Sp', 'deg' => '2d-1, 15/120, 3, 6, -1', 'Fm' => 8, 'pds' => 0.9, 'cat' => 'arme-de-poing-nt6',],

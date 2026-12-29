@@ -107,6 +107,8 @@ Le MJ donne le chemin du fichier (dans `assets/`) : tu la lis, puis tu la compar
 
 Tu confirmes ou nuances les défauts relevés par le MJ, tu signales ceux qu’il n’a pas vus (brièvement s’ils sont mineurs), puis tu proposes une retouche ciblée (§ 2) ou, si les défauts sont nombreux, une régénération.
 
+**Double validation** : quand le MJ dit que l’image lui convient, faire **de soi-même** cette analyse, sans attendre qu’il la demande, et donner un avis franc (validée, ou défaut à corriger avant). Si rien ne s’y oppose, inscrire aussitôt le prompt dans `prompts-images.md` (§ 8), avec les détails devenus canon, et le dire au MJ. Si un défaut contredit le scénario ou révèle un secret, le signaler et attendre sa décision avant d’inscrire quoi que ce soit.
+
 **Ce que le générateur ajoute de lui-même devient canon** une fois l’image validée (ex. : un appentis apparu sur une façade) : le noter dans `prompts-images.md` et en tenir compte dans les images et plans suivants.
 
 ## 8. Fichiers et tenue de `assets/prompts-images.md`

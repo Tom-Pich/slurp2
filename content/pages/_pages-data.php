@@ -118,7 +118,7 @@ return $pages_data = [
 	],
 	"documentation-ia" => [
 		"title" => "Documentation pour l’IA",
-		"description" => "Élément de règles au format markdown pour l’IA",
+		"description" => "Pack MJ pour créer ses scénarios avec l’IA, et règles de SLURP au format markdown",
 		"file" => "s06-documentation-ia",
 	],
 	"test" => [

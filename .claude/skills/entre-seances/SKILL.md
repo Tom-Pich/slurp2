@@ -40,7 +40,7 @@ Reporter les éléments à conserver, et **signaler au MJ ceux que tu choisis de
 
 - **Détails secondaires d’une scène** (contenu d’une voiture, de papiers…) : dans un `<details>` à part, au format du skill `developpement` (§ 3, « Acte et scène »).
 - **Éléments de background** : dans une section des annexes.
-- **PNJ et lieux** : ce qui peut resservir dans plusieurs scènes va dans leur fiche en annexe, pas dans la scène où c’est apparu (critère : skill `developpement`, § 3, « Annexes PNJ et géographie »).
+- **PNJ et lieux** : ce qui est toujours vrai, ou peut resservir dans plusieurs scènes, va dans leur fiche en annexe, pas dans la scène où c’est apparu (critère : skill `developpement`, § 3, « Annexes PNJ et géographie »).
 - **Ce qui touche aux PJ** (vie privée, entourage, relations, fils personnels) : pas dans le scénario, ni dans les fiches des PJ (générées par le site, remplacées à chaque export), mais dans la section « PJ : fils personnels » de `0-contexte.md`, à créer si besoin. Quand elle s’allonge, proposer de la reverser dans les résumés (§ 6, point 5).
 - **Déroulement de la séance** : dans le bilan (§ 5).
 

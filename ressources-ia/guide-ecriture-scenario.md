@@ -908,7 +908,7 @@ La chute de la tension à long terme doit se faire seulement après le paroxysme
 
 Associez la gestion de la tension à l’organigramme chronologique des événements pour associer les scènes importantes à de la tension, toujours croissante.
 
-![](http://site-jdr/assets/img/scenario-tension.png)
+![](https://jdr.pichegru.net/assets/img/scenario-tension.png)
 
 #### La règle des 3 indices
 
