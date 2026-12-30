@@ -336,8 +336,11 @@ elseif ($path_segments[1] === "submit") {
 
 		case "/submit/update-character-state":
 			Firewall::filter(2);
-			Firewall::check(!empty($_POST));
-			Character::updateCharacterState($_POST);
+			Firewall::checkToken();
+			Firewall::check(!empty($_POST["id"]));
+			$character = new Character((int) $_POST["id"]);
+			Firewall::check($character->isGameMaster());
+			echo json_encode(["data" => ["state" => (object) $character->updateCharacterState($_POST)]], JSON_UNESCAPED_UNICODE);
 			break;
 
 		case "/submit/update-character-pdm":

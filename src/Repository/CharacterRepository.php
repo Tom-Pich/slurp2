@@ -198,16 +198,17 @@ class CharacterRepository extends AbstractRepository
 		$query->execute($pdx_data);
 	}
 
-	public function updateCharacterManager(array $character_data)
+	/**
+	 * updateCharacterColumns – ne met à jour que les colonnes fournies
+	 *
+	 * @param array $columns [colonne => valeur] – les noms de colonne viennent du code, jamais de la requête
+	 */
+	public function updateCharacterColumns(int $id, array $columns): void
 	{
-		// id id_joueur id_groupe (Nom) Statut Pts (Caractéristiques) État (Calculs) (MPP) (Avdesav) (Compétences) (Sorts) (Pouvoirs) (Psi) (Description) (Background) (Notes) (Portrait)
-
-		// correcting accented indexes
-		$character_data["Etat"] = $character_data["État"];
-		unset($character_data["État"]);
-
-		$query = $this->db->prepare("UPDATE persos SET id_joueur = :id_joueur, id_groupe = :id_groupe, Statut = :Statut, Pts = :Pts, État = :Etat WHERE id = :id");
-		$query->execute($character_data);
+		if (empty($columns)) return;
+		$set = implode(", ", array_map(fn($column) => "$column = ?", array_keys($columns)));
+		$query = $this->db->prepare("UPDATE persos SET $set WHERE id = ?");
+		$query->execute([...array_values($columns), $id]);
 	}
 
 	public function updateCharacterPdM(int $id, int|string $pdm){

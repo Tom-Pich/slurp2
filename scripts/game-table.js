@@ -3,6 +3,7 @@ import { roll, scoreTester } from "./dice-utilities.js";
 import { fetchResult, fetchDamageExpression, getLocalisation } from "./fetch-utilities.js";
 import { Widget, Opponents, Scores, WoundRows } from "./game-table-utilities.js";
 import { int } from "./utilities.js";
+import { createSocket, Message } from "./ws-utilities.js";
 
 // reset older version of localStorage
 const version = "2.0";
@@ -18,7 +19,18 @@ const userID = parseInt(qs("#login-element").dataset.id);
 
 // special widgets
 const opponentsData = JSON.parse(localStorage.getItem("opponents")) ?? [];
-const opponents = new Opponents(opponentsData);
+const opponents = new Opponents(opponentsData, (characterId) => {
+    // ping character sheet and GM page; this page receives it too, and reloads the character
+    const { id, key } = window.chat;
+    if (!socket.send(new Message(id, key, "character-ping", characterId))) opponents.refresh(characterId);
+});
+
+// linked characters are reloaded on page load, on character ping and after a connection loss
+opponents.refresh();
+const socket = createSocket({
+    onOpen: (isReconnect) => isReconnect && opponents.refresh(),
+    onMessage: (message) => message.type === "character-ping" && opponents.refresh(message.content),
+});
 
 const scoresData = JSON.parse(localStorage.getItem("skills")) ?? [];
 const scores = new Scores(scoresData);
@@ -141,7 +153,7 @@ const generalStateWidget = new Widget("general-health-state", async function () 
     const data = new FormData();
     data.append("san", opponent.san ?? null);
     data.append("pdvm", opponent.pdvm ?? null);
-    data.append("pdv", opponent.pdv ?? opponent.pdvm);
+    data.append("pdv", opponents.currentPdv(opponent));
     data.append("pain-resistance", opponent["painResistance"] ?? 0);
     data.append("members", opponent.members ?? null);
 
@@ -156,34 +168,33 @@ const generalStateWidget = new Widget("general-health-state", async function () 
     return formattedMsg;
 });
 
-// add damages to an opponent member (code ex: "BH") and return the message to display
-async function updateMember(opponent, opponentWrapper, code, damages) {
-    if (!damages) return "Membre : aucun dégât";
+// add damages to an opponent member (code ex: "BH"): return the new members string (if changed) and the message to display
+async function addMemberDamages(opponent, code, damages) {
+    if (!damages) return { message: "Membre : aucun dégât" };
 
     // parse existing wounds
     const members = {};
     for (const entry of String(opponent.members ?? "").split(/[,;]/)) {
         if (!entry.trim()) continue;
         const match = entry.trim().toUpperCase().match(/^([BMJP][HF])[\s:]+(\d+)$/);
-        if (!match) return `${code} +${damages} : à noter à la main, le champ <i>Blessures membres</i> est illisible`;
+        if (!match) return { message: `${code} +${damages} : à noter à la main, le champ <i>Blessures membres</i> est illisible` };
         members[match[1]] = (members[match[1]] ?? 0) + int(match[2]);
     }
     const total = (members[code] ?? 0) + damages;
 
     const data = new FormData();
     data.append("pdvm", opponent.pdvm);
-    data.append("pdv", opponent.pdv ?? opponent.pdvm);
+    data.append("pdv", opponents.currentPdv(opponent));
     data.append("pain-resistance", opponent.painResistance ?? 0);
     data.append("members", `${code} ${total}`);
     const response = await fetchResult("/api/general-state", data);
     const [name, state] = Object.entries(response.members)[0];
 
     members[code] = Math.min(total, Math.ceil(state["max-damage"]));
-    const membersInput = opponentWrapper.querySelector("[name=members]");
-    membersInput.value = Object.entries(members).map(([key, value]) => `${key} ${value}`).join(", ");
-    membersInput.dispatchEvent(new Event("change", { bubbles: true }));
-
-    return `${name} : +${damages}, total ${members[code]} (${state.description})`;
+    return {
+        members: Object.entries(members).map(([key, value]) => `${key} ${value}`).join(", "),
+        message: `${name} : +${damages}, total ${members[code]} (${state.description})`,
+    };
 }
 
 const woundsData = JSON.parse(localStorage.getItem("wounds")) ?? [];
@@ -208,7 +219,7 @@ new WoundRows(woundsData, opponents, async function () {
     data.append("dex", opponent.dex);
     data.append("san", opponent.san);
     data.append("pdvm", opponent.pdvm);
-    data.append("pdv", opponent.pdv ?? opponent.pdvm);
+    data.append("pdv", opponents.currentPdv(opponent));
     data.append("pain-resistance", opponent.painResistance);
     data.set("raw-dmg", rawDmg);
     data.append("rolls", rolls);
@@ -218,7 +229,6 @@ new WoundRows(woundsData, opponents, async function () {
 
     if (result.erreur) return "Données manquantes dans le widget <i>Protagonistes</i>";
 
-    const opponentWrapper = qs(`[data-role="opponent-wrapper"][data-index="${opponentIndex}"]`);
     const isMember = result["dégâts membre"] !== "";
     const sideName = isMember ? { h: " habile", f: " faible" }[side] : "";
 
@@ -233,17 +243,16 @@ new WoundRows(woundsData, opponents, async function () {
         if (result["perte de conscience"]) formattedMsg += `<br>Le personnage perd conscience.`;
         if (result["chute"] && !result["perte de conscience"]) formattedMsg += `<br>Le personnage chûte.`;
     }
+    const changes = { pdv: result["pdv"] };
     if (isMember) {
         const code = (localisation[0] + side).toUpperCase();
         const memberDamages = int(result["dégâts membre"].match(/\d+$/)?.[0]); // ex: "Bras 4"
-        const memberMsg = await updateMember(opponent, opponentWrapper, code, memberDamages);
-        if (!immediateDeath) formattedMsg += `<br>${memberMsg}`;
+        const { members, message } = await addMemberDamages(opponent, code, memberDamages);
+        if (members !== undefined) changes.members = members;
+        if (!immediateDeath) formattedMsg += `<br>${message}`;
     }
 
-    // update opponent pdv
-    const pdvInput = opponentWrapper.querySelector("[name=pdv]");
-    pdvInput.value = result["pdv"];
-    pdvInput.dispatchEvent(new Event("change", { bubbles: true }));
+    opponents.applyDamage(opponent, changes);
 
     return formattedMsg;
 });
@@ -268,11 +277,7 @@ const bleedingWidget = new Widget("bleeding-widget", async function () {
     let formattedMsg = `Hémorragie : PdV perdu(s) ${result["pdv-loss"]}`;
     if (result.comment) formattedMsg += `<br>${result.comment}`;
 
-    // update opponent pdv
-    const pdvInput = qs(`[data-role="opponent-wrapper"][data-index="${opponentIndex}"]`).querySelector("[name=pdv]");
-    if (pdvInput.value === "") pdvInput.value = opponent.pdvm;
-    pdvInput.value -= result["pdv-loss"];
-    pdvInput.dispatchEvent(new Event("change", { bubbles: true }));
+    opponents.applyDamage(opponent, { pdv: opponents.currentPdv(opponent) - result["pdv-loss"] });
 
     return formattedMsg;
 });

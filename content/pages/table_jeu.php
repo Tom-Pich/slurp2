@@ -219,7 +219,7 @@ use App\Rules\WeaponsController;
 </fieldset>
 
 <!-- Protagonistes -->
-<fieldset data-name="opponents" hidden>
+<fieldset data-name="opponents" data-token="<?= $_SESSION["token"] ?? "" ?>" hidden>
 	<legend class="flex-s gap-1 ai-center">
 		Protagonistes
 		<div class="flex-s gap-½">
@@ -249,6 +249,7 @@ use App\Rules\WeaponsController;
 					<input type="text" name="pdvm" class="ta-center" placeholder="PdVm" title="PdV maxi" style="width: 6ch">
 					<input type="text" name="pdv" class="ta-center" placeholder="PdV" title="PdV actuels">
 					<input type="text" class="fl-1" name="members" placeholder="Blessures membres" title="Blessures aux membres – par exemple BH 2, PF 1">
+					<button type="button" class="nude ff-fas clr-white" data-role="undo-damage" title="Annuler la dernière blessure ou hémorragie" hidden>&#xf0e2;</button>
 				</div>
 			</div>
 		</div>
@@ -260,7 +261,7 @@ use App\Rules\WeaponsController;
 	<h4>Widget Protagonistes</h4>
 	<div class="mt-1 flow">
 		<p>Pour pouvoir utiliser les widgets <i>État général et PdV</i>, <i>Effets d’une blessure</i> et <i>Hémorragie</i>, il est nécessaire de remplir au moins une entrée protagoniste. Ces widgets se servent des caractéristiques des protagonistes.</p>
-		<p><b>Charger un personnage :</b> dans le champ <i>Nom</i>, taper <b>id_</b> suivi du numéro du personnage (par exemple id_34), puis Entrée. Il faut avoir accès à ce personnage. Les valeurs sont celles du moment : pour les actualiser, retaper le code.</p>
+		<p><b>Charger un personnage :</b> dans le champ <i>Nom</i>, taper <b>id_</b> suivi du numéro du personnage (par exemple id_34), puis Entrée. Il faut avoir accès à ce personnage. Le protagoniste reste alors lié au personnage : ses valeurs s’actualisent toutes seules, et seuls les PdV et les blessures aux membres sont modifiables, par le MJ : saisies à la main, blessures et hémorragies sont alors enregistrées sur la fiche. Changer le nom rompt le lien.</p>
 		<p><b>Catégorie :</b> sélectionner la « catégorie » du protagoniste. Les effets des blessures en dépendent.</p>
 		<ul>
 			<li><b>std :</b> standard – le protagoniste est une créature biologique de type animal. Les règles standard des blessures s’appliquent.</li>
@@ -272,6 +273,7 @@ use App\Rules\WeaponsController;
 		<p><b>Résistance à la douleur :</b> -1 pour <i>Douillet</i> ou 1 pour <i>Résistance à la douleur</i>. Sinon, mettre 0 ou laisser vide.</p>
 		<p><b>Blessure membres :</b> Mettre la première lettre du membre (Bras, Main, Jambe, Pied) et la première lettre du côté (Habile ou Faible), puis indiquer les dégâts reçus. Séparer les différents membres par une virgule. Exemple : MH 1, BF 3 signifie une blessure de 1 pt à la main habile et une blessure de 3 points au bras faible. Le widget <i>Effets d’une blessure</i> met ce champ à jour automatiquement.</p>
 
+		<p><b>Annuler :</b> le bouton <span class="ff-fas">&#xf0e2;</span> apparaît après une blessure ou une hémorragie et restaure les PdV et les membres précédents. Il permet de remonter plusieurs coups, tant que la page n’est pas rechargée.</p>
 		<p><b>Pour supprimer</b> un protagoniste, effacer son nom.</p>
 	</div>
 </dialog>
@@ -528,6 +530,7 @@ use App\Rules\WeaponsController;
 			<li>Sélectionner une <b>localisation</b>. Pour un membre, « habile » désigne le côté de la main directrice (le droit pour un droitier), « faible » l’autre côté.</li>
 		</ol>
 		<p>Le bouton <b>+</b> ajoute une ligne en copiant la dernière, mais pour le protagoniste suivant : la 2<sup>e</sup> ligne vise le 2<sup>e</sup> protagoniste, etc. S’il n’y en a pas, il faut choisir la cible. Les lignes sont conservées dans le navigateur. Si le protagoniste d’une ligne est supprimé, il faut en choisir un autre pour cette ligne.</p>
+		<p>Les PdV et les blessures aux membres sont reportés dans <i>Protagonistes</i> et, pour un personnage lié (<b>id_xx</b>), enregistrés sur sa fiche si vous en êtes le MJ. En cas d’erreur, utiliser le bouton <span class="ff-fas">&#xf0e2;</span> de la ligne du protagoniste.</p>
 	</div>
 </dialog>
 

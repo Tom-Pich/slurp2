@@ -145,6 +145,7 @@ usort($characters, function ($a, $b) use ($statusOrder) {
 					<form class="card card-character" data-role="character-state-form" id="state-form-character-<?= $perso->id ?>">
 
 						<input hidden name="id" value="<?= $perso->id ?>">
+						<input hidden name="token" value="<?= $_SESSION["token"] ?>">
 
 						<div class="flex-s ai-first-baseline gap-½">
 							<h4 class="mt-0 fl-1">
@@ -229,11 +230,6 @@ usort($characters, function ($a, $b) use ($statusOrder) {
 						<div class="mt-½ flow" data-role="character-summary">
 							<!-- asynchronous fill with template -->
 						</div>
-
-						<input hidden name="Calculs[PdVm]" value="<?= $perso->pdxm["PdVm"] ?? "" ?>">
-						<input hidden name="Calculs[PdFm]" value="<?= $perso->pdxm["PdFm"] ?? "" ?>">
-						<input hidden name="Calculs[PdEm]" value="<?= $perso->pdxm["PdEm"] ?? "" ?>">
-						<input hidden name="Calculs[PdMm]" value="<?= $perso->pdxm["PdMm"] ?? "" ?>">
 
 					</form>
 

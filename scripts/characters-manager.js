@@ -4,6 +4,7 @@ import { Message, createSocket } from "./ws-utilities.js";
 import { updateDOM } from "./update-dom.js";
 import { fetchResult } from "./fetch-utilities.js";
 import { showSpinningWheel, hideSpinningWheel } from "./main-utilities.js";
+import { showAlert } from "./lib/alert.js";
 
 const sessionId = qs("#ws-data").dataset.sessionId;
 const wsKey = qs("#ws-data").dataset.wsKey;
@@ -102,13 +103,16 @@ function submitCharacterForm(form) {
         method: "post",
         body: form_data,
     })
-        .then(() => {
+        .then((response) => {
+            if (!response.ok) throw new Error(response.status);
             const ping = new Message(sessionId, wsKey, "character-ping", parseInt(form_data.get("id")));
             ws.send(ping.stringify());
         })
-        .then(() => {
-            hideSpinningWheel();
-        });
+        .catch((err) => {
+            console.error(err);
+            showAlert("Échec de l’enregistrement (session expirée ?) : recharger la page", "invalid");
+        })
+        .finally(hideSpinningWheel);
 }
 
 // character forms events

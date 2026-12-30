@@ -23,6 +23,7 @@ Production : https://jdr.pichegru.net ; en local, vhost Apache `site-jdr`.
 - `/questionnaire-pj/{nom}` → questionnaire de PJ, sans compte (`QuestionnaireController`, format du JSON documenté en tête). Les questions (`{nom}.json`) et les réponses (`{nom}-reponses.md`) sont dans `scenarii/{scénario}/pj/`. Envoi : `/submit/questionnaire-pj`.
 - `/submit/import-character` → import d’un personnage en JSON depuis `personnage-gestion` (`CharacterImportController`, format documenté en tête). MJ seulement, personnage au statut « Création », tout ou rien.
 - `/submit/export-group?groupe=ID` (GET) → fiches des PJ d’un groupe en Markdown, téléchargées (`GroupExportController`). MJ du groupe ou admin. La colonne `Résumé` de `persos` est réservée au MJ : ne jamais l’ajouter à l’entité `Character`, que `/api/get-character` renvoie en entier au joueur.
+- `/submit/update-character-state` → mise à jour partielle de l’état d’un personnage (clé absente = inchangée, vide = valeur par défaut), réservée au MJ (`Character::isGameMaster()`, et non `checkClearance()`), avec jeton CSRF. Appelée par le gestionnaire MJ et la table de jeu.
 - sinon page standard, déclarée dans `content/pages/_pages-data.php`.
 
 Ajouter une route = ajouter un `case` dans `index.php`.
@@ -37,7 +38,7 @@ Ajouter une route = ajouter un `case` dans `index.php`.
 ## `src/` (PSR-4 `App\` → `src/`)
 
 - `Entity/` : objets métier, avec logique de règles et traitement des submits ; `Character` est central, `processCharacter()` calcule les scores dérivés.
-- `Repository/` : PDO, connexion singleton dans `AbstractRepository`. La base MySQL n’est pas versionnée.
+- `Repository/` : PDO, connexion singleton dans `AbstractRepository`. La base MySQL n’est pas versionnée. Tables : `av_desav`, `competences`, `creatures`, `groupes` (un MJ et ses PJ), `magie_collèges`, `magie_sorts` (rattachés à un ou plusieurs collèges), `objets` (peuvent être sans possesseur), `persos`, `pouvoirs` (encapsule un sort ou un avantage), `psi_disciplines`, `psi_pouvoirs`, `utilisateurs` (statuts 1 à 3).
 - `Rules/` : calculs de règles (blessures, critiques, armes, explosions…), appelés par `ApiController`.
 - `Generator/` : PNJ, tables aléatoires.
 - `Lib/` : DotEnv, Firewall, DiceManager, TextParser…

@@ -30,97 +30,215 @@ export class Widget {
     }
 }
 
+// this.list is the reference, rows only display it. Last opponent of the list is always an empty slot.
 export class Opponents {
-    constructor(opponents) {
+    // onSaved(characterId) is called once a character state has been written in database
+    constructor(opponents, onSaved) {
+        this.onSaved = onSaved;
+        this.token = qs("[data-name=opponents]").dataset.token;
+        this.history = new WeakMap(); // damages of each opponent, for undo – lost on page reload
         this.wrapper = qs("[data-name=opponents] [data-role=opponents-wrapper]");
         this.template = qs("[data-name=opponents] template");
-        this.list = opponents;
+        this.list = [...opponents.filter((opp) => opp.name), {}];
 
-        if (this.list.length === 0) this.list = [{}];
-        this.fillWidgets();
+        this.list.forEach((opp) => this.addRow(opp));
+        this.updateRowNumbers();
         this.updateOpponentSelectors();
-        this.wrapper.addEventListener("change", (e) => this.updateOpponents(e));
-    }
-
-    fillWidgets() {
-        this.list.forEach((opp, index) => {
-            const wrapper = this.template.content.cloneNode(true);
-            wrapper.querySelector("[data-role=opponent-wrapper]").dataset.index = index;
-            wrapper.querySelector("[data-role=opponent-number]").innerText = index + 1;
-            this.fillFields(wrapper, opp);
-            this.wrapper.appendChild(wrapper);
+        this.wrapper.addEventListener("change", (e) => this.handleInput(e));
+        this.wrapper.addEventListener("click", (e) => {
+            const button = e.target.closest("[data-role=undo-damage]");
+            if (button) this.undoDamage(button.closest("[data-role=opponent-wrapper]").opponent);
         });
     }
 
-    fillFields(wrapper, opp) {
-        wrapper.querySelector("[name=name]").value = opp.name ?? "";
-        wrapper.querySelector("[name=category]").value = opp.category ?? "std";
-        wrapper.querySelector("[name=dex]").value = opp.dex ?? "";
-        wrapper.querySelector("[name=san]").value = opp.san ?? "";
-        wrapper.querySelector("[name=pain-resistance]").value = opp.painResistance ?? "";
-        wrapper.querySelector("[name=pdvm]").value = opp.pdvm ?? "";
-        wrapper.querySelector("[name=pdv]").value = opp.pdv ?? "";
-        wrapper.querySelector("[name=members]").value = opp.members ?? "";
+    addRow(opponent) {
+        const row = this.template.content.cloneNode(true).querySelector("[data-role=opponent-wrapper]");
+        row.opponent = opponent;
+        this.render(row);
+        this.wrapper.appendChild(row);
     }
 
-    async updateOpponents(event) {
-        const wrapper = event.target.closest("[data-role=opponent-wrapper]");
-        const index = parseInt(wrapper.querySelector("[data-role=opponent-number]").innerText) - 1;
-        const param = event.target.name === "pain-resistance" ? "painResistance" : event.target.name;
+    render(row) {
+        const opp = row.opponent;
+        row.querySelector("[name=name]").value = opp.name ?? "";
+        row.querySelector("[name=category]").value = opp.category ?? "std";
+        row.querySelector("[name=dex]").value = opp.dex ?? "";
+        row.querySelector("[name=san]").value = opp.san ?? "";
+        row.querySelector("[name=pain-resistance]").value = opp.painResistance ?? "";
+        row.querySelector("[name=pdvm]").value = opp.pdvm ?? "";
+        row.querySelector("[name=pdv]").value = opp.pdv ?? "";
+        row.querySelector("[name=members]").value = opp.members ?? "";
 
-        // id_xx in name field: load character data
-        const characterId = param === "name" && event.target.value.trim().match(/^id_(\d+)$/i)?.[1];
+        // linked character: values come from the database, only PdV and members can be changed (by the GM)
+        const isLinked = Boolean(opp.characterId);
+        for (const name of ["dex", "san", "pain-resistance", "pdvm"]) row.querySelector(`[name=${name}]`).readOnly = isLinked;
+        for (const name of ["pdv", "members"]) row.querySelector(`[name=${name}]`).readOnly = isLinked && !opp.canEdit;
+        row.querySelector("[name=category]").disabled = isLinked;
+        row.querySelector("[data-role=undo-damage]").hidden = !this.history.get(opp)?.length;
+    }
+
+    getRows() {
+        return [...this.wrapper.querySelectorAll("[data-role=opponent-wrapper]")];
+    }
+
+    updateRowNumbers() {
+        this.getRows().forEach((row, index) => (row.querySelector("[data-role=opponent-number]").innerText = index + 1));
+    }
+
+    async handleInput(event) {
+        const opponent = event.target.closest("[data-role=opponent-wrapper]").opponent;
+        const param = event.target.name === "pain-resistance" ? "painResistance" : event.target.name;
+        const value = event.target.value;
+
+        // id_xx in name field: load character data and link the opponent to it
+        const characterId = param === "name" && value.trim().match(/^id_(\d+)$/i)?.[1];
         if (characterId) {
+            this.history.delete(opponent);
             try {
-                const character = await this.fetchCharacter(characterId);
-                this.fillFields(wrapper, character);
-                Object.assign(this.list[index], character);
+                this.applyCharacter(opponent, parseInt(characterId), await this.fetchCharacter(characterId));
             } catch (err) {
                 console.error(err);
                 showAlert("Personnage introuvable ou accès refusé", "invalid");
-                return;
             }
+            return;
         }
 
-        // data validation
-        if (["dex", "san", "pdvm", "pdv"].includes(param)) event.target.value = calculate(event.target.value);
-        if (["san", "pdvm"].includes(param) && event.target.value <= 0) event.target.value = "";
-        if (param === "dex" && event.target.value < 0) event.target.value = ""; // 0 is valid (unconscious character)
-        if (param === "painResistance" && ![-1, 0, 1].includes(parseInt(event.target.value))) event.target.value = "";
-        if (param === "members") event.target.value = event.target.value.toUpperCase();
+        // changing the name breaks the link
+        if (param === "name" && value !== opponent.name) {
+            this.history.delete(opponent);
+            delete opponent.characterId;
+            delete opponent.canEdit;
+        }
+        this.update(opponent, { [param]: value });
+    }
 
-        // updating this.list
-        const value = event.target.value;
-        this.list[index][param] = value !== "" && Number(value) == value ? parseInt(value) : value; // store value as int where relevant
+    applyCharacter(opponent, characterId, { canEdit, ...values }) {
+        opponent.characterId = characterId;
+        opponent.canEdit = canEdit;
+        this.store(opponent, values); // values from database: nothing to write back
+    }
+
+    // reload linked characters from database (0: all of them)
+    async refresh(characterId = 0) {
+        const targets = this.list.filter((opp) => opp.characterId && (characterId === 0 || opp.characterId === characterId));
+        await Promise.all(
+            targets.map(async (opp) => {
+                const id = opp.characterId;
+                try {
+                    const character = await this.fetchCharacter(id);
+                    if (opp.characterId === id) this.applyCharacter(opp, id, character); // link may have changed in the meantime
+                } catch (err) {
+                    console.error(err);
+                    showAlert(`Impossible d’actualiser ${opp.name}`, "invalid");
+                }
+            })
+        );
+    }
+
+    // entry point for changes made on this page (input, wound, bleeding): PdV and members of a linked character are written in database
+    update(opponent, changes) {
+        const { pdv, members } = opponent;
+        this.store(opponent, changes);
+        if (!opponent.characterId || !opponent.canEdit) return;
+
+        const state = {};
+        if (opponent.pdv !== pdv) state.PdV = opponent.pdv >= opponent.pdvm ? "" : opponent.pdv; // "" means full health
+        if (opponent.members !== members) state.Membres = opponent.members;
+        if (Object.keys(state).length > 0) this.save(opponent, state);
+    }
+
+    async save(opponent, state) {
+        const characterId = opponent.characterId;
+        const data = new FormData();
+        data.append("id", characterId);
+        data.append("token", this.token);
+        for (const [key, value] of Object.entries(state)) data.append(`État[${key}]`, value);
+
+        try {
+            await fetchResult("/submit/update-character-state", data);
+            this.onSaved(characterId);
+        } catch (err) {
+            console.error(err);
+            showAlert(`Échec de l’enregistrement de ${opponent.name}`, "invalid");
+            this.refresh(characterId); // back to database values
+        }
+    }
+
+    // PdV and members lost by wound or bleeding: same as update, but can be undone
+    applyDamage(opponent, changes) {
+        const before = { pdv: opponent.pdv, members: opponent.members };
+        const history = this.history.get(opponent) ?? [];
+        this.history.set(opponent, history);
+        history.push({ before });
+        this.update(opponent, changes);
+        history.at(-1).after = { pdv: opponent.pdv, members: opponent.members };
+        this.showUndoButton(opponent);
+    }
+
+    // restore values preceding the last damage, unless they have changed since (healing, other input…)
+    undoDamage(opponent) {
+        const history = this.history.get(opponent);
+        const last = history?.at(-1);
+        if (!last) return;
+
+        const isUnchanged = opponent.pdv === last.after.pdv && (opponent.members ?? "") === (last.after.members ?? "");
+        if (isUnchanged) {
+            history.pop();
+            this.update(opponent, last.before);
+        } else {
+            history.length = 0;
+            showAlert(`Annulation impossible : l’état de ${opponent.name} a changé entre-temps`, "invalid");
+        }
+        this.showUndoButton(opponent);
+    }
+
+    showUndoButton(opponent) {
+        const row = this.getRows().find((row) => row.opponent === opponent);
+        if (row) this.render(row);
+    }
+
+    // validate, store and display
+    store(opponent, changes) {
+        const row = this.getRows().find((row) => row.opponent === opponent);
+        if (!row) return; // deleted in the meantime
+
+        const isLast = opponent === this.list.at(-1);
+        for (const [key, value] of Object.entries(changes)) opponent[key] = this.normalize(key, value);
+        this.render(row);
 
         // deleting opponent without name
-        if (param === "name" && value === "" && index < this.list.length - 1) wrapper.remove();
-
-        // adding empty slot if last slot name is filled
-        if (param === "name" && value !== "" && index === this.list.length - 1) {
-            const wrapper = this.template.content.cloneNode(true);
-            this.wrapper.appendChild(wrapper);
+        if ("name" in changes && !opponent.name && !isLast) {
+            this.list.splice(this.list.indexOf(opponent), 1);
+            row.remove();
         }
 
-        //if (param === "pdv") event.target.value = calculate(value);
+        // adding empty slot if last slot name is filled
+        if (opponent.name && isLast) {
+            const emptySlot = {};
+            this.list.push(emptySlot);
+            this.addRow(emptySlot);
+        }
 
-        // filter opponents without name, keep last opponent empty
-        this.list = this.list.filter((opp) => opp.name !== undefined && opp.name !== "");
-        this.list.push({});
-
-        // save in local storage
         localStorage.setItem("opponents", JSON.stringify(this.list));
+        this.updateRowNumbers();
+        if ("name" in changes) this.updateOpponentSelectors();
+    }
 
-        // update opponent wrappers numbering
-        const numberWrappers = this.wrapper.querySelectorAll("[data-role=opponent-number]");
-        let i = 1;
-        numberWrappers.forEach((w) => {
-            w.innerText = i;
-            w.closest("[data-role=opponent-wrapper]").dataset.index = i - 1; // used by other widgets
-            i++;
-        });
+    // return the value to store: int where relevant, "" if invalid
+    normalize(key, input) {
+        let value = String(input ?? "");
+        if (key === "name") return value;
+        if (["dex", "san", "pdvm", "pdv"].includes(key)) value = String(calculate(value));
+        if (["san", "pdvm"].includes(key) && value <= 0) value = "";
+        if (key === "dex" && value < 0) value = ""; // 0 is valid (unconscious character)
+        if (key === "painResistance" && ![-1, 0, 1].includes(parseInt(value))) value = "";
+        if (key === "members") value = value.toUpperCase();
+        return value !== "" && Number(value) == value ? parseInt(value) : value;
+    }
 
-        if (param === "name") this.updateOpponentSelectors();
+    // empty PdV field means full health
+    currentPdv(opponent) {
+        return Number.isInteger(opponent.pdv) ? opponent.pdv : opponent.pdvm;
     }
 
     // load a character and convert it to opponent format
@@ -131,12 +249,13 @@ export class Opponents {
         return {
             name: character.name,
             category: character.special_traits["type-perso"] === "ins" ? "ins" : "std",
-            dex: character.attributes.Dex,
+            dex: Math.max(character.attributes.Dex, 0),
             san: Math.max(character.attributes.San, 1), // 0 is rejected by other widgets
             painResistance: character.special_traits["resistance-douleur"],
             pdvm: character.pdxm.PdVm,
             pdv: character.state.PdV,
             members: character.raw_members,
+            canEdit: character.can_edit_state,
         };
     }
 

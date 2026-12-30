@@ -101,6 +101,17 @@ class Character
 		return $has_clearance;
 	}
 
+	/**
+	 * isGameMaster – droit de modifier l’état du personnage : admin, MJ du groupe,
+	 * ou MJ si le personnage n’a pas de groupe. Le joueur propriétaire ne suffit pas.
+	 */
+	public function isGameMaster(): bool
+	{
+		if (empty($this->id)) return false;
+		if ($_SESSION["Statut"] === 3) return true;
+		return $_SESSION["Statut"] === 2 && ($this->id_group === null || $this->id_gm === $_SESSION["id"]);
+	}
+
 	public function processCharacter(bool $with_state_modifiers = true, bool $with_equipment = true)
 	{
 		// raw_data : id*, id_joueur*, id_groupe*, Nom*, Statut*, Pts*,
@@ -754,90 +765,75 @@ class Character
 		return $file_name;
 	}
 
-	public static function updateCharacterState(array $post): void
+	/**
+	 * updateCharacterState – mise à jour partielle : une clé absente est inchangée,
+	 * une valeur vide revient à la valeur par défaut. \
+	 * Les droits sont vérifiés par la route (isGameMaster()).
+	 *
+	 * @param array $post – données du formulaire : id_joueur, id_groupe, Statut, Pts, Résumé, État[...]
+	 * @return array nouvel état du personnage
+	 */
+	public function updateCharacterState(array $post): array
 	{
-		// id id_joueur id_groupe Nom Statut Pts Caractéristiques État Calculs MPP Avdesav Compétences Sorts Pouvoirs Psi Description Background Notes Portrait
-		// État : For_global, For_deg, Dex, Int, Magie, PdV, PdF, (PdM), PdE, Stress, Membres, Autres
-		// État – ajouts récents : San,
-
-		$character = [
-			// commented values are not updated by manager
-			"id" => (int) $post["id"],
-			"id_joueur" => (int) $post["id_joueur"],
-			"id_groupe" => ($post["id_groupe"] ?? "") === "" ? null : (int) $post["id_groupe"],
-			//"Nom" => strip_tags($post["Nom"]),
-			"Statut" => "",
-			"Pts" => (float) $post["Pts"],
-			//"Caractéristiques"
-			"État" => [],
-			//"Calculs",
-			//"MPP"
-			//"Avdesav"
-			//"Compétences"
-			//"Sorts"
-			//"Pouvoirs"
-			//"Psi"
-			//"Description"
-			//"Background"
-			//"Notes"
-			//"Portrait"
-		];
-
-		$character["Statut"] = !in_array($post["Statut"], ["Création", "Actif", "Archivé", "Mort"]) ? "Création" : $post["Statut"];
-
-		// fetching PdM value (this value is now managed from character sheet)
 		$repo = new CharacterRepository;
-		$state = $repo->getCharacterState($character["id"]);
-		$pdm = $state["PdM"] ?? "";
+		$columns = [];
 
-		$character["État"] = [
-			"PdV" => $post["État"]["PdV"] === "" ? "" : min((int) $post["Calculs"]["PdVm"], (int) $post["État"]["PdV"]),
-			"PdF" => $post["État"]["PdF"] === "" ? "" : min((int) $post["Calculs"]["PdFm"], (int) $post["État"]["PdF"]),
-			"PdM" => $pdm,
-			"PdE" => $post["État"]["PdE"] === "" ? "" : min((int) $post["Calculs"]["PdEm"], (int) $post["État"]["PdE"]),
-
-			"Stress" => min(3, max(0, (int) $post["État"]["Stress"])),
-
-			"For_global" => (int) $post["État"]["For_global"],
-			"Dex" => (int) $post["État"]["Dex"],
-			"Int" => (int) $post["État"]["Int"],
-			"San" => (int) $post["État"]["San"],
-			"Per" => (int) $post["État"]["Per"],
-			"Vol" => (int) $post["État"]["Vol"],
-			"For_deg" => (int) $post["État"]["For_deg"],
-			"Réflexes" => (int) $post["État"]["Réflexes"],
-			"Sang-Froid" => (int) $post["État"]["Sang-Froid"],
-			"Magie" => (int) $post["État"]["Magie"],
-
-			"Membres" => strip_tags(strtoupper(trim($post["État"]["Membres"]))),
-			"Autres" => strip_tags(trim($post["État"]["Autres"])),
-		];
-
-		// Supression des entrées vierges
-		foreach ($character["État"] as $key => $value) {
-			if (in_array($key, ["PdV", "PdF", "PdM", "PdE"])) {
-				if ($value === "") {
-					unset($character["État"][$key]);
-				}
-			} elseif (empty($value)) {
-				unset($character["État"][$key]);
-			}
+		if (isset($post["id_joueur"])) $columns["id_joueur"] = (int) $post["id_joueur"];
+		if (isset($post["Pts"])) $columns["Pts"] = (float) $post["Pts"];
+		if (isset($post["Statut"])) {
+			$columns["Statut"] = !in_array($post["Statut"], ["Création", "Actif", "Archivé", "Mort"]) ? "Création" : $post["Statut"];
+		}
+		if (isset($post["id_groupe"])) {
+			$id_group = $post["id_groupe"] === "" ? null : (int) $post["id_groupe"];
+			$group_repo = new GroupRepository;
+			$allowed = $_SESSION["id"] === 1 ? $group_repo->getExistingGroups() : $group_repo->getGMGroupIds($_SESSION["id"]);
+			$allowed[] = null; // le groupe test
+			$columns["id_groupe"] = in_array($id_group, $allowed, true) ? $id_group : null;
 		}
 
-		$character["État"] = json_encode($character["État"], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-		if ($character["État"] === "[]") $character["État"] = "{}";
+		$state = $this->state ?? [];
+		if (isset($post["État"])) {
+			$state = self::mergeState($state, $post["État"], $this->pdxm);
+			$columns["État"] = empty($state) ? "{}" : json_encode($state, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+		}
 
-		$group_repo = new GroupRepository;
-		//if (!in_array($character["id_groupe"], $group_repo->getExistingGroups())) $character["id_groupe"] = NULL;
-		//if (!in_array($character["id_groupe"], $group_repo->getGMGroups($_SESSION["id"])) && $_SESSION["id"] !==1 ) $character["id_groupe"] = NULL;
+		$repo->updateCharacterColumns($this->id, $columns);
+		if (isset($post["Résumé"])) $repo->updateCharacterSummary($this->id, strip_tags(trim($post["Résumé"])));
 
-		$allowed = $_SESSION["id"] === 1 ? $group_repo->getExistingGroups() : $group_repo->getGMGroupIds($_SESSION["id"]);
-		$allowed[] = null; // le groupe test
-		if (!in_array($character["id_groupe"], $allowed, true)) $character["id_groupe"] = null;
+		return $state;
+	}
 
-		// Update database
-		$repo->updateCharactermanager($character);
-		if (isset($post["Résumé"])) $repo->updateCharacterSummary($character["id"], strip_tags(trim($post["Résumé"])));
+	/**
+	 * mergeState – applique à un état les valeurs saisies. PdM n’y figure pas : géré depuis la fiche.
+	 *
+	 * @param array $state état actuel
+	 * @param array $changes valeurs à modifier
+	 * @param array $max valeurs maximales (PdVm, PdFm, PdEm)
+	 */
+	private static function mergeState(array $state, array $changes, array $max): array
+	{
+		$points = ["PdV", "PdF", "PdE"];
+		$modifiers = ["For_global", "Dex", "Int", "San", "Per", "Vol", "For_deg", "Réflexes", "Sang-Froid", "Magie", "Stress"];
+
+		foreach ($changes as $key => $value) {
+			if (in_array($key, $points)) {
+				// 0 est une valeur, "" revient au maximum
+				if ($value !== "") $value = min((int) ($max[$key . "m"] ?? $value), (int) $value);
+				$is_default = $value === "";
+			} else {
+				if ($key === "Stress") $value = min(3, max(0, (int) $value));
+				elseif (in_array($key, $modifiers)) $value = (int) $value;
+				elseif ($key === "Membres") $value = strip_tags(strtoupper(trim($value)));
+				elseif ($key === "Autres") $value = strip_tags(trim($value));
+				else continue; // clé non modifiable
+				$is_default = empty($value);
+			}
+
+			if ($is_default) unset($state[$key]);
+			else $state[$key] = $value;
+		}
+
+		return $state;
 	}
 
 	public static function updateCharacterPdM(array $post): void

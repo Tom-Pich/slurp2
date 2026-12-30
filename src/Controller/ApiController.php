@@ -196,6 +196,7 @@ class ApiController
 		$character_array = get_object_vars($character);
 		$this->response["data"] = $character_array;
 		$this->response["data"]["raw_members"] = $raw_members;
+		$this->response["data"]["can_edit_state"] = $character->isGameMaster();
 		$this->sendResponse();
 	}
 

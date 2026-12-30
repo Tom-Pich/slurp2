@@ -90,6 +90,8 @@ input, select, textarea { padding: .25em; border: 1px solid var(--grey-700) }
 .nude:hover {transform: scale(1.05); border: none;}
 button:active, .btn:active {transform: scale(.95)}
 label:has(input:disabled) { opacity: 0.5; }
+[data-role=opponent-wrapper] input[readonly] { color: var(--grey-500); }
+[data-role=undo-damage][hidden] { display: none; } // sinon le display:block des boutons annule l’attribut hidden
 label.btn {
 	input { display: none; }
 	&.btn-primary {
