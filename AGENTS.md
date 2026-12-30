@@ -18,7 +18,7 @@ Les listes de `ressources-ia/` (compétences, avantages/désavantages, sorts) so
 
 `todo-site.md` est notre suivi commun, à lire avant de travailler sur le code, les règles ou les wikis, et à tenir à jour dès qu’un point évolue. Trois rubriques (Code, Règles, Wikis), chacune divisée en « Décidé » et « Réflexion ».
 
-- Un item n’est « Décidé » qu’avec mon accord explicite. Tes propositions restent en « Réflexion ».
+- Un item n’est « Décidé » qu’avec mon accord explicite. Tes propositions ou mes idées à mûrir restent en « Réflexion ».
 - Un item terminé est retiré. S’il se voit côté joueurs, ajoute-le au même moment à `newsletters/nouveautés.md`.
 - Un item à cheval entre Règles et Code est rangé selon ce qu’il reste à faire : concevoir ou implémenter.
 - Les scénarios n’y figurent que pour leur rendu et leur arborescence (rubrique Code), jamais pour leur contenu.
@@ -30,9 +30,7 @@ Les listes de `ressources-ia/` (compétences, avantages/désavantages, sorts) so
 
 - **Aucun fichier de code modifié sans mon accord explicite.** Lire et exécuter du code en local est permis ; les scripts d’essai vont dans le dossier temporaire, pas dans le dépôt.
 - **Évolution par couches successives**, pas de refonte totale : le site reste utilisable en permanence.
-- **L’IA est facultative** : tout ce qu’elle permet de résoudre en partie doit pouvoir l’être par le site. Le MJ reste humain, les dés (virtuels ou non) restent.
 - **PHP gère les règles et les jets de dés, JS l’affichage.** C’est l’objectif : beaucoup de jets sont encore faits en JS.
-- **Règles** : personnages riches, mais création et évolution simples ; calculs éventuellement complexes, puisque faits par ordinateur ; personnages existants compatibles, nativement ou par conversion. Seuls comptent les jets et saisies demandés aux humains. Le code calcule la gravité, les tables apportent la variété.
 
 ## Accès en ligne à `scenarii/`
 

@@ -55,7 +55,9 @@ Ajouter une route = ajouter un `case` dans `index.php`.
 
 ## Déploiement
 
-Je déploie moi-même, par `rsync`, tout le dossier du site, y compris `scenarii/`, pourtant hors git. Exclusions nécessaires : `/sessions/` et `*-reponses.md` (fichiers écrits par le serveur).
+Je déploie moi-même, par `rsync`, tout le dossier du site, y compris `scenarii/`, pourtant hors git. Exclusions nécessaires : `/sessions/`, `*-reponses.md` (fichiers écrits par le serveur) et `/php.ini`.
+
+Hébergement : Ionos mutualisé, PHP en `cgi-fcgi` (relancé à chaque page, donc aucun cache en mémoire), MySQL sur un autre serveur (environ 0,8 ms par requête : éviter les requêtes en boucle). `php.ini`, présent seulement en prod à la racine du site, active OPcache sur disque ; le cache est dans `.opcache/`, à la racine de l’hébergement, hors du site. Si ce chemin devient invalide, PHP peut refuser de démarrer.
 
 ## Tests
 

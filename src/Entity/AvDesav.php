@@ -146,14 +146,14 @@ class AvDesav implements RulesItem
 
 	public static function processAvdesav(array $raw_avdesavs, array $attr_cost_multipliers, array $special_traits, array $attributes, array $points_count): array
 	{
-		$repo = new AvDesavRepository;
+		$avdesav_entities = (new AvDesavRepository)->getAvDesavsByIds(array_filter(array_column($raw_avdesavs, "id"))); // id 0 : entrée libre
 		$points_avdesav = 0;
 		$avdesavs = [];
 
 		foreach ($raw_avdesavs as $avdesav) {
 
 			if ($avdesav["id"]) {
-				$avdesav_entity = $repo->getAvDesav($avdesav["id"]);
+				$avdesav_entity = $avdesav_entities[$avdesav["id"]] ?? null;
 				$avdesav["description"] = $avdesav_entity->description;
 				$avdesav["nom"] = $avdesav["nom"] ?? $avdesav_entity->name;
 				$avdesav["points"] = $avdesav["points"] ?? $avdesav_entity->defaultCost;

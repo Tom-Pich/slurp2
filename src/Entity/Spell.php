@@ -61,12 +61,14 @@ class Spell extends AbstractSpell
 	{
 		$points = 0;
 		$magery = $special_traits["magerie"];
-		$repo = new SpellRepository;
+		$spells_by_college = (new SpellRepository)->getSpellsByColleges(array_column($colleges, "id"));
 
 		$all_spells = [];
 		$known_spells = array_filter($spells, fn ($x) => $x["catégorie"] === "sort");
+		$known_spells_by_id = [];
 		foreach ($known_spells as $known_spell) {
 			$points += $known_spell["points"];
+			$known_spells_by_id[$known_spell["id"]] ??= $known_spell;
 		}
 
 		$spells_score_by_id = [];
@@ -78,7 +80,7 @@ class Spell extends AbstractSpell
 
 		foreach ($colleges as $college) {
 
-			$college_spells = $repo->getSpellsByCollege($college["id"]);
+			$college_spells = $spells_by_college[$college["id"]];
 			$college_spells = array_filter($college_spells, fn ($spell) => $spell->niv_min <= $magery);
 
 			// creating pseudo spell "Improvisation" for each college
@@ -94,7 +96,7 @@ class Spell extends AbstractSpell
 
 			foreach ($college_spells as $spell_entity) {
 				$spell = [];
-				$spell_data = array_values(array_filter($known_spells, fn ($x) => $x["id"] === $spell_entity->id))[0] ?? [];
+				$spell_data = $known_spells_by_id[$spell_entity->id] ?? [];
 				$spell["id"] = $spell_entity->id;
 				$spell["label"] = $spell_entity->name . " (" . $spell_entity->readableNiv . ")";
 				$spell["points"] = $spell_data["points"] ?? 0;
@@ -161,11 +163,11 @@ class Spell extends AbstractSpell
 			}
 		}
 
-		// filtering duplicate spells based on best score
+		// filtering duplicate spells based on best score (same id and same score → same spell)
 		$all_spells_filtered = [];
 		foreach ($all_spells as $spell) {
-			if (!in_array($spell, $all_spells_filtered) && $spell["base_score"] === $spells_score_by_id[$spell["id"]]) {
-				$all_spells_filtered[] = $spell;
+			if (!isset($all_spells_filtered[$spell["id"]]) && $spell["base_score"] === $spells_score_by_id[$spell["id"]]) {
+				$all_spells_filtered[$spell["id"]] = $spell;
 			}
 		}
 

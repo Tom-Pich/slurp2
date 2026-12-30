@@ -33,14 +33,13 @@ class College
 	public static function processColleges(array $spells, array $attributes, array $modifiers, array $special_traits): array
 	{
 		$colleges = [];
-		$repo = new CollegeRepository;
+		$colleges_name = empty($spells) ? [] : (new CollegeRepository)->getCollegesName();
 		$points = 0;
 
 		foreach ($spells as $item) {
 			if ($item["catégorie"] === "collège") {
 				$id = $item["id"];
-				$college_entity = $repo->getCollege($id);
-				$item["name"] = $college_entity->name;
+				$item["name"] = $colleges_name[$id];
 				$item["niv"] = max($item["niv"], -3);
 				$item["points"] = Skill::niv2cost($item["niv"], -8, "I");
 				$item["modif"] = $item["modif"] ?? 0; 

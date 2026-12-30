@@ -1,5 +1,5 @@
 # Protection des fichiers sensibles (Syntaxe Apache 2.4)
-<FilesMatch "\.(env|json|config\.js|md|gitignore|gitattributes|lock)$">
+<FilesMatch "\.(env|ini|json|config\.js|md|gitignore|gitattributes|lock)$">
     Require all denied
 </FilesMatch>
 

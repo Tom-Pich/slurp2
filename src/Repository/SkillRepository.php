@@ -28,6 +28,27 @@ class SkillRepository extends AbstractRepository
 	}
 
 	/**
+	 * getSkillsByIds – plusieurs entrées en une seule requête
+	 *
+	 * @param  int[] $ids
+	 * @return Skill[] indexés par id (id inconnu : absent du tableau)
+	 */
+	public function getSkillsByIds(array $ids): array
+	{
+		$ids = array_values(array_unique($ids));
+		if (empty($ids)) return [];
+		$placeholders = implode(",", array_fill(0, count($ids), "?"));
+		$query = $this->db->prepare("SELECT * FROM competences WHERE id IN ($placeholders)");
+		$query->execute($ids);
+		$indexed = [];
+		foreach ($query->fetchAll(\PDO::FETCH_ASSOC) as $item) {
+			$indexed[$item["id"]] = new Skill($item);
+		}
+		$query->closeCursor();
+		return $indexed;
+	}
+
+	/**
 	 * getAllSkills
 	 *
 	 * @return array Array of all skills

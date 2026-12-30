@@ -213,12 +213,12 @@ class Skill implements RulesItem
 		$pool = []; // collecting group points
 		$attr_match = ["F" => "For", "D" => "Dex", "I" => "Int", "S" => "San", "P" => "Per", "V" => "Vol",];
 		$proc_skills = [];
-		$skill_repo = new SkillRepository;
+		$skill_entities = (new SkillRepository)->getSkillsByIds(array_column($skills, "id"));
 
 		// first loop – get skill properties and base niv
 		foreach ($skills as $skill) {
 
-			$skill_entity = $skill_repo->getSkill($skill["id"]);
+			$skill_entity = $skill_entities[$skill["id"]] ?? null;
 
 			// completing direct properties
 			$skill["label"] = $skill["label"] ?? $skill_entity->name;

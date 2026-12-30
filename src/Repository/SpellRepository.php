@@ -63,6 +63,28 @@ class SpellRepository extends AbstractRepository
 	}
 
 	/**
+	 * getSpellsByColleges – sorts de plusieurs collèges en une seule requête
+	 *
+	 * @param  int[] $ids
+	 * @return array [id collège => Spell[] triés par nom] ; un sort figure dans chacun de ses collèges
+	 */
+	function getSpellsByColleges(array $ids): array
+	{
+		$ids = array_values(array_unique($ids));
+		if (empty($ids)) return [];
+		$conditions = implode(" OR ", array_fill(0, count($ids), "json_contains(Collège, ?)"));
+		$query = $this->db->prepare("SELECT * FROM magie_sorts WHERE $conditions ORDER BY Nom");
+		$query->execute($ids);
+		$spells = array_fill_keys($ids, []);
+		foreach ($query->fetchAll(\PDO::FETCH_ASSOC) as $item) {
+			$spell = new Spell($item);
+			foreach (array_intersect($ids, $spell->colleges) as $id) $spells[$id][] = $spell;
+		}
+		$query->closeCursor();
+		return $spells;
+	}
+
+	/**
 	 * getSpellsByOrigin
 	 *
 	 * @param string origin
