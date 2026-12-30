@@ -9,6 +9,7 @@ use App\Controller\ApiController;
 use App\Controller\CharacterExportController;
 use App\Controller\CharacterImportController;
 use App\Controller\Error404Controller;
+use App\Controller\GenerateGuideController;
 use App\Controller\GenerateMagicController;
 use App\Controller\GenerateSkillsController;
 use App\Controller\GenerateTraitsController;
@@ -416,7 +417,7 @@ elseif ($path_segments[1] === "submit") {
 	}
 }
 
-// generate lists markdown
+// generate markdown files
 elseif ($path_segments[1] === "generate-md") {
 	Firewall::filter(3);
 	$type = $path_segments[2] ?? null;
@@ -424,6 +425,7 @@ elseif ($path_segments[1] === "generate-md") {
 		"magie" => new GenerateMagicController,
 		"avdesav" => new GenerateTraitsController,
 		"competences" => new GenerateSkillsController,
+		"guide-scenario" => new GenerateGuideController,
 		default => Firewall::redirect_to_404(),
 	};
 	$controller->generate();

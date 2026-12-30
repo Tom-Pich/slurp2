@@ -11,7 +11,7 @@ Objectif : des prompts **prêts à coller**, fidèles au scénario, qui produise
 
 1. Lire le `0-contexte.md` du scénario, puis les passages du scénario qui décrivent l’image demandée (texte à lire, fiche PNJ, annexe géographie). Pas besoin de relire tout le scénario à chaque image.
 2. Lire `assets/prompts-images.md` dans le dossier du scénario, s’il existe : style déjà validé, images déjà faites. Le sous-dossier `assets/` contient aussi les illustrations et plans générés.
-3. **Palette et ambiance du scénario** : si `assets/prompts-images.md` n’a pas de section « **Palette et ambiance** », en proposer une (style : socle par défaut du § 4 ou écart au socle, palette de 3-4 couleurs, ambiance en quelques mots, clichés à exclure), tirée du ton et du cadre (et des images déjà présentes dans `assets/`, s’il y en a) ; l’écrire au début du fichier, juste après le titre principal, avec la mention « (à valider) » jusqu’à l’accord du MJ.
+3. **Palette et ambiance du scénario** : si `assets/prompts-images.md` n’a pas de section « **Palette et ambiance** », en proposer une (style : socle par défaut du § 4 ou écart au socle, palette de 3-4 couleurs, ambiance en quelques mots, clichés à exclure), tirée du ton et du cadre (et des images déjà présentes dans `assets/`, s’il y en a) ; l’écrire au début du fichier, juste après le titre principal, avec la mention « (à valider) » jusqu’à l’accord du MJ. **La présenter aussi dans la réponse**, avant le premier prompt : style et palette proposés, une ou deux variantes en une ligne chacune, et le rappel que la première image validée fixera le style de toute la série. Donner quand même le prompt, écrit avec la proposition principale.
 4. **Créer `assets/prompts-images.md` s’il n’existe pas** (modèle au § 8), dès le premier prompt demandé et **quel que soit le contexte de l’appel** : demande directe du MJ, ou depuis un autre skill (`creation-pj`…). Ne pas attendre de validation ni demander l’accord du MJ pour le créer. Il contient alors la palette et le style ; les prompts n’y entrent qu’une fois leur image validée (§ 8).
 5. **Changement de palette ou de style** : mettre à jour les sections « Palette et ambiance » et « Style » de `assets/prompts-images.md`, puis demander au MJ si les images déjà validées sont à refaire ; ne plus les joindre comme référence de style.
 
@@ -24,9 +24,10 @@ Objectif : des prompts **prêts à coller**, fidèles au scénario, qui produise
   - lieu → une vue d’ambiance validée ; portrait → un portrait validé (à défaut, une vue d’ambiance) ;
   - plan → pas de référence de style, sauf le plan de l’étage inférieur ;
   - jamais une image d’un autre style (plan noir et blanc ↔ illustration couleur) comme référence de style.
-- **Cohérence géographique** : si le lieu est déjà visible sur une image validée (vue d’ensemble, autre angle), la joindre **dès le premier prompt** comme référence de disposition (« match the layout of the second reference image ») et décrire le lieu en accord avec elle (côte, plage, digue, position des bâtiments).
+- **Plusieurs images jointes** : l’ordre d’envoi n’est pas maîtrisé (tri alphabétique). Désigner chaque image par son contenu (« the innkeeper portrait », « the aerial view of the village »), jamais par son rang.
+- **Cohérence géographique** : si le lieu est déjà visible sur une image validée (vue d’ensemble, autre angle), la joindre **dès le premier prompt** comme référence de disposition (« match the layout of the aerial view of the village ») et décrire le lieu en accord avec elle (côte, plage, digue, position des bâtiments).
 - **Texte dans l’image** : Nano Banana gère à peu près un texte court (enseigne, panneau), avec des coquilles possibles. Le tenter ; repli : « Make the sign blank, no text ». Une coquille discrète peut être acceptée.
-- **Retouche itérative** : pour corriger une image, proposer une instruction courte (« Make the sky darker, remove the car ») plutôt qu’un nouveau prompt complet. Une seule modification par retouche. « Keep everything else exactly the same » convient à un petit ajout, mais bloque une modification d’envergure : pour redessiner une zone, nommer ce qui doit rester intact et laisser le reste libre. Pour aligner une image sur la disposition d’une autre, joindre celle-ci comme référence (« match the layout of the second reference image »).
+- **Retouche itérative** : pour corriger une image, proposer une instruction courte (« Make the sky darker, remove the car ») plutôt qu’un nouveau prompt complet. Une seule modification par retouche. « Keep everything else exactly the same » convient à un petit ajout, mais bloque une modification d’envergure : pour redessiner une zone, nommer ce qui doit rester intact et laisser le reste libre. Pour aligner une image sur la disposition d’une autre, joindre celle-ci comme référence (« match the layout of the aerial view of the village »).
 
 ## 3. Structure d’un prompt
 
@@ -106,6 +107,8 @@ Le MJ donne le chemin du fichier (dans `assets/`) : tu la lis, puis tu la compar
 - aux **images déjà validées** : géographie, architecture, style.
 
 Tu confirmes ou nuances les défauts relevés par le MJ, tu signales ceux qu’il n’a pas vus (brièvement s’ils sont mineurs), puis tu proposes une retouche ciblée (§ 2) ou, si les défauts sont nombreux, une régénération.
+
+Pour zoomer ou recadrer une image : ImageMagick (`convert`), ou `/usr/bin/python3` si Pillow est nécessaire (le `python3` par défaut peut être celui d’un environnement virtuel sans Pillow).
 
 **Double validation** : quand le MJ dit que l’image lui convient, faire **de soi-même** cette analyse, sans attendre qu’il la demande, et donner un avis franc (validée, ou défaut à corriger avant). Si rien ne s’y oppose, inscrire aussitôt le prompt dans `prompts-images.md` (§ 8), avec les détails devenus canon, et le dire au MJ. Si un défaut contredit le scénario ou révèle un secret, le signaler et attendre sa décision avant d’inscrire quoi que ce soit.
 

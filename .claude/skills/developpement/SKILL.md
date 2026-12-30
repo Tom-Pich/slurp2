@@ -18,7 +18,7 @@ Règles propres à ce mode, en plus de `scenarii/AGENTS.md` :
 ## 1. Démarrage
 
 1. Démarrage commun (`scenarii/AGENTS.md`) : `0-contexte.md` et toutes ses ressources ; puis `brainstorming.md` s’il existe.
-2. Dans `ressources-ia/guide-ecriture-scenario.md` : les parties « Scénario » et « Annexes » (l. ~746-1040), et les sections propres au genre s’il y en a (ex. : « Scénario d’enquête policière »). Le guide est une **check-list**, pas un rail.
+2. Dans `ressources-ia/guide-ecriture-scenario.md` : les parties « Scénario » et « Annexes » (l. ~746-1044), et les sections propres au genre s’il y en a (ex. : « Scénario d’enquête policière »). Le guide est une **check-list**, pas un rail.
 3. Les **PJ** (fichiers de contexte, `brainstorming.md`, ou section « Les personnages » du scénario) : objectifs, passé, attaches, relations avec des PNJ, et **ressources** (compétences, pouvoirs, matériel, contacts) : ce qui peut les impliquer, et ce qui peut court-circuiter le scénario.
 4. Le point de départ :
    - **Après un brainstorming** : `brainstorming.md` contient but, synopsis, décidé, questions en suspens. Le **but** et la **scène finale** servent de cap pendant tout le développement ; s’ils manquent, le signaler. Trier les questions en suspens : **bloquantes** pour les fondations (à trancher d’abord, en série numérotée, chacune avec une proposition par défaut) ou **tranchables en cours de rédaction** (proposition [à valider] dans le texte).
@@ -92,8 +92,12 @@ Ce qui se passe si les PJ ne font rien. Tous les scénarios n’en appellent pas
 - Une ligne par événement : le **quand** (horaires indicatifs) et le **si** (conditionnels). Le détail (dialogues, réactions, indices) reste dans la scène ; rien de ce que dit déjà Contexte & causes. Densité appréciée : chaque événement relié à un PNJ ou à une information.
 - Forme HTML selon la densité : un `<h5>` par jour s’il s’y passe plusieurs choses ; sinon une seule liste, un item par jour (jour en gras en tête). Jamais une série de listes à un seul élément.
 
-### Annexes PNJ et géographie
+### Annexes
 
+- **Structure souple** : une entrée par sujet que le MJ voudra retrouver en séance : PNJ, lieu, chronologie, mais aussi événement passé, organisation, famille, coutume… Le gabarit n’impose aucun découpage.
+- **Équilibre entre nombre d’entrées et lisibilité** : un sujet étoffé, ou dispersé entre plusieurs endroits, reçoit sa propre entrée ; les sujets courts de même nature se regroupent (« Autres PNJ »). Ni fourre-tout, ni série d’entrées de trois lignes.
+- **Un seul endroit par information**, avec des renvois ailleurs.
+- **Ordre** : le temps (chronologies), les PNJ, les lieux, puis le reste.
 - **Scène ou annexe ?** Se demander : est-ce **toujours vrai**, à n’importe quel moment du scénario ?
   - **Oui → annexe** : accès à un lieu, disposition des pièces, mobilier et contenu ordinaire ; domicile, habitudes et savoir d’un PNJ.
   - **Non → scène** : événement, présence d’un PNJ, objet ou trace laissés par l’intrigue, indice, ambiance à lire.

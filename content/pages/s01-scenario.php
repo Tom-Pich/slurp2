@@ -1379,15 +1379,17 @@
 <article>
 	<h2 style="background-color: var(--clr-t-500)">Annexes</h2>
 
-	<p>Dans cette section, vous noterez toutes les informations « statiques », c’est-à-dire celles dont vous pourrez avoir besoin à différents moment du scénario.</p>
+	<p>Dans cette section, vous noterez toutes les informations « statiques », c’est-à-dire celles dont vous pourrez avoir besoin à différents moments du scénario.</p>
 
 	<!-- Généralités -->
 	<details>
 		<summary>
 			<h3>Généralités</h3>
 		</summary>
-		<p>Cette section décrit tous les PNJ et créatures rencontrées, les lieux visités, etc. et, si besoin, une chronologie du scénario.</p>
-		<p>Cela permet de clarifier l'élaboration du scénario, de faciliter la recherche d’informations au cours du jeu et le recyclage de ces éléments dans d’autres scénarios. N’hésitez pas à piocher dans les aides de jeu professionnelles ou dans d’autres scénario.</p>
+		<p>Les PNJ (et créatures), les lieux et, si besoin, la chronologie forment l’essentiel des annexes, mais elles ne s’y limitent pas. Un objet, un événement passé, une organisation, une famille, une coutume ou tout autre élément de background peut aussi y avoir son entrée.</p>
+		<p>Pour savoir si une information va dans une scène ou dans les annexes, demandez-vous si elle reste vraie à n’importe quel moment du scénario. Si c’est le cas (les propriétés d’un artefact, la hiérarchie d’une guilde, les règles d’une malédiction), elle a sa place en annexe. Si elle dépend du moment (la présence d’un PNJ, un événement, une trace laissée par l’intrigue, un indice), elle reste dans la scène.</p>
+		<p>Ce n’est pas une règle absolue : deux lignes sur un lieu visité une seule fois peuvent très bien rester dans la scène. Quoi qu’il en soit, notez chaque information à un seul endroit et renvoyez-y ailleurs.</p>
+		<p>Ces annexes permettent de clarifier l'élaboration du scénario, de faciliter la recherche d’informations au cours du jeu et le recyclage de ces éléments dans d’autres scénarios. N’hésitez pas à piocher dans les aides de jeu professionnelles ou dans d’autres scénarios.</p>
 	</details>
 
 	<!-- PNJ -->
@@ -1397,7 +1399,7 @@
 		</summary>
 		<p>Pour chaque PNJ ou monstre, noter son nom, sa description et un court résumé de sa fonction, ses objectifs et sa personnalité et éventuellement des objets ou informations importants qu’il détient.</p>
 		<p>La description minimale pour un PNJ secondaire est sa stature (petit ou grand, maigre ou gros, etc), son équipement (même si cela se résume à quelques haillons) ainsi que l’impression générale qu’il dégage (un air de fouine, calme ou agité, etc).</p>
-		<p>Il peut être utile de préparer quelques PNJ « génériques » (aubergiste, marchand, etc) ainsi qu’une liste de nom, et d’adresse, au cas où.</p>
+		<p>Il peut être utile de préparer quelques PNJ « génériques » (aubergiste, marchand, etc) ainsi qu’une liste de noms et d’adresses, au cas où.</p>
 	</details>
 
 	<!-- Lieu -->

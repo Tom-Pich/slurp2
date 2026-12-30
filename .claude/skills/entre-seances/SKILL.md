@@ -1,11 +1,11 @@
 ---
 name: entre-seances
-description: Travail sur un scénario de JdR (scenarii/) déjà en partie joué, entre deux séances — bilan de la séance jouée, intégration de seance.md, justification des faits improvisés, ajustement de la suite selon ce que les PJ ont fait, su ou manqué, mise à jour de l’état d’avancement, clôture d’un épisode de campagne. À utiliser quand le MJ veut faire le point après une séance, ajuster ou compléter un scénario en cours de jeu, préparer la séance suivante, ou clore un épisode de campagne.
+description: Travail sur un scénario de JdR (scenarii/) déjà en partie joué, entre deux séances — bilan de la séance jouée, intégration de seance.md, justification des faits improvisés, ajustement de la suite selon ce que les PJ ont fait, su ou manqué, mise à jour de l’état d’avancement, intégration de nouvelles idées du MJ, ajout de précisions, réorganisation de 2-scenario.html, clôture d’un épisode de campagne. À utiliser quand le MJ veut faire le point après une séance, ajuster, compléter ou réorganiser un scénario en cours de jeu, préparer la séance suivante, ou clore un épisode de campagne.
 ---
 
 # Entre deux séances
 
-Objectif : remettre le scénario **d’accord avec ce qui a été joué**, et préparer la suite. Le scénario est déjà écrit et validé : on ajuste, on ne reconstruit pas. S’il faut écrire un acte entier ou revoir la structure, le dire et passer au skill `developpement`.
+Objectif : remettre le scénario **d’accord avec ce qui a été joué**, l’enrichir ou le réorganiser à la demande du MJ, et préparer la suite. Le scénario est déjà écrit et validé : on ajuste, on ne reconstruit pas. S’il faut écrire un acte entier ou revoir la structure narrative (enchaînement des actes, intrigue, causes), le dire et passer au skill `developpement`.
 
 ## 1. Démarrage
 
@@ -18,6 +18,8 @@ Objectif : remettre le scénario **d’accord avec ce qui a été joué**, et pr
    - manques du scénario révélés par le jeu.
 
 Le MJ choisit par où commencer ; un point à la fois.
+
+**Bilan déjà fait** (pas de `seance.md`, dernière séance déjà résumée) : pas de relevé ; partir de ce que demande le MJ (§ 3, cas 5 à 7). Pas de suggestion spontanée (idée, ajout, réorganisation) : seulement s’il en demande. Signaler uniquement une contradiction entre sa demande et ce qui est établi.
 
 ## 2. Principes
 
@@ -33,6 +35,12 @@ Le MJ choisit par où commencer ; un point à la fois.
 2. **Combler un manque** (légende, histoire d’un lieu, passé d’un PNJ) : relever d’abord tout ce que le scénario en dit déjà, puis proposer le texte dans la conversation. L’écrire une fois validé, en général en annexe, avec un renvoi depuis les scènes concernées.
 3. **Faire évoluer la suite** : effets des actions des PJ sur les PNJ (ce qu’ils savent, craignent, décident) et sur la chronologie à venir.
 4. **Préparer la séance suivante** : rédiger la section « Séance N+1 » (§ 5). Sur demande seulement, une préparation plus détaillée dans la conversation (scènes probables, PNJ à avoir en tête).
+5. **Intégrer de nouvelles idées du MJ, ou anticiper une intention des joueurs** apprise hors séance (convoquer un PNJ, le pousser à porter plainte…) : réfléchir aux détails utiles (réactions des PNJ, faisabilité, conséquences). Pour chaque point, vérifier la compatibilité avec ce qui a été joué et avec le scénario, signaler les conséquences sur les scènes à venir, proposer, puis écrire après validation.
+6. **Préciser, développer des points de détail** : même méthode que le cas 2, sans toucher à la structure narrative ni ouvrir de nouvelle piste.
+7. **Réorganiser `2-scenario.html`** (annexes restructurées, passages déplacés de scène en annexe, regroupements, titres) : la manière de présenter les éléments change, ni le contenu ni la structure narrative. Cas typique : le découpage « Chronologie – PNJ – Lieux » ne suffit plus, et un PNJ ou un lieu qui a grossi, ou dont la matière est dispersée (description d’un côté, histoire de l’autre), reçoit sa propre entrée d’annexe, qui regroupe tout.
+   - Sur la base de la demande du MJ, présenter le plan (« tel passage → tel endroit ») et le faire valider avant d’écrire ; critère scène ou annexe : skill `developpement`, § 3, « Annexes ».
+   - Déplacer le texte tel quel, avec sa couleur : un passage déplacé n’est pas un ajout, il ne passe pas en rouge. Seuls les renvois et raccords s’adaptent. Doublon ou contradiction révélés par le déplacement : le signaler, ne pas trancher.
+   - Ensuite, vérifier que rien n’est perdu (comparer le texte avant et après), que les balises sont équilibrées et que les renvois tombent juste, y compris ceux de `0-contexte.md`.
 
 ## 4. Intégration de `seance.md`
 
@@ -40,7 +48,7 @@ Reporter les éléments à conserver, et **signaler au MJ ceux que tu choisis de
 
 - **Détails secondaires d’une scène** (contenu d’une voiture, de papiers…) : dans un `<details>` à part, au format du skill `developpement` (§ 3, « Acte et scène »).
 - **Éléments de background** : dans une section des annexes.
-- **PNJ et lieux** : ce qui est toujours vrai, ou peut resservir dans plusieurs scènes, va dans leur fiche en annexe, pas dans la scène où c’est apparu (critère : skill `developpement`, § 3, « Annexes PNJ et géographie »).
+- **PNJ et lieux** : ce qui est toujours vrai, ou peut resservir dans plusieurs scènes, va dans leur fiche en annexe, pas dans la scène où c’est apparu (critère : skill `developpement`, § 3, « Annexes »).
 - **Ce qui touche aux PJ** (vie privée, entourage, relations, fils personnels) : pas dans le scénario, ni dans les fiches des PJ (générées par le site, remplacées à chaque export), mais dans la section « PJ : fils personnels » de `0-contexte.md`, à créer si besoin. Quand elle s’allonge, proposer de la reverser dans les résumés (§ 6, point 5).
 - **Déroulement de la séance** : dans le bilan (§ 5).
 
@@ -82,4 +90,4 @@ Quand l’épisode est terminé, rappeler au MJ ce qui n’est pas encore fait, 
 
 ## 7. Fin de session
 
-Bilan à jour, section « Séance N+1 » rédigée, renvois entre scènes et annexes vérifiés, [À valider] restants et passages en rouge rappelés au MJ.
+Bilan à jour, section « Séance N+1 » rédigée (ou mise à jour, si le travail de la session change les points d’attention), renvois entre scènes et annexes vérifiés, [À valider] restants et passages en rouge rappelés au MJ.

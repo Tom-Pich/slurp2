@@ -1,4 +1,4 @@
-Version du fichier : 2026-12-21
+Version du 30/12/2026
 
 ## Incubez sans succomber
 
@@ -8,10 +8,10 @@ Avant de noter quoi que ce soit pour votre scénario, commencez par les étapes 
 
 #### Style du scénario
 
--   **Action :** combats et poursuites.
--   **Aventure :** explorations et organisation de ces explorations.
--   **Mystère :** enquête, découvertes. Aspect organisationnel également important.
--   **Théâtre :** dialogues et gestion de personnes et de biens.
+- **Action :** combats et poursuites.
+- **Aventure :** explorations et organisation de ces explorations.
+- **Mystère :** enquête, découvertes. Aspect organisationnel également important.
+- **Théâtre :** dialogues et gestion de personnes et de biens.
 
 #### Durée
 
@@ -33,12 +33,12 @@ Objectifs de la mission : entrer dans l’endroit dangereux et récupérer l’o
 
 **Variations**
 
--   Le but n’est pas de récupérer quelque chose, mais de détruire quelque chose ou empêcher un événement (détruire le générateur d’écran de force, assassiner le roi maléfique, empêcher le sort d’être lancé, ruiner le plan d’invasion, fermer le seuil).
--   L’objectif a changé de place.
--   Le but est une information qui doit être diffusée ou transmise de l’endroit dès qu’elle est trouvée.
--   La mission doit être exécutée secrètement.
--   Les PJ ne savent pas que l’endroit est dangereux.
--   Les PJ doivent remplacer le _Machin_ par un autre _Machin_.
+- Le but n’est pas de récupérer quelque chose, mais de détruire quelque chose ou empêcher un événement (détruire le générateur d’écran de force, assassiner le roi maléfique, empêcher le sort d’être lancé, ruiner le plan d’invasion, fermer le seuil).
+- L’objectif a changé de place.
+- Le but est une information qui doit être diffusée ou transmise de l’endroit dès qu’elle est trouvée.
+- La mission doit être exécutée secrètement.
+- Les PJ ne savent pas que l’endroit est dangereux.
+- Les PJ doivent remplacer le _Machin_ par un autre _Machin_.
 
 ##### Fugitif
 
@@ -46,10 +46,10 @@ Quelqu’un est parti volontairement. Il est dangereux et échappé d’un lieu 
 
 **Variations**
 
--   Le fugitif est en fait une personne manquante (voir _Porté disparu_) qui ne voulait pas s’échapper.
--   Le fugitif a des raisons de partir qui le rendent sympathique aux yeux des PJ.
--   Le fugitif est précieux et s’est échappé d’un endroit sûr, confortable et surveillé.
--   Le fugitif ne s’est pas échappé ni perdu, les PJ ont juste été engagés (peut-être sous de faux prétextes) pour le retrouver.
+- Le fugitif est en fait une personne manquante (voir _Porté disparu_) qui ne voulait pas s’échapper.
+- Le fugitif a des raisons de partir qui le rendent sympathique aux yeux des PJ.
+- Le fugitif est précieux et s’est échappé d’un endroit sûr, confortable et surveillé.
+- Le fugitif ne s’est pas échappé ni perdu, les PJ ont juste été engagés (peut-être sous de faux prétextes) pour le retrouver.
 
 ##### Porté disparu
 
@@ -57,11 +57,11 @@ Quelqu’un est parti, est perdu, ou simplement n’a pas donné de nouvelles de
 
 **Variations**
 
--   La personne manquante est en fait un _Fugitif_.
--   La personne disparue a été enlevée spécialement pour attirer les PJ dans un piège.
--   La personne manquante s’est embarquée par hasard dans une aventure (comme protagoniste ou victime) que les PJ doivent subir eux aussi.
--   La « personne » disparue est une expédition entière.
--   La personne disparue n’a jamais rencontré celui qui la cherche ; le but de l’aventure est non seulement de la retrouver mais de savoir pourquoi elle ne veut pas rencontrer celui qui la cherche.
+- La personne manquante est en fait un _Fugitif_.
+- La personne disparue a été enlevée spécialement pour attirer les PJ dans un piège.
+- La personne manquante s’est embarquée par hasard dans une aventure (comme protagoniste ou victime) que les PJ doivent subir eux aussi.
+- La « personne » disparue est une expédition entière.
+- La personne disparue n’a jamais rencontré celui qui la cherche ; le but de l’aventure est non seulement de la retrouver mais de savoir pourquoi elle ne veut pas rencontrer celui qui la cherche.
 
 ##### Course au trésor
 
@@ -69,8 +69,8 @@ Dans une zone bien définie, quelque chose d’important et de valeur existe. Le
 
 **Variations**
 
--   Les PJ doivent d’abord devenir copains avec les locaux pour avoir une chance d’obtenir ce qu’ils veulent.
--   L’objet de valeur était en route quelque part lorsque son escorte a été détruite ou a disparu.
+- Les PJ doivent d’abord devenir copains avec les locaux pour avoir une chance d’obtenir ce qu’ils veulent.
+- L’objet de valeur était en route quelque part lorsque son escorte a été détruite ou a disparu.
 
 ##### La quête
 
@@ -78,24 +78,24 @@ Quelqu’un a besoin d’un _Machin_ (pour accomplir une prophétie, prévenir u
 
 **Variations**
 
--   Le _Machin_ est incomplet lorsqu’il est trouvé (l’une des intrigues les plus irritantes et les moins drôles de tout l’univers).
--   Quelqu’un possède le _Machin_ (ou l’a volé récemment, parfois pour une raison ou une cause légitime).
--   Le _Machin_ est une information, ou une idée, ou une substance, pas un objet spécifique.
--   Les PJ doivent infiltrer un groupe ou une société, et s’emparer du _Machin_ discrètement.
+- Le _Machin_ est incomplet lorsqu’il est trouvé (l’une des intrigues les plus irritantes et les moins drôles de tout l’univers).
+- Quelqu’un possède le _Machin_ (ou l’a volé récemment, parfois pour une raison ou une cause légitime).
+- Le _Machin_ est une information, ou une idée, ou une substance, pas un objet spécifique.
+- Les PJ doivent infiltrer un groupe ou une société, et s’emparer du _Machin_ discrètement.
 
 #### Enquête & mystère
 
 ##### Enquête
 
-Un crime a été commis ; les PJ doivent trouver le coupable. Ils doivent interroger les témoins (et éviter qu’ils soient tués), récolter des indices (et éviter qu’ils disparaissent). Ils doivent ensuite assembler les preuves et les remettre aux autorités, ou être eux-mêmes juges.
+Un crime a été commis ; les PJ doivent trouver le coupable. Ils doivent interroger les témoins (et éviter qu’ils soient tués), récolter des indices (et éviter qu’ils disparaissent). Ils doivent ensuite assembler les preuves et les remettre aux autorités, ou être eux-mêmes juges.  
 L’échelle de l’intrigue est très variable pour ce type d’aventure, depuis un meurtre dans une petite ville jusqu’à une affaire scandaleuse à l’échelle planétaire.
 
 **Variations**
 
--   Les PJ enquêtent pour innocenter quelqu’un accusé à tort (peut-être eux-mêmes).
--   Les PJ doivent travailler de concert avec un enquêteur spécial, ou se retrouvent avec un allié indésirable.
--   Au milieu de l’aventure, on leur retire l’enquête (souvent suite à une manœuvre d’un antagoniste).
--   La scène finale se déroule au tribunal.
+- Les PJ enquêtent pour innocenter quelqu’un accusé à tort (peut-être eux-mêmes).
+- Les PJ doivent travailler de concert avec un enquêteur spécial, ou se retrouvent avec un allié indésirable.
+- Au milieu de l’aventure, on leur retire l’enquête (souvent suite à une manœuvre d’un antagoniste).
+- La scène finale se déroule au tribunal.
 
 ##### Mystère mystérieux
 
@@ -103,9 +103,9 @@ Quelque chose de gênant ou mauvais et d’inexplicable est en train d’arriver
 
 **Variations**
 
--   Les PJ pensent qu’ils sont sur une affaire qui n’a rien à voir.
--   Les PJ sont plus ou moins inconsciemment responsables du phénomène.
--   La nature du problème (technologique, personnel, biologique, chimique, magique, politique, etc.) n’est pas du tout ce qu’elle semble être de prime abord.
+- Les PJ pensent qu’ils sont sur une affaire qui n’a rien à voir.
+- Les PJ sont plus ou moins inconsciemment responsables du phénomène.
+- La nature du problème (technologique, personnel, biologique, chimique, magique, politique, etc.) n’est pas du tout ce qu’elle semble être de prime abord.
 
 #### Intrigues liées à un endroit
 
@@ -115,10 +115,10 @@ Les PJ cherchent un refuge contre les éléments ou une autre menace et découvr
 
 **Variations**
 
--   Le refuge contient la cause de ce qui menace les PJ.
--   Le refuge contient une _Base secrète_.
--   Les PJ ne doivent pas seulement lutter pour trouver un abri, mais aussi pour survivre.
--   L’endroit est effectivement un refuge, mais les PJ ne sont pas les bienvenus et doivent gagner la sympathie des occupants pour profiter d’un lit pour la nuit.
+- Le refuge contient la cause de ce qui menace les PJ.
+- Le refuge contient une _Base secrète_.
+- Les PJ ne doivent pas seulement lutter pour trouver un abri, mais aussi pour survivre.
+- L’endroit est effectivement un refuge, mais les PJ ne sont pas les bienvenus et doivent gagner la sympathie des occupants pour profiter d’un lit pour la nuit.
 
 ##### Nettoyer le coin
 
@@ -126,8 +126,8 @@ Un endroit est habité par des trucs méchants. Les PJ doivent rendre l’endroi
 
 **Variations**
 
--   Les trucs méchants ne peuvent être battus dans un affrontement direct.
--   Les PJ doivent d’abord en apprendre plus pour résoudre le problème.
+- Les trucs méchants ne peuvent être battus dans un affrontement direct.
+- Les PJ doivent d’abord en apprendre plus pour résoudre le problème.
 
 ##### Survie
 
@@ -135,8 +135,8 @@ Les PJ sont bloqués dans un endroit étrange, doivent survivre en trouvant nour
 
 **Variations**
 
--   Accroche commune de l’intrigue _La zone_. Les PJ doivent survivre seulement pendant une courte période, jusqu’à ce que les secours arrivent, ou que le vaisseau, le bateau ou la radio soit réparé.
--   Dans les scénarios orientés « réparation », les PJ doivent parfois enquêter sur leur environnement pour rendre la réparation possible.
+- Accroche commune de l’intrigue _La zone_. Les PJ doivent survivre seulement pendant une courte période, jusqu’à ce que les secours arrivent, ou que le vaisseau, le bateau ou la radio soit réparé.
+- Dans les scénarios orientés « réparation », les PJ doivent parfois enquêter sur leur environnement pour rendre la réparation possible.
 
 ##### Récentes ruines
 
@@ -144,10 +144,10 @@ Une ville, un vaisseau, un château ou une autre construction gît en ruine. Tr�
 
 **Variations**
 
--   Ce qui a détruit la construction (monstre, radiation, fantôme, etc.) est toujours une menace : les PJ doivent survivre et/ou l’éliminer.
--   Les habitants se sont détruits eux-mêmes.
--   La ruine est une épave de bateau ou de vaisseau découverte récemment.
--   La ruine est une ville fantôme sur la route des PJ, mais la carte indique que la ville est normale.
+- Ce qui a détruit la construction (monstre, radiation, fantôme, etc.) est toujours une menace : les PJ doivent survivre et/ou l’éliminer.
+- Les habitants se sont détruits eux-mêmes.
+- La ruine est une épave de bateau ou de vaisseau découverte récemment.
+- La ruine est une ville fantôme sur la route des PJ, mais la carte indique que la ville est normale.
 
 ##### La zone
 
@@ -155,7 +155,7 @@ Les PJ doivent traverser une zone dangereuse sans être tués, volés, humiliés
 
 **Variations**
 
--   L’endroit n’est en fait pas dangereux du tout, et les « dangers » sont en fait des tentatives de communication avec les PJ.
+- L’endroit n’est en fait pas dangereux du tout, et les « dangers » sont en fait des tentatives de communication avec les PJ.
 
 ##### Safari
 
@@ -163,9 +163,9 @@ Les PJ sont en expédition de chasse, pour capturer ou tuer une créature. Les p
 
 **Variations**
 
--   La créature est immunisée contre leurs équipements ou leurs armes.
--   D’autres personnes protègent activement la créature.
--   L’antre de la créature propulse les PJ vers une autre aventure.
+- La créature est immunisée contre leurs équipements ou leurs armes.
+- D’autres personnes protègent activement la créature.
+- L’antre de la créature propulse les PJ vers une autre aventure.
 
 ##### Prison
 
@@ -173,11 +173,11 @@ Les PJ sont emprisonnés, et doivent s’échapper, malgré les gardes, les disp
 
 **Variations**
 
--   Quelque chose s’est passé à l’extérieur et la surveillance est relâchée.
--   Les PJ sont engagés pour « tester » la prison : ce ne sont pas des prisonniers normaux.
--   D’autres prisonniers décident d’avertir les gardes par dépit ou par vengeance.
--   Les PJ espionnent un autre prisonnier, mais on les prend pour de vrais prisonniers et ils sont incarcérés.
--   Les PJ doivent faire vite pour rejoindre une autre aventure à l’extérieur.
+- Quelque chose s’est passé à l’extérieur et la surveillance est relâchée.
+- Les PJ sont engagés pour « tester » la prison : ce ne sont pas des prisonniers normaux.
+- D’autres prisonniers décident d’avertir les gardes par dépit ou par vengeance.
+- Les PJ espionnent un autre prisonnier, mais on les prend pour de vrais prisonniers et ils sont incarcérés.
+- Les PJ doivent faire vite pour rejoindre une autre aventure à l’extérieur.
 
 ##### Exploration
 
@@ -185,9 +185,9 @@ Les PJ sont des explorateurs, et leur objectif est d’entrer dans un territoire
 
 **Variations**
 
--   L’endroit lui-même est la menace, et les PJ doivent remplir leur mission tout en restant en bonne santé, y compris mentale et financière.
--   L’endroit est merveilleux et très précieux, et quelqu’un essaye de faire en sorte que les PJ ne le fassent savoir à personne.
--   Une menace qui endommage les transports ou les équipements de communication des PJ transforme cette intrigue en _Survie_ (n°10).
+- L’endroit lui-même est la menace, et les PJ doivent remplir leur mission tout en restant en bonne santé, y compris mentale et financière.
+- L’endroit est merveilleux et très précieux, et quelqu’un essaye de faire en sorte que les PJ ne le fassent savoir à personne.
+- Une menace qui endommage les transports ou les équipements de communication des PJ transforme cette intrigue en _Survie_ (n°10).
 
 #### Intrigues centrées sur le Méchant
 
@@ -197,9 +197,9 @@ Les Méchants sont venus, ont fait des méchancetés puis se sont enfuis. Les PJ
 
 **Variations**
 
--   Les Méchants sont partis avec un moyen de transport ou par un chemin que les PJ connaissent mieux qu’eux.
--   Les Méchants ont quitté la route (métaphoriquement ou littéralement) pour se cacher dans un environnement souvent hostile aux PJ.
--   Si les Méchants franchissent la ligne d’arrivée (la frontière, le portail dimensionnel, etc.), on ne pourra pas les poursuivre au-delà.
+- Les Méchants sont partis avec un moyen de transport ou par un chemin que les PJ connaissent mieux qu’eux.
+- Les Méchants ont quitté la route (métaphoriquement ou littéralement) pour se cacher dans un environnement souvent hostile aux PJ.
+- Si les Méchants franchissent la ligne d’arrivée (la frontière, le portail dimensionnel, etc.), on ne pourra pas les poursuivre au-delà.
 
 ##### Chantage
 
@@ -207,10 +207,10 @@ Un Méchant a obtenu une information (illégalement, ou simplement en fouillant 
 
 **Variations**
 
--   L’intrigue implique que les PJ jouent un sale tour au Méchant, qui se retournera à son avantage.
--   En introduction de l’aventure, les PJ rendent un service au Méchant, qui l’utilise alors contre eux (très cynique !).
--   Pour réussir, les PJ doivent entrer en contact avec d’autres victimes du Méchant.
--   Les PJ ne sont pas directement victimes du chantage, mais une personne qui est importante à leurs yeux ou dont ils ont la charge l’est.
+- L’intrigue implique que les PJ jouent un sale tour au Méchant, qui se retournera à son avantage.
+- En introduction de l’aventure, les PJ rendent un service au Méchant, qui l’utilise alors contre eux (très cynique !).
+- Pour réussir, les PJ doivent entrer en contact avec d’autres victimes du Méchant.
+- Les PJ ne sont pas directement victimes du chantage, mais une personne qui est importante à leurs yeux ou dont ils ont la charge l’est.
 
 ##### Base secrète
 
@@ -218,7 +218,7 @@ Les PJ, alors qu’ils voyagent, tombent sur un nid de Méchants préparant une 
 
 **Variations**
 
--   Les PJ doivent découvrir comment utiliser les ressources locales pour se défendre ou avoir une chance face aux Méchants.
+- Les PJ doivent découvrir comment utiliser les ressources locales pour se défendre ou avoir une chance face aux Méchants.
 
 ##### Plaît-il ?
 
@@ -226,9 +226,9 @@ Les PJ s’occupent de leurs petites affaires, lorsqu’ils sont menacés ou att
 
 **Variations**
 
--   Les PJ ont quelque chose que les Méchants veulent, mais ils ne le savent pas nécessairement.
--   Les Méchants sont là pour se venger d’une précédente (més)aventure.
--   Les Méchants se sont trompés et ont pris les PJ pour quelqu’un d’autre.
+- Les PJ ont quelque chose que les Méchants veulent, mais ils ne le savent pas nécessairement.
+- Les Méchants sont là pour se venger d’une précédente (més)aventure.
+- Les Méchants se sont trompés et ont pris les PJ pour quelqu’un d’autre.
 
 ##### Mieux vaut prévenir
 
@@ -236,8 +236,8 @@ Un Méchant prépare un sale coup et les PJ en ont vent. Ils doivent d’abord e
 
 **Variations**
 
--   L’indice porté à la connaissance des PJ est en fait une fausse piste destinée à les éloigner du vrai sale coup.
--   Il y a deux trucs méchants en préparation, et pas moyen d’arrêter les deux en même temps : comment choisir ?
+- L’indice porté à la connaissance des PJ est en fait une fausse piste destinée à les éloigner du vrai sale coup.
+- Il y a deux trucs méchants en préparation, et pas moyen d’arrêter les deux en même temps : comment choisir ?
 
 ##### Fauteurs de troubles
 
@@ -245,11 +245,11 @@ Un Méchant sème l’anarchie, dérangeant le voisinage, empoisonnant les rése
 
 **Variations**
 
--   Les PJ ne doivent pas blesser le Méchant, il doit être ramené vivant et en bonne santé.
--   Le Méchant a préparé quelque chose de dangereux et de caché au cas où il serait capturé.
--   Le Méchant est un monstre ou un animal dangereux (ou une créature intelligente que tout le monde prend pour un monstre ou un animal).
--   Le Méchant est un personnage public respecté, un officier supérieur, ou quelqu’un qui abuse de son autorité, et les PJ pourraient être confrontés à l’hostilité des locaux qui ne peuvent croire que le Méchant soit méchant.
--   Les troubles sont diplomatiques ou politiques, et les PJ doivent rétablir la paix, pas faire la guerre.
+- Les PJ ne doivent pas blesser le Méchant, il doit être ramené vivant et en bonne santé.
+- Le Méchant a préparé quelque chose de dangereux et de caché au cas où il serait capturé.
+- Le Méchant est un monstre ou un animal dangereux (ou une créature intelligente que tout le monde prend pour un monstre ou un animal).
+- Le Méchant est un personnage public respecté, un officier supérieur, ou quelqu’un qui abuse de son autorité, et les PJ pourraient être confrontés à l’hostilité des locaux qui ne peuvent croire que le Méchant soit méchant.
+- Les troubles sont diplomatiques ou politiques, et les PJ doivent rétablir la paix, pas faire la guerre.
 
 #### Tactique
 
@@ -259,10 +259,10 @@ Les PJ doivent sécuriser une cible militaire pour les gentils. Les Méchants s�
 
 **Variations**
 
--   Les PJ doivent constituer et/ou entraîner une équipe pour les aider dans leur travail.
--   Les PJ ont de fausses informations et l’objectif ou son environnement immédiat ne sont pas comme ils s’y attendaient.
--   Les PJ et un groupe allié doivent unir leurs efforts (parfois en mettant leurs rivalités de côté).
--   La zone de l’objectif comporte une population innocente, des Machins fragiles, ou des trucs précieux qui ne doivent pas être pris entre deux feux.
+- Les PJ doivent constituer et/ou entraîner une équipe pour les aider dans leur travail.
+- Les PJ ont de fausses informations et l’objectif ou son environnement immédiat ne sont pas comme ils s’y attendaient.
+- Les PJ et un groupe allié doivent unir leurs efforts (parfois en mettant leurs rivalités de côté).
+- La zone de l’objectif comporte une population innocente, des Machins fragiles, ou des trucs précieux qui ne doivent pas être pris entre deux feux.
 
 ##### Vous ne passerez pas
 
@@ -270,8 +270,8 @@ On confie aux PJ la garde d’un endroit vital et stratégique face à des attaq
 
 **Variations**
 
--   Les renseignements initiaux se révèlent inexacts, mais agir selon les nouvelles informations pourrait se révéler plus dangereux encore : les PJ doivent trouver un compromis.
--   Les PJ apprennent que l’ennemi a une bonne raison de détruire ou de s’emparer de l’endroit vital, et les PJ peuvent y être sensibles.
+- Les renseignements initiaux se révèlent inexacts, mais agir selon les nouvelles informations pourrait se révéler plus dangereux encore : les PJ doivent trouver un compromis.
+- Les PJ apprennent que l’ennemi a une bonne raison de détruire ou de s’emparer de l’endroit vital, et les PJ peuvent y être sensibles.
 
 #### Porter secours
 
@@ -281,9 +281,9 @@ Une personne, une créature ou un groupe dans une situation périlleuse ne peut 
 
 **Variations**
 
--   Le danger est tel que toute tentative d’aide bloquera les sauveteurs avec les victimes, aggravant le problème.
--   Les victimes ne sont pas des gens, mais des animaux, des robots ou autre.
--   La victime ne réalise pas qu’elle a besoin d’aide ; elle pense qu’elle fait quelque chose de raisonnable et/ou sûr.
+- Le danger est tel que toute tentative d’aide bloquera les sauveteurs avec les victimes, aggravant le problème.
+- Les victimes ne sont pas des gens, mais des animaux, des robots ou autre.
+- La victime ne réalise pas qu’elle a besoin d’aide ; elle pense qu’elle fait quelque chose de raisonnable et/ou sûr.
 
 ##### Les secours arrivent
 
@@ -291,9 +291,9 @@ Les PJ doivent porter secours à un groupe assiégé, soit en brisant le siège,
 
 **Variations**
 
--   Les assiégés ne peuvent pas quitter l’endroit : il faut s’occuper de quelque chose d’immobile et vital.
--   Les PJ commencent à l’intérieur du siège, et doivent d’abord s’échapper avant de porter secours aux autres assiégés.
--   La menace n’est pas liée à des Méchants mais à une catastrophe naturelle, nucléaire, ou à une épidémie.
+- Les assiégés ne peuvent pas quitter l’endroit : il faut s’occuper de quelque chose d’immobile et vital.
+- Les PJ commencent à l’intérieur du siège, et doivent d’abord s’échapper avant de porter secours aux autres assiégés.
+- La menace n’est pas liée à des Méchants mais à une catastrophe naturelle, nucléaire, ou à une épidémie.
 
 #### Divers
 
@@ -303,10 +303,10 @@ Les PJ sont des chasseurs de trésors qui ont eu vent de l’existence de ruines
 
 **Variations**
 
--   Le trésor en lui-même est quelque chose de dangereux.
--   Le trésor n’est pas dans des ruines, mais dans un endroit sauvage ou même caché dans un endroit « civilisé ».
--   Le trésor appartient légitimement à quelqu’un d’autre.
--   Le trésor a une volonté propre.
+- Le trésor en lui-même est quelque chose de dangereux.
+- Le trésor n’est pas dans des ruines, mais dans un endroit sauvage ou même caché dans un endroit « civilisé ».
+- Le trésor appartient légitimement à quelqu’un d’autre.
+- Le trésor a une volonté propre.
 
 ##### Service d’escorte
 
@@ -314,11 +314,11 @@ Les PJ doivent escorter un Machin précieux (une personne ou un objet de valeur)
 
 **Variations**
 
--   Le Machin est source de problèmes, et essaye d’échapper aux PJ ou de les tromper.
--   La destination a été détruite ou conquise par l’ennemi, et les PJ doivent prendre à leur charge la tâche qui devait être faite par le destinataire ou l’objet/personne escorté.
--   La personne essaye de changer de camp.
--   Arriver à bon port ne termine pas le scénario ; les PJ doivent négocier un échange entre leur Machin et un autre Machin (échanger des otages contre de l’argent par exemple).
--   Les PJ doivent protéger le Machin sans que le Machin s’en aperçoive.
+- Le Machin est source de problèmes, et essaye d’échapper aux PJ ou de les tromper.
+- La destination a été détruite ou conquise par l’ennemi, et les PJ doivent prendre à leur charge la tâche qui devait être faite par le destinataire ou l’objet/personne escorté.
+- La personne essaye de changer de camp.
+- Arriver à bon port ne termine pas le scénario ; les PJ doivent négocier un échange entre leur Machin et un autre Machin (échanger des otages contre de l’argent par exemple).
+- Les PJ doivent protéger le Machin sans que le Machin s’en aperçoive.
 
 ##### Bonne gestion
 
@@ -326,8 +326,8 @@ Les PJ sont responsables d’une organisation importante (compagnie de commerce,
 
 **Variations**
 
--   Les PJ sont mis en place parce que quelque chose d’important est sur le point d’arriver et l’ancien boss se prépare une porte de sortie.
--   Les PJ ne sont pas appréciés en raison de la manière dont ils sont arrivés au pouvoir et/ou parce que l’ancien patron était apprécié.
+- Les PJ sont mis en place parce que quelque chose d’important est sur le point d’arriver et l’ancien boss se prépare une porte de sortie.
+- Les PJ ne sont pas appréciés en raison de la manière dont ils sont arrivés au pouvoir et/ou parce que l’ancien patron était apprécié.
 
 ##### Diplomatie
 
@@ -335,7 +335,7 @@ Les PJ font partie d’une mission diplomatique qui cherche à nouer des relatio
 
 **Variations**
 
--   Les PJ ont été choisis par quelqu’un qui savait qu’ils n’étaient pas préparés : un PNJ qui essaie de saboter la mission (trouver le Méchant peut être nécessaire pour éviter un désastre).
+- Les PJ ont été choisis par quelqu’un qui savait qu’ils n’étaient pas préparés : un PNJ qui essaie de saboter la mission (trouver le Méchant peut être nécessaire pour éviter un désastre).
 
 ##### Amnésie
 
@@ -343,7 +343,7 @@ Les PJ se réveillent sans souvenirs récents, et se retrouvent au cœur d’un 
 
 **Variations**
 
--   Les PJ se sont rendus amnésiques volontairement, et en enquêtant, défont leur propre travail.
+- Les PJ se sont rendus amnésiques volontairement, et en enquêtant, défont leur propre travail.
 
 ##### Concours
 
@@ -351,11 +351,11 @@ Les PJ participent à une course, un concours, un tournoi, une chasse ou un autr
 
 **Variations**
 
--   Les autres participants sont malhonnêtes et les PJ doivent les empêcher de gagner en trichant.
--   Les PJ ont un autre objectif que la victoire, comme protéger un autre concurrent, ou l’espionner, ou juste accéder à un endroit où passe la course.
--   Les PJ n’ont pas à gagner eux-mêmes ; ils doivent juste empêcher le Méchant de gagner.
--   L’événement est un test délibéré des aptitudes des PJ (pour les faire entrer dans une organisation par exemple).
--   L’événement devient plus mortel que ce qu’il était supposé être.
+- Les autres participants sont malhonnêtes et les PJ doivent les empêcher de gagner en trichant.
+- Les PJ ont un autre objectif que la victoire, comme protéger un autre concurrent, ou l’espionner, ou juste accéder à un endroit où passe la course.
+- Les PJ n’ont pas à gagner eux-mêmes ; ils doivent juste empêcher le Méchant de gagner.
+- L’événement est un test délibéré des aptitudes des PJ (pour les faire entrer dans une organisation par exemple).
+- L’événement devient plus mortel que ce qu’il était supposé être.
 
 ##### Détournement
 
@@ -363,9 +363,9 @@ Les PJ sont à bord d’un moyen de transport plein de monde (paquebot, vaisseau
 
 **Variations**
 
--   Les « pirates » sont des agents du gouvernement faisant partie d’une intrigue complexe forçant les PJ à choisir leur camp.
--   Un autre danger se présente, les pirates ne le réalisent pas et toute tentative de les convaincre est prise pour un mensonge.
--   Les autres passagers n’aident pas les PJ ou leur sont même hostiles, car ils pensent que toute action ne fera qu’empirer les choses.
+- Les « pirates » sont des agents du gouvernement faisant partie d’une intrigue complexe forçant les PJ à choisir leur camp.
+- Un autre danger se présente, les pirates ne le réalisent pas et toute tentative de les convaincre est prise pour un mensonge.
+- Les autres passagers n’aident pas les PJ ou leur sont même hostiles, car ils pensent que toute action ne fera qu’empirer les choses.
 
 ##### Surveillance
 
@@ -373,7 +373,7 @@ Les PJ font de la surveillance : espionner une personne, rassembler de l’infor
 
 **Variations**
 
--   La cible a des problèmes et les PJ doivent décider s’ils lui portent secours ou pas.
+- La cible a des problèmes et les PJ doivent décider s’ils lui portent secours ou pas.
 
 ##### Pas chez nous
 
@@ -381,9 +381,9 @@ Les PJ s’occupent de leurs petites affaires quand ils se retrouvent téléport
 
 **Variations**
 
--   Ils ont été amenés ici dans le but d’aider quelqu’un.
--   Ils ont été amenés ici par accident ou par un effet secondaire de quelque chose d’étrange et secret.
--   Des ennemis des PJ ont également été téléportés au même endroit (avec eux ou séparément). Ils ont donc un nouveau champ de bataille parmi de nouveaux innocents qui ne savent pas qui sont les Gentils et les Méchants.
+- Ils ont été amenés ici dans le but d’aider quelqu’un.
+- Ils ont été amenés ici par accident ou par un effet secondaire de quelque chose d’étrange et secret.
+- Des ennemis des PJ ont également été téléportés au même endroit (avec eux ou séparément). Ils ont donc un nouveau champ de bataille parmi de nouveaux innocents qui ne savent pas qui sont les Gentils et les Méchants.
 
 ##### Portail (la boîte de Pandore)
 
@@ -391,20 +391,20 @@ Quelqu’un a joué avec un _Machin Auquel Il Ne Fallait Pas Toucher_, ou ouvert
 
 **Variations**
 
--   Il faut que les PJ rassemblent les problèmes échappés et les renvoient à leur origine avant la fin de l’aventure.
--   Les PJ sont attirés par la Source et doivent résoudre des problèmes de l’autre côté avant de retourner dans leur dimension.
--   Un livre secret, un code, ou un autre truc rare est nécessaire pour colmater la brèche (peut-être simplement celui qui l’a ouverte).
--   Intrigue voisine : le voyage dans le passé qui a modifié le présent.
+- Il faut que les PJ rassemblent les problèmes échappés et les renvoient à leur origine avant la fin de l’aventure.
+- Les PJ sont attirés par la Source et doivent résoudre des problèmes de l’autre côté avant de retourner dans leur dimension.
+- Un livre secret, un code, ou un autre truc rare est nécessaire pour colmater la brèche (peut-être simplement celui qui l’a ouverte).
+- Intrigue voisine : le voyage dans le passé qui a modifié le présent.
 
 ##### De l’autre côté de la barrière
 
-Toutes les intrigues peuvent être transformées en mettant les PJ à l’extérieur : soit ils accompagnent des PNJ au milieu de l’intrigue (sans y être entraînés, ils doivent juste les défendre), soit ils se trouvent mêlés à une intrigue impliquant des PNJ et doivent choisir leur camp ou résister.
+Toutes les intrigues peuvent être transformées en mettant les PJ à l’extérieur : soit ils accompagnent des PNJ au milieu de l’intrigue (sans y être entraînés, ils doivent juste les défendre), soit ils se trouvent mêlés à une intrigue impliquant des PNJ et doivent choisir leur camp ou résister.  
 Par exemple, avec _Un port dans la tempête_, les PJ pourraient être dans le refuge lorsqu’un autre groupe arrive ; dans la variante où _les PJ ne sont pas les bienvenus_, les PJ pourraient être la voix de la raison pour faire taire une ferveur religieuse, des préjugés raciaux, ou toute autre source de conflit.
 
 **Variations**
 
--   Les PJ se trouvent dans le rôle des PNJ (les Méchants, les fugitifs, etc.) : au lieu de pourchasser, ils sont les pourchassés ; au lieu d’éliminer, ils doivent ne pas être éliminés.
--   Ne pas toucher à l’intrigue de base, mais inverser les variations.
+- Les PJ se trouvent dans le rôle des PNJ (les Méchants, les fugitifs, etc.) : au lieu de pourchasser, ils sont les pourchassés ; au lieu d’éliminer, ils doivent ne pas être éliminés.
+- Ne pas toucher à l’intrigue de base, mais inverser les variations.
 
 #### Mélanges d’intrigues
 
@@ -424,20 +424,20 @@ On peut également enchevêtrer deux intrigues séparées. Il est aisé par exem
 
 #### Variantes universelles
 
--   Les PJ doivent collaborer avec un PNJ ou une organisation qu’ils préfèrent éviter en temps normal.
--   Les _Victimes_ sont en fait les _Méchants_ et inversement.
--   Les PJ rencontrent des PNJ qui acceptent de les aider à condition qu’eux-mêmes les aident pour leur propre cause.
--   Le _Méchant_ est quelqu’un que les PJ connaissent personnellement, voire respectent ou aiment (ou quelqu’un qu’ils rencontrent en cours de route et trouvent sympathique).
--   Les PJ doivent réussir sans violence, ou avec une discrétion particulière.
--   Les PJ doivent réussir sans utiliser les pouvoirs, équipements ou autres ressources auxquels ils ont habituellement accès.
--   Un autre groupe comparable aux PJ a déjà raté la mission et leurs fournissent des indices pour faire mieux.
--   Il y a des innocents aux alentours que les PJ doivent protéger tout en progressant.
--   Les PJ doivent se faire passer pour d’autres, ou bien faire semblant d’avoir des allégeances, des valeurs ou des goûts différents.
--   Les PJ ne peuvent pas tout faire et doivent choisir : quel Mal arrêter ? Quels innocents secourir ? Quelle valeur ou idéal promouvoir ?
--   Les PJ doivent faire un sacrifice personnel ou d’autres souffriront.
--   Les PJ ne doivent pas résoudre le problème, mais aider avec le problème en toile de fond : faire passer une cargaison de vivres, faire sortir un patient qui a besoin d’aide médicale, etc.
--   Un des PJ est est la raison pour laquelle les PJ sont embarqués dans l’aventure.
--   Un autre groupe comparable aux PJ est en compétition avec eux sur la même aventure, peut-être avec des objectifs très différents.
+- Les PJ doivent collaborer avec un PNJ ou une organisation qu’ils préfèrent éviter en temps normal.
+- Les _Victimes_ sont en fait les _Méchants_ et inversement.
+- Les PJ rencontrent des PNJ qui acceptent de les aider à condition qu’eux-mêmes les aident pour leur propre cause.
+- Le _Méchant_ est quelqu’un que les PJ connaissent personnellement, voire respectent ou aiment (ou quelqu’un qu’ils rencontrent en cours de route et trouvent sympathique).
+- Les PJ doivent réussir sans violence, ou avec une discrétion particulière.
+- Les PJ doivent réussir sans utiliser les pouvoirs, équipements ou autres ressources auxquels ils ont habituellement accès.
+- Un autre groupe comparable aux PJ a déjà raté la mission et leurs fournissent des indices pour faire mieux.
+- Il y a des innocents aux alentours que les PJ doivent protéger tout en progressant.
+- Les PJ doivent se faire passer pour d’autres, ou bien faire semblant d’avoir des allégeances, des valeurs ou des goûts différents.
+- Les PJ ne peuvent pas tout faire et doivent choisir : quel Mal arrêter ? Quels innocents secourir ? Quelle valeur ou idéal promouvoir ?
+- Les PJ doivent faire un sacrifice personnel ou d’autres souffriront.
+- Les PJ ne doivent pas résoudre le problème, mais aider avec le problème en toile de fond : faire passer une cargaison de vivres, faire sortir un patient qui a besoin d’aide médicale, etc.
+- Un des PJ est est la raison pour laquelle les PJ sont embarqués dans l’aventure.
+- Un autre groupe comparable aux PJ est en compétition avec eux sur la même aventure, peut-être avec des objectifs très différents.
 
 ### Linéaire ou ouvert ?
 
@@ -455,7 +455,7 @@ Un scénario linéaire conduit les PJ à travers un chemin prédéterminé. Quel
 
 ##### Solidité du fil directeur
 
-Justifier le fait que les personnages ne peuvent pas prendre une autre voie. Cette justification doit être crédible, raisonnable dans l’univers de jeu et en accord avec les motivations des personnages. Laisser quelques choix mineurs aux joueurs de temps à autres.
+Justifier le fait que les personnages ne peuvent pas prendre une autre voie. Cette justification doit être crédible, raisonnable dans l’univers de jeu et en accord avec les motivations des personnages. Laisser quelques choix mineurs aux joueurs de temps à autres.  
 Ne comptez pas trop sur leur curiosité spontanée pour leur faire suivre votre scénario, à moins que l’intérêt suscité ne soit clairement justifiable (un PJ curieux de nature, ou qui y verrait le moyen de satisfaire ses ambitions) et/ou que cela ne les dévie pas de leur objectif premier.
 
 ##### Courses contre la montre
@@ -474,11 +474,11 @@ Prévoir une fin ouverte, où les joueurs devront faire un vrai choix (par exemp
 
 Quatre techniques pour briser la linéarité d’un scénario.
 
-##### 1\. Ouverture par chapitre
+##### 1. Ouverture par chapitre
 
 La manière la plus simple de concevoir un scénario semi-ouvert est de prévoir, pour chaque chapitre, plusieurs solutions qui mènent toutes au même _mini-paroxysme_ (voir § _Scénario > Développement du scénario_ ). Ces solutions alternatives peuvent avoir des conséquences mineures dans le déroulement ultérieur du scénario sans pour autant remettre fondamentalement en cause son déroulement.
 
-##### 2\. Le modèle insulaire
+##### 2. Le modèle insulaire
 
 Choisissez des éléments de jeu malléables que vous pouvez intégrer à différents endroits. Faites-en vos îles.
 
@@ -488,14 +488,14 @@ Organisez ces îles dans un ordre flexible selon leur proximité et l’endroit 
 
 Au fil de la progression des PJ dans l’histoire, laissez-les trouver leurs propres voies vers les différentes îles. Installez et déplacez ces îles en cours de partie si besoin.
 
-##### 3\. Structure composite
+##### 3. Structure composite
 
 Une manière plus fine, mais plus exigeante, d’obtenir un scénario semi-ouvert et de créer une structure composite. Cela recouvre deux possibilités.
 
--   **Scénarios convergents** simples pour former un unique scénario complexe. Chaque scénario simple doit être lié aux autres par l’idée générale du scénario complexe. Ceux-ci paraissent indépendants jusqu’à ce que les PJ réalisent qu’ils sont tous liés par une affaire plus importante. On a donc plusieurs ramifications différentes qui remontent toutes à une même origine. Ces scénarios simples doivent se combiner simultanément ou consécutivement, pour que les joueurs puissent passer librement de l’un à l’autre, afin de leur donner une sensation de liberté. Imposer un rythme rapide permettra de noyer les joueurs sous les possibilités pour qu’ils ne perçoivent pas la linéarité des différents scénarios simples.
--   **Scénarios divergents.** Une autre structure possible est l’inverse de la précédente. Le début du scénario est unique, mais, à mesure qu’il se développe, on rajoute des ramifications à l’intrigue.
+- **Scénarios convergents** simples pour former un unique scénario complexe. Chaque scénario simple doit être lié aux autres par l’idée générale du scénario complexe. Ceux-ci paraissent indépendants jusqu’à ce que les PJ réalisent qu’ils sont tous liés par une affaire plus importante. On a donc plusieurs ramifications différentes qui remontent toutes à une même origine. Ces scénarios simples doivent se combiner simultanément ou consécutivement, pour que les joueurs puissent passer librement de l’un à l’autre, afin de leur donner une sensation de liberté. Imposer un rythme rapide permettra de noyer les joueurs sous les possibilités pour qu’ils ne perçoivent pas la linéarité des différents scénarios simples.
+- **Scénarios divergents.** Une autre structure possible est l’inverse de la précédente. Le début du scénario est unique, mais, à mesure qu’il se développe, on rajoute des ramifications à l’intrigue.
 
-##### 4\. Mission personnelle
+##### 4. Mission personnelle
 
 Confier une mission personnelle secrète à un des PJ qui doit contredire, au moins en partie, les intérêts du groupe. Cette mission parallèle offrira à un des joueurs une certaine liberté d’action qui interférera avec le déroulement du scénario, brisant sa linéarité. Attention cependant aux conséquences pour le PJ auquel est confiée cette mission.
 
@@ -509,7 +509,7 @@ Ces scénarios peuvent être de type :
 
 ##### Tourisme / Bac à sable
 
-Les PJ n’ont pas d’objectif immédiat. Ils découvrent un endroit ou cherchent un employeur. Des événements mineurs sont prévus pour meubler les temps morts. Cette forme permet aux joueurs de découvrir leur environnement et au MJ de poser une ambiance.
+Les PJ n’ont pas d’objectif immédiat. Ils découvrent un endroit ou cherchent un employeur. Des événements mineurs sont prévus pour meubler les temps morts. Cette forme permet aux joueurs de découvrir leur environnement et au MJ de poser une ambiance.  
 Le « bac à sable » en est une forme un peu plus active. Les PJ n’ont pas d’objectifs, mais leur environnement comporte de nombreuses pistes d’aventures et ils choisissent entre elles.
 
 ##### Démerdez-vous
@@ -518,7 +518,7 @@ Dans une première partie du scénario, courte et linéaire, les PJ sont plongé
 
 ##### Partie d’échecs
 
-Les PJ affrontent petit à petit leur ennemi. Il faut prévoir l’environnement, détailler le camp adverse et surtout la raison pour laquelle l’affrontement n’est pas immédiat et direct (d’un côté comme de l’autre), ainsi qu’une série d’objectifs secondaires, sans qu’aucun n’offre la victoire immédiatement.
+Les PJ affrontent petit à petit leur ennemi. Il faut prévoir l’environnement, détailler le camp adverse et surtout la raison pour laquelle l’affrontement n’est pas immédiat et direct (d’un côté comme de l’autre), ainsi qu’une série d’objectifs secondaires, sans qu’aucun n’offre la victoire immédiatement.  
 Là encore, l’existence d’un troisième groupe (concurrent ou ennemi) peut considérablement ouvrir le jeu.
 
 Variez les structures de scénario (linéaire, semi-ouvert ou ouvert). Vous pouvez même créer un scénario composite dont l’une des composantes est ouverte et l’autre linéaire.
@@ -531,10 +531,10 @@ Le thème du scénario est le concept ou l’idée autour duquel ou de laquelle 
 
 Il s’agit du type très général de scénario. Le choix du thème structurel va en partie limiter le type d’intrigues possibles.
 
--   **La quête :** accomplir un objectif précis – retrouver une personne, un objet, déjouer un complot ou accomplir une mission.
--   **Le PNJ central :** dont il faut généralement déjouer les plans machiavéliques.
--   **Voyage et exploration :** découvrir un endroit inconnu.
--   **Vie quotidienne :** s’immerger dans son personnage et dans l’univers de jeu.
+- **La quête :** accomplir un objectif précis – retrouver une personne, un objet, déjouer un complot ou accomplir une mission.
+- **Le PNJ central :** dont il faut généralement déjouer les plans machiavéliques.
+- **Voyage et exploration :** découvrir un endroit inconnu.
+- **Vie quotidienne :** s’immerger dans son personnage et dans l’univers de jeu.
 
 #### Le thème conceptuel
 
@@ -552,10 +552,10 @@ Une fois le ou les thèmes choisis, explorez-en toutes les facettes pour mettre 
 
 Quelques pistes pour avoir des idées.
 
--   **Brainstrorming** avec une IA ou d’autres MJ.
--   **Transpositions** plus ou moins modifiées de romans, films, bandes dessinées, mythes ou d’autres scénarios de JdR.
--   **Images (de PNJ, de lieux)** particulièrement inspirantes, trouvées au hasard sur Internet ou ailleurs.
--   **Goûts et aspirations** des joueurs et de leur personnages.
+- **Brainstrorming** avec une IA ou d’autres MJ.
+- **Transpositions** plus ou moins modifiées de romans, films, bandes dessinées, mythes ou d’autres scénarios de JdR.
+- **Images (de PNJ, de lieux)** particulièrement inspirantes, trouvées au hasard sur Internet ou ailleurs.
+- **Goûts et aspirations** des joueurs et de leur personnages.
 
 ### Préparer votre fiche de scénario
 
@@ -583,24 +583,24 @@ Une ou deux idées fortes peuvent suffire. Les PJ doivent pouvoir avoir un rôle
 
 Utiliser ce qui va attirer vos joueurs.
 
--   intrigue
--   PNJ intéressants
--   organisation ou groupe de PNJ
--   scènes intenses ou originales
--   situations intéressantes ou originales
--   événements
--   retournement de situation
--   défis
--   dangers
--   ambiances
--   décors
--   secrets à découvrir
--   éléments qui annoncent les scénarios suivants
--   accroches vers l’aventure actuelle
--   récompenses possibles
--   autres trucs cools
+- intrigue
+- PNJ intéressants
+- organisation ou groupe de PNJ
+- scènes intenses ou originales
+- situations intéressantes ou originales
+- événements
+- retournement de situation
+- défis
+- dangers
+- ambiances
+- décors
+- secrets à découvrir
+- éléments qui annoncent les scénarios suivants
+- accroches vers l’aventure actuelle
+- récompenses possibles
+- autres trucs cools
 
-Les PNJ et leurs objectifs sont des générateurs inépuisables d’intrigues. L’_Antagoniste_ est développé dans le paragraphe suivant.
+Les PNJ et leurs objectifs sont des générateurs inépuisables d’intrigues. L’_Antagoniste_ est développé dans le paragraphe suivant.  
 Développer d’autres PNJ et leurs objectifs permettra d’imaginer quantité d’intrigues secondaires ou de complexifier votre intrigue principale, de la nuancer et de donner de la profondeur à l’environnement des PJ et à votre histoire.
 
 Vous pouvez utiliser une _mind map_ pour relier les idées entre elles.
@@ -609,10 +609,10 @@ Vous pouvez utiliser une _mind map_ pour relier les idées entre elles.
 
 Les motifs sont des types de scènes possibles. Certains motifs sont plus souvent associés à un _style_ de scénario.
 
--   **Action :** combat ; infiltration ; poursuite
--   **Aventure :** exploration ; infiltration ; organisation ; poursuite
--   **Mystère :** découverte ; dialogues ; infiltration ; organisation ; poursuite
--   **Théâtre :** dialogues ; gestion des biens ; gestions des personnes ; infiltration
+- **Action :** combat ; infiltration ; poursuite
+- **Aventure :** exploration ; infiltration ; organisation ; poursuite
+- **Mystère :** découverte ; dialogues ; infiltration ; organisation ; poursuite
+- **Théâtre :** dialogues ; gestion des biens ; gestions des personnes ; infiltration
 
 Lors du choix des idées, tenez compte des motifs qu’elles sous-tendent. Assurez-vous d’inclure majoritairement des motifs du style choisi, mais un ou deux motifs étrangers à ce style apporteront du relief au scénario.
 
@@ -622,18 +622,18 @@ L’antagoniste a généralement une grande importance dans un scénario. Cet an
 
 #### Sa nature
 
--   S’agit-il d’un **personnage unique** ou d’un **groupe** ?
--   Y a-t-il **plusieurs antagonistes indépendants** ? (s’allier avec l’un pour mieux combattre l’autre permet de créer des rebondissements et donne plus de profondeur à l’histoire).
--   Lien avec la thématique : si vous avez un _thème conceptuel_, définissez en quoi le ou les antagonistes sont liés au thème.
+- S’agit-il d’un **personnage unique** ou d’un **groupe** ?
+- Y a-t-il **plusieurs antagonistes indépendants** ? (s’allier avec l’un pour mieux combattre l’autre permet de créer des rebondissements et donne plus de profondeur à l’histoire).
+- Lien avec la thématique : si vous avez un _thème conceptuel_, définissez en quoi le ou les antagonistes sont liés au thème.
 
 #### Ses objectifs
 
 Définissez son but ultime et une série d’objectifs intermédiaires qui vont lui permettre d’atteindre son but. La difficulté de ses objectifs doit progresser graduellement. On peut distinguer quatre types d’objectifs, qui ne s’excluent pas mutuellement :
 
--   **Le pouvoir :** l’antagoniste recherche le pouvoir ou la maîtrise absolue dans un domaine (pouvoir physique, magique, divin, politique, social).
--   **La richesse :** l’antagoniste veut obtenir la richesse matérielle, un objet unique, ou un savoir caché.
--   **La conquête :** l’objectif le plus courant. Il constitue une menace pour le plus grand nombre. L’antagoniste peut utiliser la ruse plutôt que la force. La conquête peut être physique, mais aussi spirituelle, politique ou idéologique.
--   **La destruction :** l’anéantissement absolu. L’antagoniste peut être aidé par une armée ou ses propres pouvoirs. Il n’a aucun intérêt pour la richesse ou la conquête. La cible peut être un pays, une famille, une race, une idéologie, etc.
+- **Le pouvoir :** l’antagoniste recherche le pouvoir ou la maîtrise absolue dans un domaine (pouvoir physique, magique, divin, politique, social).
+- **La richesse :** l’antagoniste veut obtenir la richesse matérielle, un objet unique, ou un savoir caché.
+- **La conquête :** l’objectif le plus courant. Il constitue une menace pour le plus grand nombre. L’antagoniste peut utiliser la ruse plutôt que la force. La conquête peut être physique, mais aussi spirituelle, politique ou idéologique.
+- **La destruction :** l’anéantissement absolu. L’antagoniste peut être aidé par une armée ou ses propres pouvoirs. Il n’a aucun intérêt pour la richesse ou la conquête. La cible peut être un pays, une famille, une race, une idéologie, etc.
 
 #### Sa motivation
 
@@ -679,7 +679,7 @@ Utilisation de menaces. L’antagoniste peut bluffer, ou pas, à propos de la mi
 
 #### Ses serviteurs
 
-Il existe deux types de serviteurs de l’_Antagoniste_ : les **lieutenants**, compétents, individualisés et éventuellement complémentaires de l’antagoniste par leurs spécialisations, et les **sous-fifres**, nombreux, anonymes et peu compétents.
+Il existe deux types de serviteurs de l’_Antagoniste_ : les **lieutenants**, compétents, individualisés et éventuellement complémentaires de l’antagoniste par leurs spécialisations, et les **sous-fifres**, nombreux, anonymes et peu compétents.  
 Les serviteurs de l’antagoniste doivent refléter sa personnalité et ses buts. Ils agissent également comme une « couche d’isolant » entre les PJ et le grand Méchant.
 
 ##### Les lieutenants
@@ -706,13 +706,13 @@ Reliez-les à des idées en vrac lorsque c’est possible, ainsi qu’à d’év
 
 Essayez de connaître les éléments suivants pour chacun des PJ :
 
--   Son histoire personnelle
--   Ses relations avec des PNJ (famille, amis, ennemis, contact, créanciers, débiteurs)
--   Son statut (position, prestige, degré d’influence)
--   Ses relations avec les autres PJ
--   Ses qualités et défauts divers
+- Son histoire personnelle
+- Ses relations avec des PNJ (famille, amis, ennemis, contact, créanciers, débiteurs)
+- Son statut (position, prestige, degré d’influence)
+- Ses relations avec les autres PJ
+- Ses qualités et défauts divers
 
-Deux puissants outils dont dispose le MJ pour créer ses scénarios sont les **objectifs des PJ**, qui vont lui permettre de créer un scénario où les personnages s’impliqueront fortement, ainsi que **ce qui leur est cher** (famille, amis, fortune, carrière, leurs attaches), qui va permettre au MJ d’exercer une certaine pression sur eux.
+Deux puissants outils dont dispose le MJ pour créer ses scénarios sont les **objectifs des PJ**, qui vont lui permettre de créer un scénario où les personnages s’impliqueront fortement, ainsi que **ce qui leur est cher** (famille, amis, fortune, carrière, leurs attaches), qui va permettre au MJ d’exercer une certaine pression sur eux.  
 Ces deux aspects constituent d’excellentes sources d’idées pour un scénario ou une campagne : l’intrigue du scénario peut proposer un moyen de réaliser une ambition ou menacer les attaches des personnages, voire les deux en même temps. Ces deux aspects peuvent d’ailleurs être élaborés par le joueur et le MJ conjointement.
 
 Enfin, assurez-vous de bien connaître les ressources de PJ (matériel, pouvoirs, compétences, relations) afin d’éviter que le scénario ne soit court-circuité par LA capacité que vous n’aviez pas prévue ou oubliée.
@@ -773,8 +773,8 @@ Si les personnages font partie d’une organisation qui leur confie des missions
 
 Dans le cas contraire, deux situations se présentent :
 
--   **Les PJ sont créés pour le scénario.** Ils doivent alors former un groupe cohérent, avec des raisons d’être ensemble et un passé ou une psychologie justifiant leur implication dans l’aventure.
--   **Les PJ existent déjà**. Il est possible d’utiliser leur passé commun. S’ils n’en ont pas, il faudra alors définir une raison pour laquelle les PJ sont ensembles.
+- **Les PJ sont créés pour le scénario.** Ils doivent alors former un groupe cohérent, avec des raisons d’être ensemble et un passé ou une psychologie justifiant leur implication dans l’aventure.
+- **Les PJ existent déjà**. Il est possible d’utiliser leur passé commun. S’ils n’en ont pas, il faudra alors définir une raison pour laquelle les PJ sont ensembles.
 
 Pour la crédibilité du scénario, l’accroche ne doit pas paraître artificielle. Elle ne doit être ni trop grosse (sinon, les joueurs auront l’impression de ne pas avoir de choix), ni trop subtile (sous peine de voir les joueurs passer à côté). Elle doit intervenir assez rapidement après le début de la partie. Il en existe plusieurs types, qui peuvent d’ailleurs être utilisées conjointement.
 
@@ -788,9 +788,9 @@ Il peut y avoir plusieurs groupes intéressés par l’offre d’emploi et les p
 
 Trois options pour palier à cette possibilité :
 
--   Les personnages sont les seuls en lice (il peut d’ailleurs y avoir une bonne raison à cela), ou leurs concurrents sont d’évidence un cran en-dessous.
--   Un ancien employeur satisfait de leurs services les recontacte, ou les a recommandés à un commanditaire.
--   Un intermédiaire bien placé s’est débrouillé pour leur obtenir le job.
+- Les personnages sont les seuls en lice (il peut d’ailleurs y avoir une bonne raison à cela), ou leurs concurrents sont d’évidence un cran en-dessous.
+- Un ancien employeur satisfait de leurs services les recontacte, ou les a recommandés à un commanditaire.
+- Un intermédiaire bien placé s’est débrouillé pour leur obtenir le job.
 
 Évitez dans tous les cas le poncif de « l’employeur qui n’a jamais entendu parler des personnages, mais qui se dirige droit sur eux dans une auberge pour leur confier une mission secrète ».
 
@@ -860,21 +860,21 @@ Un acte peut-être découpé en scènes, chaque scène correspondant à un envir
 
 Chaque scène doit avoir une (ou plusieurs) raisons d’être. En voici les principales :
 
--   **Augmenter la tension**, que cette tension soit psychologique (découverte de détails dévoilant peu à peu l’horrible vérité, ou plonger les personnages dans des circonstances étranges ou inquiétantes), physique (combat, pièges, le tout à un rythme soutenu) ou relationnelle (conflits entre personnage ou même conflit intérieur d’un personnage).
--   **Fournir des obstacles.** Prévoir des obstacles permet d’éviter la sensation de « se promener » dans le scénario. L’obstacle peut être physique (une porte gardée, des archives non ouvertes au public, un indice difficile à repérer) ou relationnel (un PNJ qui s’oppose aux objectifs des PJ). Cela peut aussi être des difficultés à découvrir des informations. Ces obstacles servent d’autant mieux le scénario s’ils sont totalement imprévus par les joueurs.
--   **Atteindre un objectif.** Ces scènes constituent un mini-paroxysme (trouver le suspect principal, vaincre le bras droit du Méchant). Elles peuvent permettre aux joueurs d’imaginer une partie du paroxysme, pour qu’ils en soient plus conscients lorsqu’il viendra. Elles orientent ou confirment les joueurs dans la bonne orientation et permettent de donner de la cohésion aux aventures longues.
--   **Dégager une ambiance.** Ces scènes permettent d’immerger les joueurs dans un monde indépendant et vivant, où personne n’est juste un « accessoire ». Elles sont souvent descriptives, soit par un récit direct du MJ, soit par l’intermédiaire d’un PNJ haut en couleur. Elles aident les joueurs à penser comme leur personnage et favorisent le roleplay. Elles peuvent également préparer les joueurs aux événements qui surviendront à l’apogée de l’histoire.
--   **Découvrir un indice / éclaircir un mystère.** Ce genre de scène fournit une pièce du puzzle de l’intrigue – sans nécessairement que les joueurs en aient conscience immédiatement. Elle permet de faire un pas vers la compréhension de l’intrigue.
--   **S’organiser.** Ces scènes sont centrées autour de l’organisation d’un voyage, d’un événement … L’organisation peut être matérielle et/ou humaine. C’est un moment d’échange entre joueurs qui peut donner au MJ un aperçu du point de vue des joueurs.
+- **Augmenter la tension**, que cette tension soit psychologique (découverte de détails dévoilant peu à peu l’horrible vérité, ou plonger les personnages dans des circonstances étranges ou inquiétantes), physique (combat, pièges, le tout à un rythme soutenu) ou relationnelle (conflits entre personnage ou même conflit intérieur d’un personnage).
+- **Fournir des obstacles.** Prévoir des obstacles permet d’éviter la sensation de « se promener » dans le scénario. L’obstacle peut être physique (une porte gardée, des archives non ouvertes au public, un indice difficile à repérer) ou relationnel (un PNJ qui s’oppose aux objectifs des PJ). Cela peut aussi être des difficultés à découvrir des informations. Ces obstacles servent d’autant mieux le scénario s’ils sont totalement imprévus par les joueurs.
+- **Atteindre un objectif.** Ces scènes constituent un mini-paroxysme (trouver le suspect principal, vaincre le bras droit du Méchant). Elles peuvent permettre aux joueurs d’imaginer une partie du paroxysme, pour qu’ils en soient plus conscients lorsqu’il viendra. Elles orientent ou confirment les joueurs dans la bonne orientation et permettent de donner de la cohésion aux aventures longues.
+- **Dégager une ambiance.** Ces scènes permettent d’immerger les joueurs dans un monde indépendant et vivant, où personne n’est juste un « accessoire ». Elles sont souvent descriptives, soit par un récit direct du MJ, soit par l’intermédiaire d’un PNJ haut en couleur. Elles aident les joueurs à penser comme leur personnage et favorisent le roleplay. Elles peuvent également préparer les joueurs aux événements qui surviendront à l’apogée de l’histoire.
+- **Découvrir un indice / éclaircir un mystère.** Ce genre de scène fournit une pièce du puzzle de l’intrigue – sans nécessairement que les joueurs en aient conscience immédiatement. Elle permet de faire un pas vers la compréhension de l’intrigue.
+- **S’organiser.** Ces scènes sont centrées autour de l’organisation d’un voyage, d’un événement … L’organisation peut être matérielle et/ou humaine. C’est un moment d’échange entre joueurs qui peut donner au MJ un aperçu du point de vue des joueurs.
 
 #### Clarté d’une scène
 
 Pour être jouée avec fluidité et efficacité, lorsque vous concevez votre scène, vous devez :
 
--   Visualiser le décor
--   Avoir une idée claire de l’atmosphère
--   Avoir une idée claire des actions possibles des PJ
--   Avoir des objectifs pour la séquence et des chemins clairs pour y arriver
+- Visualiser le décor
+- Avoir une idée claire de l’atmosphère
+- Avoir une idée claire des actions possibles des PJ
+- Avoir des objectifs pour la séquence et des chemins clairs pour y arriver
 
 S’il vous manque un de ces éléments, la scène aura des chances d’être confuse et de manquer de reliefs.
 
@@ -882,10 +882,10 @@ S’il vous manque un de ces éléments, la scène aura des chances d’être co
 
 Lorsque vous concevez votre scène, en plus de son ou ses objectif(s), pensez aux quatre éléments suivants :
 
--   **Introduction :** comment les PJ arrivent à cette scène, et ce qu’ils en perçoivent au départ.
--   **Action :** que peut-il se passer dans cette scène ? Quelle sera la réaction des PNJ si un combat éclate ? Comment réagiront-ils si les événements n’évoluent pas comme prévu ?
--   **Roleplaying :** comment les PNJ vont-ils réagir à la présence et aux actions des PJ ? Quelles informations peuvent-ils révéler ?
--   **Récompenses :** qu’est-ce que les PJ ont à gagner dans cette scène ? Même question pour les PNJ. Quelles seront les conséquences d’un échec ?
+- **Introduction :** comment les PJ arrivent à cette scène, et ce qu’ils en perçoivent au départ.
+- **Action :** que peut-il se passer dans cette scène ? Quelle sera la réaction des PNJ si un combat éclate ? Comment réagiront-ils si les événements n’évoluent pas comme prévu ?
+- **Roleplaying :** comment les PNJ vont-ils réagir à la présence et aux actions des PJ ? Quelles informations peuvent-ils révéler ?
+- **Récompenses :** qu’est-ce que les PJ ont à gagner dans cette scène ? Même question pour les PNJ. Quelles seront les conséquences d’un échec ?
 
 Source : [gnomestew.com](https://gnomestew.com/iarr-one-format-for-session-prep/)
 
@@ -893,8 +893,8 @@ Source : [gnomestew.com](https://gnomestew.com/iarr-one-format-for-session-prep
 
 Soyez conscient du niveau de tension au long du scénario. On peut distinguer deux types de tensions  :
 
--   La **tension à court terme**, dont l’intensité doit fluctuer au long du scénario, sous peine d’habituer les joueurs à la tension et de perdre en efficacité. Les pics de tension à court terme doivent cependant être de plus en plus intenses.
--   La **tension à long terme** doit suivre un crescendo tout au long du scénario, jusqu’au paroxysme. Elle reflète les circonstances et l’ambiance de chaque partie de l’aventure.
+- La **tension à court terme**, dont l’intensité doit fluctuer au long du scénario, sous peine d’habituer les joueurs à la tension et de perdre en efficacité. Les pics de tension à court terme doivent cependant être de plus en plus intenses.
+- La **tension à long terme** doit suivre un crescendo tout au long du scénario, jusqu’au paroxysme. Elle reflète les circonstances et l’ambiance de chaque partie de l’aventure.
 
 Gardez la trace de ces deux niveaux de tension en les reliant l’un à l’autre.
 
@@ -916,8 +916,8 @@ Pour être sûr de permettre aux PJ d’avancer dans le scénario, l’idéal es
 
 Pour plus de subtilité, ces indices peuvent ne pas être donnés en même temps. Par contre, plusieurs indices pointant vers des étapes ultérieures différentes peuvent être donnés en même temps.
 
-_Exemple_ : au cours de la scène A, les PJ découvrent trois indices. L’un pointe vers la scène B, l’autre vers la scène C et le dernier vers la scène D.
-Au cours de la scène B, les PJ pourront trouver un indice pointant vers C et D.
+_Exemple_ : au cours de la scène A, les PJ découvrent trois indices. L’un pointe vers la scène B, l’autre vers la scène C et le dernier vers la scène D.  
+Au cours de la scène B, les PJ pourront trouver un indice pointant vers C et D.  
 Mais s’ils décident d’aller directement de A vers C, dans le cas d’un scénario non linéaire, ils pourront trouver en C un indice pointant vers B et un autre vers D.
 
 Ainsi, chaque scène comporte **trois indices menant vers d’autres scènes**. Et, dans le scénario, **chaque scène est pointée par trois indices** menant vers elle.
@@ -940,12 +940,12 @@ Le lieu et la manière choisis par le meurtrier pour commettre son acte.
 
 Un indice doit contribuer à la découverte d’une information portant sur l’un de ces 4 sujets : l’identité du meurtrier, son mode opératoire, le mobile du crime et le lieu du crime.
 
--   **Indices biologiques :** fluides corporels, poils, bout d’ongles ou de peau. En plus de leur nature, leur présence, leur localisation (sur la victime, dans le décor) ou leur absence peut fournir des renseignements.
--   **Indices externes :** objets (ayant servis avant, pendant ou après le meurtre), absence ou déplacement suspect d’un objet.
+- **Indices biologiques :** fluides corporels, poils, bout d’ongles ou de peau. En plus de leur nature, leur présence, leur localisation (sur la victime, dans le décor) ou leur absence peut fournir des renseignements.
+- **Indices externes :** objets (ayant servis avant, pendant ou après le meurtre), absence ou déplacement suspect d’un objet.  
     Traces (pas, pneu, corps traîné, effraction, utilisation d’une échelle, etc.) et résidus inorganiques (terre, sable) sur la victime ou dans le décor.
--   **Indices invisibles :** ADN, empreintes digitales, taches de sang nettoyées, traces chimiques (poudre, drogues, médicament ou poison).
--   **Indices médicaux-légaux :** forme des blessures, dégâts internes, substances trouvées dans le corps, poumons vides d’eau d’un faux noyé, état de décomposition, marques de coups ou de strangulation, absence de saignement d’une blessure (infligée post-mortem).
--   **Signature :** courante chez les tueurs en série. C’est la mise en scène de leur acte ou la présence d’un objet, d’une marque ou d’un mode opératoire identique pour chaque crime.
+- **Indices invisibles :** ADN, empreintes digitales, taches de sang nettoyées, traces chimiques (poudre, drogues, médicament ou poison).
+- **Indices médicaux-légaux :** forme des blessures, dégâts internes, substances trouvées dans le corps, poumons vides d’eau d’un faux noyé, état de décomposition, marques de coups ou de strangulation, absence de saignement d’une blessure (infligée post-mortem).
+- **Signature :** courante chez les tueurs en série. C’est la mise en scène de leur acte ou la présence d’un objet, d’une marque ou d’un mode opératoire identique pour chaque crime.
 
 ##### Répétition des indices
 
@@ -959,9 +959,9 @@ Il est conseillé de créer de 3 à 5 coupables potentiels avec un nom, une hist
 
 Pour chaque scène, posez vous les questions suivantes :
 
--   Qu’apporte-t-elle au scénario ?
--   Comment la rendre plus efficace ?
--   Comment les joueurs peuvent-ils la détourner complètement ?
+- Qu’apporte-t-elle au scénario ?
+- Comment la rendre plus efficace ?
+- Comment les joueurs peuvent-ils la détourner complètement ?
 
 Il peut être utile d’**insérer des détails** « sans importance » dans une scène, ou de disperser quelques indices sur ce qui se passe ailleurs. Ces détails pourront ouvrir de nouvelles voies dans un autre scénario ou permettre aux joueurs de mieux accepter un rebondissement ou une révélation, qui paraîtra alors moins arbitraire.
 
@@ -1009,13 +1009,17 @@ Lors d’un jeu en campagne, il peut être utile de prévoir une séance complè
 
 ## Annexes
 
-Dans cette section, vous noterez toutes les informations « statiques », c’est-à-dire celles dont vous pourrez avoir besoin à différents moment du scénario.
+Dans cette section, vous noterez toutes les informations « statiques », c’est-à-dire celles dont vous pourrez avoir besoin à différents moments du scénario.
 
 ### Généralités
 
-Cette section décrit tous les PNJ et créatures rencontrées, les lieux visités, etc. et, si besoin, une chronologie du scénario.
+Les PNJ (et créatures), les lieux et, si besoin, la chronologie forment l’essentiel des annexes, mais elles ne s’y limitent pas. Un objet, un événement passé, une organisation, une famille, une coutume ou tout autre élément de background peut aussi y avoir son entrée.
 
-Cela permet de clarifier l'élaboration du scénario, de faciliter la recherche d’informations au cours du jeu et le recyclage de ces éléments dans d’autres scénarios. N’hésitez pas à piocher dans les aides de jeu professionnelles ou dans d’autres scénario.
+Pour savoir si une information va dans une scène ou dans les annexes, demandez-vous si elle reste vraie à n’importe quel moment du scénario. Si c’est le cas (les propriétés d’un artefact, la hiérarchie d’une guilde, les règles d’une malédiction), elle a sa place en annexe. Si elle dépend du moment (la présence d’un PNJ, un événement, une trace laissée par l’intrigue, un indice), elle reste dans la scène.
+
+Ce n’est pas une règle absolue : deux lignes sur un lieu visité une seule fois peuvent très bien rester dans la scène. Quoi qu’il en soit, notez chaque information à un seul endroit et renvoyez-y ailleurs.
+
+Ces annexes permettent de clarifier l'élaboration du scénario, de faciliter la recherche d’informations au cours du jeu et le recyclage de ces éléments dans d’autres scénarios. N’hésitez pas à piocher dans les aides de jeu professionnelles ou dans d’autres scénarios.
 
 ### PNJ
 
