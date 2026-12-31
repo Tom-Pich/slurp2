@@ -18,6 +18,8 @@ Dans `scenarii/<scénario>/pj/` (hors scénario ou campagne : demander dans quel
 - `<prenom-nom>-<code>-reponses.md` : les réponses, écrites par le site. **Ne jamais modifier ce fichier** ;
 - `<prenom-nom>-import.json` : la fiche validée, à importer sur le site (§ 6).
 
+**Scénario joué par plusieurs groupes** (`scenarii/AGENTS.md`) : noter le groupe en tête de « Contexte et décisions ». Partout dans ce skill, « les autres PJ » et « les autres fiches » désignent ceux du **même groupe** (questionnaire, équité, spécialités, pistes). Pour un prétiré déjà créé pour un autre groupe, suffixer les fichiers à partir du second : `<prenom-nom>-<groupe>.md`, `<prenom-nom>-<groupe>-<code>.json`, `<prenom-nom>-<groupe>-import.json`, sans sous-dossier dans `pj/` (le site ne les trouverait pas).
+
 Un fichier de suivi par PJ. Les réponses du joueur arrivent souvent plusieurs jours plus tard, dans une autre session : **le fichier doit suffire pour reprendre**. Le mettre à jour à chaque étape, décisions du MJ comprises.
 
 ```markdown
@@ -69,7 +71,7 @@ Une page web, accessible au joueur par un simple lien, sans compte. Tu n’écri
   "titre": "Prénom Nom",
   "version": 1,
   "intro": ["Voici ton personnage…", "Descriptif du personnage"],
-  "portrait": "pj-prenom-nom.jpeg",
+  "portrait": "pj/PJ-Joueur.jpeg",
   "autres-pj": [{ "nom": "Prénom Nom, fonction", "texte": "Deux ou trois phrases." }],
   "sections": [{
     "titre": "Les questions indispensables",
@@ -88,7 +90,7 @@ Une page web, accessible au joueur par un simple lien, sans compte. Tu n’écri
 - **`version`** : 1 au départ ; voir « Livraison et réponses » pour savoir quand l’augmenter.
 - **Types** : `radio` (un seul choix, pour des réponses qui s’excluent), `checkbox` (plusieurs, avec `max` si besoin), `texte` (réponse libre seule), `titre` (chapeau de sous-questions, sans réponse).
 - **Champ « Autre réponse ou précision »** : ajouté d’office aux questions à choix, en plus de l’option cochée. `"autre": "long"` l’agrandit, `"autre": false` le retire.
-- **`portrait`** (facultatif) : nom d’un fichier du dossier `assets/` du scénario. Omettre la clé s’il n’y en a pas.
+- **`portrait`** (facultatif) : image rangée dans `assets/` (nommage : skill `illustrations`, § 8). Donner son chemin **depuis `assets/`** (`pj/PJ-Joueur.jpeg`), jamais une adresse commençant par `/scenarii/` : elle révélerait au joueur le nom du dossier. Omettre la clé s’il n’y a pas de portrait.
 - **`autres-pj`** : pour que le joueur choisisse en fonction du groupe. À remplir d’office dès que les autres PJ sont connus, sans demander ; omettre la clé seulement s’ils ne le sont pas, ou si le MJ n’en veut pas. Seulement ce que peut savoir quelqu’un qui les connaît **superficiellement** : fonction, apparence, comportement visible, réputation. Pas de détail personnel (sentiments, admirations, lacunes, convictions intimes).
 - **Déjà écrit sur la page**, à ne pas répéter : le sens de l’étoile, le droit de laisser une question vide ou d’inventer sa réponse, la sauvegarde automatique.
 - Texte brut uniquement : ni HTML, ni Markdown.
@@ -241,7 +243,7 @@ Vérifier que le JSON est valide, puis rappeler au MJ la marche à suivre, **d�
 **Arrêt** : demander au MJ si le personnage importé lui convient.
 
 - **Non** : reprendre les ajustements avec lui (caractéristiques, traits, compétences, possessions), les reporter dans la fiche `.md`, régénérer le fichier d’import **à partir de la fiche**, puis recommencer l’import. Autant de fois que nécessaire. Le nouvel import remplace tout, sauf les possessions, ignorées si le personnage en a déjà : **si elles changent, et seulement dans ce cas**, le MJ recopie d’abord la base de prod en local.
-- **Oui** : passer « État » à « fiche terminée ». Le MJ refait l’import en prod, puis rattache le personnage à son groupe et à son joueur. Quand tous les PJ sont prêts, il exporte le groupe depuis la gestion MJ ; les fiches vont dans `0-contexte.md` ou un `1x-*.md` (`scenarii/AGENTS.md`, « Les PJ »).
+- **Oui** : passer « État » à « fiche terminée ». Le MJ refait l’import en prod, puis rattache le personnage à son groupe et à son joueur. Quand tous les PJ sont prêts, il exporte le groupe depuis la gestion MJ ; les fiches vont dans `0-contexte.md` ou un `1x-*.md` (`scenarii/AGENTS.md`, « Les PJ »). Une fois l’export en place, `pj/` ne sert plus : proposer au MJ de le déplacer dans `_corbeille/` (les liens des questionnaires donnent alors une 404), et ne le faire qu’avec son accord. Avec plusieurs groupes, seulement quand tous ont leurs fiches.
 
 ## Règles constantes
 

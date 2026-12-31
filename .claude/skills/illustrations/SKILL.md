@@ -52,12 +52,20 @@ Style: semi-realistic digital painting with subtle ink outlines, textured brushw
 
 Un scénario peut s’écarter du socle (autre genre, autre époque) si son `assets/prompts-images.md` le précise.
 
+### Image hors palette
+
+Exception, **seulement à la demande du MJ** : une image dont la palette et l’ambiance diffèrent de celles du scénario (autre moment, autre lieu, flash-back…). Seule cette image est concernée :
+
+- garder la technique du socle (« semi-realistic digital painting with subtle ink outlines, textured brushwork »), mais remplacer **la palette et les mots d’ambiance** : « moody graphic novel atmosphere » et « muted desaturated » contrediraient une scène vive et gaie ;
+- ne **jamais** s’en servir comme référence de style pour les autres images ; elle ne compte pas non plus comme la « première image validée » qui fixe le style de la série ;
+- ne pas modifier la section « Palette et ambiance » du scénario ; une fois l’image validée, l’inscrire sous « Hors palette » (§ 8), avec sa palette propre.
+
 ## 5. Règles par type d’image
 
 ### Vues d’ambiance (lieux)
 
 - **Fidèle au texte lu aux joueurs** : reprendre ses détails, ne rien montrer qu’il ne montre pas. Si le scénario veut qu’un élément reste discret (« montrer sans désigner »), le prompt le rend discret (« barely visible, half-hidden by mist »).
-- **Pas de personnages** par défaut. Jamais les PJ : leur apparence appartient aux joueurs.
+- **Pas de personnages** par défaut, sauf si la scène demande une foule ou de l’activité (port, marché) : silhouettes anonymes. Jamais les PJ : leur apparence appartient aux joueurs.
 - **Exclure les clichés** du cadre que les générateurs ajoutent d’office (ex. : phare et château pour le pays de Galles).
 - Format 16:9.
 
@@ -79,8 +87,10 @@ Portrait facultatif, affiché en haut du questionnaire en ligne envoyé au joueu
 - **Ne rien révéler** de l’intrigue, décor compris.
 - Tête et épaules, visage lisible en petit (affichage à 220 px de large), fond flou et peu détaillé.
 - Format carré (1:1).
+- **Âge apparent** : vérifier sur l’image qu’il correspond à la fiche. Le générateur rajeunit volontiers ; retouche : « Make this man look 35 to 38 years old: light crow's feet, faint lines on the forehead… Keep the same person ».
 - **Signaler ce que tu as inventé**, comme pour un PNJ.
-- **Garder l’image dans sa taille d’origine**, sans la réduire ni proposer de le faire : elle resservira dans la fiche de personnage, et le temps de chargement du questionnaire n’est pas un problème. Son nom de fichier va dans la clé `portrait` du JSON.
+- **Plusieurs groupes** : un portrait tiré de la seule description du scénario est commun. S’il intègre un choix d’un joueur, ajouter le groupe au nom de l’image s’il ne le distingue pas déjà (`PJ-Joueur-<groupe>.jpeg`) et à son titre dans `prompts-images.md`.
+- **Garder l’image dans sa taille d’origine**, sans la réduire ni proposer de le faire : elle resservira dans la fiche de personnage, et le temps de chargement du questionnaire n’est pas un problème. Son chemin depuis `assets/` va dans la clé `portrait` du JSON.
 
 ### Cartes et plans
 
@@ -116,10 +126,15 @@ Pour zoomer ou recadrer une image : ImageMagick (`convert`), ou `/usr/bin/python
 
 ## 8. Fichiers et tenue de `assets/prompts-images.md`
 
-Images, plans et fichier de prompts vont dans le sous-dossier `assets/` du scénario (le créer s’il n’existe pas). Nommage suggéré au MJ :
+Images, plans et fichier de prompts : **tout va dans le dossier `assets/` du scénario** (le créer s’il n’existe pas), avec au besoin des sous-dossiers. Exception : si `0-contexte.md` désigne d’autres dossiers pour les images ou les cartes, les suivre ; `prompts-images.md` reste dans `assets/`.
+
+Nommage et rangement par défaut, à suggérer au MJ :
 
 - lieux et plans : `NN-lieu[-vN].jpeg` (ex. : `02-port-v3.jpeg`, `05-maison-pryce-rdc.jpeg`) ;
-- portraits : `pnj-prenom-nom.jpeg`, `pj-prenom-nom.jpeg`.
+- portraits de PNJ : `pnj-prenom-nom.jpeg` ;
+- portraits de PJ : `pj/PJ-Joueur.jpeg` (prénom du joueur).
+
+Ce ne sont que des valeurs par défaut : le format peut être autre (`.webp`, `.png`…), et **l’usage déjà en place dans le dossier prime**. Si un fichier du MJ s’écarte à la fois de cet usage et de ces défauts, ou si le rangement n’est pas évident, lui demander confirmation plutôt que de renommer, déplacer ou imposer.
 
 Toujours reprendre dans `prompts-images.md` le nom réel du fichier validé. N’y inscrire un prompt **que lorsque le MJ a validé l’image** obtenue, jamais avant, avec : références jointes, retouches appliquées (texte exact), détails inventés, ajouts du générateur devenus canon.
 
@@ -148,4 +163,7 @@ Toujours reprendre dans `prompts-images.md` le nom réel du fichier validé. N�
 
 ## Cartes
 ### <Carte> (joueurs / MJ)
+
+## Hors palette
+### <Image> (palette et ambiance propres ; ne pas utiliser comme référence de style)
 ```

@@ -15,7 +15,7 @@ namespace App\Controller;
  *   "titre": "Gilles Morvan",
  *   "version": 2, (facultatif, 1 par défaut ; la changer efface le brouillon gardé dans le navigateur du joueur)
  *   "intro": ["paragraphe", …],
- *   "portrait": "pj-gilles-morvan.webp", (facultatif : fichier du dossier assets/ du scénario, ou URL)
+ *   "portrait": "pj/PJ-Joueur.webp", (facultatif : chemin depuis le dossier assets/ du scénario, ou URL commençant par « / » ou « http »)
  *   "autres-pj": [{ "nom": "…", "texte": "deux ou trois phrases" }, …], (facultatif)
  *   "sections": [{
  *     "titre": "…", "intro": "…" (facultatif),
@@ -78,7 +78,7 @@ class QuestionnaireController
 	{
 		$portrait = $this->data["portrait"] ?? "";
 		if ($portrait === "") return null;
-		if (str_contains($portrait, "/")) return $portrait; // URL
+		if (preg_match('#^(/|https?://)#', $portrait)) return $portrait; // URL
 
 		$file = $this->assetsDir . $portrait;
 		$mime = is_file($file) ? mime_content_type($file) : "";

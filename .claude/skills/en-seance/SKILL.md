@@ -23,6 +23,8 @@ Tout se charge maintenant : en séance, tu ne relis plus aucun fichier du scéna
    Les PJ en sont donc à la fin de la **dernière séance datée**. Si les titres ne suivent pas ce format, le signaler au MJ.
 4. **Confirmer** en 3 lignes au plus : fichiers lus (et ceux qui manquent) ; où en sont les PJ (d’après l’état d’avancement ou les fichiers de contexte) ; toujours, « Pour des réponses plus rapides : `/model sonnet`. » (le modèle ne bascule pas de lui-même pour toute la séance).
 
+Scénario joué par plusieurs groupes : lire aussi le fichier du groupe et tenir `seance-<groupe>.md` (`scenarii/AGENTS.md`, « Plusieurs groupes sur un même scénario »).
+
 ## 2. Principes de réponse
 
 - **Immédiate et courte** : quelques lignes, sans préambule ni conclusion, sans reformuler la question.

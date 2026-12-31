@@ -7,12 +7,10 @@ description: Création ou modification d’une scène 3D explorable dans le navi
 
 Objectif : un lieu **fidèle au scénario**, que les joueurs explorent depuis un simple lien, et qui s’arrête là où la partie reprend à table. À réserver aux lieux forts, où la géographie compte.
 
-Exemple de référence : `scenarii/cj-aberwen/assets/3d/maison-pryce.html`.
-
 ## 1. Fichiers
 
 - **Une scène** : `scenarii/<scénario>/assets/3d/<lieu>.html`, page autonome (décor, zones, actions).
-- **Moteur commun** : `scripts/scene-3d/scene-3d.js` et `.css` (rendu, textures dessinées, construction, végétation, pluie, lampe, sons, commandes, boucle). Lire son en-tête et la documentation de `lance()` avant de commencer. Ce qui servirait à une autre scène va dans le moteur ; ce qui est propre au lieu reste dans la page.
+- **Moteur commun** : `scripts/scene-3d/scene-3d.js` et `.css` (rendu, textures dessinées, construction, végétation, pluie, lampe, sons, commandes, boucle). Lire son en-tête et la documentation de `lance()` avant de commencer. Ce qui servirait à une autre scène va dans le moteur ; ce qui est propre au lieu reste dans la page. **Toute modification du moteur demande l’accord préalable du MJ**, y compris pendant un premier jet ou une retouche.
 - **Three.js** : `scripts/vendor/three.module.min.js`. Pas d’autre dépendance, pas de webpack.
 - **Cache** : les pages appellent le moteur avec `?v=N`. Après une modification du moteur, incrémenter N dans **toutes** les scènes et les retester.
 - **Adresses** : depuis la racine du site (`/scripts/…`, `/assets/sound-effects/…`), pour marcher à l’identique en local et en prod après synchronisation.

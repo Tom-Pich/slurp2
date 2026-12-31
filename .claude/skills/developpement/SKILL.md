@@ -5,7 +5,7 @@ description: Développement de scénario de JdR (scenarii/), scénario unique ou
 
 # Développement de scénario
 
-Objectif : transformer une ossature validée en **scénario jouable**, c’est-à-dire un ensemble de pièces (lieux, PNJ, informations, événements) que les PJ assembleront dans l’ordre qu’ils voudront (à moins qu’il ne s’agissent d’un scénario linéaire), chacune avec sa logique interne. Le MJ décide ; tu proposes, tu rédiges, tu vérifies la cohérence.
+Objectif : transformer une ossature validée en **scénario jouable**, c’est-à-dire un ensemble de pièces (lieux, PNJ, informations, événements) que les PJ assembleront dans l’ordre qu’ils voudront (à moins qu’il ne s’agisse d’un scénario linéaire), chacune avec sa logique interne. Le MJ décide ; tu proposes, tu rédiges, tu vérifies la cohérence.
 
 Règles propres à ce mode, en plus de `scenarii/AGENTS.md` :
 
@@ -59,7 +59,7 @@ Section par section : chacune est rédigée d’un trait, sans validation en cou
 - Annexes dans `<details class="appendice">` (`<h3>`), chaque annexe en `<details>` `<h4>`, sous-parties en `<h5>`.
 - **Commentaire `<!-- titre -->` juste au-dessus de chaque `<details>`**, pour naviguer dans le source.
 - Pas de numéro dans les titres de scène (l’ordre dépend des joueurs) ; renvoi entre scènes par leur titre entre guillemets.
-- Classes : `div.description` (texte à lire), `p.italic` (objectifs), `div.border.p-½` (encadré des indices, avec `p.fw-700` pour le libellé « Indices »), `details.border.p-½` (détails secondaires d’une scène), `.clr-red` (ajouts non joués, mention [À valider] ; voir `scenarii/AGENTS.md`), `.comment` (notes du MJ).
+- Classes : `div.description` (texte à lire), `p.italic` (objectifs), `div.border.p-½` (encadré des indices, avec `p.fw-700` pour le libellé « Indices »), `details.border.p-½` (détails secondaires d’une scène), `.clr-red` (voir `scenarii/AGENTS.md`, « Rouge » et « [À valider] »), `.comment` (notes du MJ).
 
 ### Contexte & causes
 

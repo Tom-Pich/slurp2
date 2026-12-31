@@ -7,17 +7,17 @@ description: Création autonome et rapide d’un scénario de JdR (scenarii/), s
 
 Objectif : un scénario **jouable et cohérent, vite**. Il se présente comme un scénario rédigé (skill `developpement`), en beaucoup moins détaillé. Le MJ s’en sert comme base pour le mode développement, ou pour improviser directement.
 
-**Ici, tu décides de tout** (exception à « c’est moi qui décide » de `scenarii/AGENTS.md`). Le MJ n’intervient que pour le cadrage, si besoin, et le choix d’un pitch. Ses éléments et ceux des fichiers de contexte s’imposent ; pour le reste, liberté totale. Les autres règles de `AGENTS.md` restent valables.
+**Ici, tu décides de tout** (exception à « c’est moi qui décide » de `scenarii/AGENTS.md`). Le MJ n’intervient que pour le cadrage, si besoin, et le choix d’un pitch. Ses éléments et ceux des fichiers de contexte s’imposent ; pour le reste, liberté totale. Les autres règles de `scenarii/AGENTS.md` restent valables.
 
 ## 1. Démarrage
 
-- **Scénario existant ou épisode de campagne** : démarrage commun (`AGENTS.md`). Les PJ existants ne sont pas redécrits. Si `2-scenario.html` contient déjà un scénario, demander avant de l’écraser.
+- **Scénario existant ou épisode de campagne** : démarrage commun (`scenarii/AGENTS.md`). Les PJ existants ne sont pas redécrits. Si `2-scenario.html` contient déjà un scénario, demander avant de l’écraser.
 - **Scénario créé à partir de rien, hors campagne** : créer `scenarii/<nom>/` ; `0-contexte.md` sera écrit avec le scénario.
 - Dans `ressources-ia/guide-ecriture-scenario.md` : « Incubez sans succomber » et « Les 36 types d’intrigues » (l. ~3-440), pour diversifier les pitchs, et « L’antagoniste » (l. ~619-691), pour l’élaboration.
 
 ## 2. Cadrage
 
-Style, durée, public (`AGENTS.md`) : les chercher dans la demande et dans les fichiers de contexte, y compris en filigrane. S’il en manque, **une seule question** avant tout le reste : le MJ veut-il les préciser, ou te laisse-t-il l’initiative ? Le cadrage pèse ensuite sur tout : évidence des indices, complexité de Contexte & causes, gravité des conséquences, dosage des clichés.
+Style, durée, public (`scenarii/AGENTS.md`) : les chercher dans la demande et dans les fichiers de contexte, y compris en filigrane. S’il en manque, **une seule question** avant tout le reste : le MJ veut-il les préciser, ou te laisse-t-il l’initiative ? Le cadrage pèse ensuite sur tout : évidence des indices, complexité de Contexte & causes, gravité des conséquences, dosage des clichés.
 
 ## 3. Fichier de cadre
 

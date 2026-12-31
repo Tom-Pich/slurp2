@@ -21,11 +21,14 @@ Le MJ choisit par où commencer ; un point à la fois.
 
 **Bilan déjà fait** (pas de `seance.md`, dernière séance déjà résumée) : pas de relevé ; partir de ce que demande le MJ (§ 3, cas 5 à 7). Pas de suggestion spontanée (idée, ajout, réorganisation) : seulement s’il en demande. Signaler uniquement une contradiction entre sa demande et ce qui est établi.
 
+Scénario joué par plusieurs groupes : voir `scenarii/AGENTS.md`, « Plusieurs groupes sur un même scénario » (fichiers du groupe).
+
 ## 2. Principes
 
 - **Ce qui a été dit aux joueurs est acquis.** On adapte le scénario au jeu, jamais l’inverse. Seule exception : un détail que tout le monde a oublié, si le MJ le confirme.
+- **Plusieurs groupes** : avant de **modifier** un fait existant du scénario (pas pour un simple ajout), lire le résumé des séances de chaque autre groupe. Si ce qu’un autre groupe a entendu contredit la modification, le scénario reste tel quel et l’écart va dans le fichier du groupe en cours. **Toujours signaler cet écart au MJ, explicitement** (⚠ : ce que chaque groupe a entendu).
 - **Le MJ est la source** pour ce qui s’est passé à table. Si `seance.md` ne le dit pas, lui demander ; ne pas reconstituer.
-- **Scénario et résumé séparés** : ce qui est indépendant des PJ (un chemin boueux, le nom d’un PNJ, le contenu d’un ordinateur) va dans le scénario ; ce qui découle de leurs actions (indice manqué, PNJ vexé, voiture embourbée) va dans le résumé de séance (§ 5). Le scénario doit pouvoir être joué par un autre groupe, sans rien présumer du déroulement de cette partie.
+- **Scénario et résumé séparés** : ce qui est indépendant des PJ (un chemin boueux, le nom d’un PNJ, le contenu d’un ordinateur) va dans le scénario ; ce qui découle de leurs actions (indice manqué, PNJ vexé, voiture embourbée) va dans le résumé de séance (§ 5). Hors campagne, le scénario doit pouvoir être joué par un autre groupe, sans rien présumer du déroulement de cette partie (ce qu’il peut supposer des PJ : `scenarii/AGENTS.md`).
 - **Ajustement minimal** : ne toucher qu’à ce que le jeu impose ou à ce que demande le MJ. Un indice manqué n’est pas un problème si d’autres mènent à la même conclusion : le dire, et ne rien ajouter.
 - **Ne pas téléguider** : un indice qui mène trop droit au but est mis **en réserve**, avec le moment où l’utiliser, la façon de l’amener, et ce que répond le PNJ si on l’interroge trop tôt.
 
@@ -52,7 +55,7 @@ Reporter les éléments à conserver, et **signaler au MJ ceux que tu choisis de
 - **Ce qui touche aux PJ** (vie privée, entourage, relations, fils personnels) : pas dans le scénario, ni dans les fiches des PJ (générées par le site, remplacées à chaque export), mais dans la section « PJ : fils personnels » de `0-contexte.md`, à créer si besoin. Quand elle s’allonge, proposer de la reverser dans les résumés (§ 6, point 5).
 - **Déroulement de la séance** : dans le bilan (§ 5).
 
-Format HTML : skill `developpement`, § 3 (lire cette partie avant d’écrire dans le scénario). Ce qui n’a pas été joué s’écrit en rouge, ce qui vient de la séance en couleur normale (`scenarii/AGENTS.md`).
+Format HTML : skill `developpement`, § 3 (lire cette partie avant d’écrire dans le scénario). Usage du rouge : `scenarii/AGENTS.md`, « Rouge ».
 
 ## 5. Bilan de séance
 

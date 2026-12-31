@@ -72,3 +72,90 @@ details + p, details + .comment { --flow-space: 1em; }
 		box-shadow: unset;
 	}
 }
+
+/* Livret d’accueil (livret.html) : page destinée aux joueurs. Couleurs à redéfinir dans le <head> de chaque livret. */
+:root:has(.livret) { font-size: 12.5pt; }
+body:has(> .livret) { max-width: 20cm; padding: 0; box-shadow: 0 2px 18px #0003; }
+
+.livret {
+	--livret-fond: #fff;
+	--livret-texte: #222;
+	--livret-couleur: #263746; /* couverture, titres, bandeau du pitch */
+	--livret-filet: #9a8a68; /* filets et ornements */
+	--livret-marge: 1.75cm;
+
+	column-count: 1;
+	margin-top: 0;
+	padding-bottom: var(--livret-marge);
+	background-color: var(--livret-fond);
+	color: var(--livret-texte);
+	font-family: Georgia, "Times New Roman", serif;
+	print-color-adjust: exact;
+
+	h1, h2, h3 { font-family: inherit; color: var(--livret-couleur); }
+	p { --flow-space: .8em; line-height: 1.6; }
+	li { line-height: 1.6; text-align: left; hyphens: manual; }
+	> * { margin-top: 0; }
+
+	/* Couverture */
+	> header {
+		padding: .6cm;
+		background-color: var(--livret-couleur);
+		text-align: center;
+		> div { padding: 1.1cm .75cm; border: 1px solid var(--livret-filet); outline: 1px solid var(--livret-filet); outline-offset: -5px; }
+		h1 { border: none; padding: 0; color: #fff; font-size: 2.3rem; line-height: 1.15; text-wrap: balance; }
+		p { margin-top: .6em; color: #fffd; font-style: italic; font-size: 1.1rem; text-align: center; }
+	}
+	> picture { display: block; }
+	> picture img { width: 100%; max-width: none; }
+
+	/* Sections */
+	> section {
+		margin-top: 1.1cm;
+		padding-inline: var(--livret-marge);
+		> * + * { margin-top: .8em; }
+	}
+	h2 {
+		font-size: 1.5rem;
+		text-align: center;
+		&::after { content: ""; display: block; width: 3em; margin: .4em auto 0; border-top: 3px double var(--livret-filet); }
+	}
+	> section:first-of-type > h2 + p::first-letter {
+		float: left;
+		padding: .06em .1em 0 0;
+		color: var(--livret-couleur);
+		font-size: 3.3em;
+		line-height: .8;
+	}
+
+	/* Pitch : bandeau pleine largeur */
+	> .pitch {
+		padding-block: 1.1cm;
+		background-color: var(--livret-couleur);
+		h2, p { color: #fff; }
+		p { font-size: 1.12rem; line-height: 1.7; text-align: center; hyphens: manual; text-wrap: pretty; }
+	}
+
+	/* Personnages */
+	.personnages { display: grid; grid-template-columns: 1fr 1fr; gap: .9cm 1cm; }
+	article {
+		break-inside: avoid;
+		padding-top: .6em;
+		border-top: 1px solid var(--livret-filet);
+		img { width: 100%; max-width: 9cm; margin-bottom: .4em; }
+		h3 { font-size: 1.15rem; font-weight: 700; }
+		p { font-size: .95rem; line-height: 1.5; text-align: left; hyphens: manual; }
+		.fonction { font-style: italic; }
+		p + p { margin-top: .4em; }
+	}
+}
+
+@media (max-width: 700px) {
+	body:has(> .livret) { width: 100%; margin: 0; box-shadow: none; }
+	.livret {
+		--livret-marge: 1.25rem;
+		p { text-align: left; hyphens: manual; }
+		> header h1 { font-size: 1.8rem; }
+		.personnages { grid-template-columns: 1fr; }
+	}
+}

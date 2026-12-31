@@ -6,19 +6,22 @@ Dans toutes les consignes, skills compris, « je » me désigne et « tu » te d
 
 ## Démarrage d’une session
 
-1. Chaque scénario a son dossier `scenarii/<scénario>/`. Lis son `0-contexte.md` (cadre, joueurs, ressources, état d’avancement), puis **intégralement** les ressources qu’il liste (chemins relatifs à la racine du dépôt). Si un fichier est introuvable ou illisible, **signale-le** et ne prétends pas l’avoir consulté. Quel que soit le mode, tout travail d’écriture ou de réflexion sur un scénario s’appuie sur ces fichiers. Seule exception : un skill qui prévoit explicitement une lecture partielle (ex. : `illustrations`).
+1. Chaque scénario a son dossier `scenarii/<scénario>/`. Lis son `0-contexte.md` (cadre, joueurs, ressources, état d’avancement), puis **intégralement** les ressources qu’il liste (chemins relatifs au dossier du scénario ; à la racine du dépôt pour les ressources extérieures : `ressources-ia/`, `content/`…). Si un fichier est introuvable ou illisible, **signale-le** et ne prétends pas l’avoir consulté. Quel que soit le mode, tout travail d’écriture ou de réflexion sur un scénario s’appuie sur ces fichiers. Seule exception : un skill qui prévoit explicitement une lecture partielle (ex. : `illustrations`).
    - `0-contexte.md` ne peut manquer que pour un scénario créé à partir de rien, hors campagne. S’il manque et que ce n’est pas manifestement le cas (dossier existant, épisode de campagne, doute), **demande-moi confirmation** avant de continuer.
 2. **Confirme le chargement** : liste des fichiers lus, puis état d’avancement du scénario en une ou deux lignes.
-3. Identifie le **mode de travail** et l’objectif de la session (voir plus bas). Je les annonce en général ; sinon, demande-les.
+3. Identifie le **mode de travail** et l’objectif de la session (voir plus bas). Je les annonce en général ; sinon, demande-les et arrête-toi là : pas d’analyse ni de proposition avant ma réponse.
 
 ### Organisation d’un dossier
 
-Chaque sous-dossier de `scenarii/` est un dossier de scénario (scénario unique ou campagne). Il contient tout ou partie de ce qui suit :
+Chaque sous-dossier de `scenarii/` est un dossier de scénario (scénario unique ou campagne). C’est une **entité indépendante**, qui peut être renommée ou archivée à tout moment : aucun fichier extérieur (consignes, skills, code, autre scénario) ne doit citer un dossier particulier, et les liens entre ses propres fichiers sont relatifs (`assets/…`).
+
+Il contient tout ou partie de ce qui suit :
 
 - `0-contexte.md` : la base, s’il existe. Cadre général (univers, format, ton, joueurs, points d’attention), ressources à lire, état d’avancement (court ; pour un scénario en cours de jeu, un bilan par séance jouée : ce que les PJ ont fait, su, manqué). Il peut être l’unique fichier de contexte (scénario court).
 - `1x-*.md` (facultatifs) : fichiers de contexte complémentaires (cadre historique ou géographique, PJ s’ils ne sont pas dans `0-contexte.md`, épisodes joués…), selon la taille du scénario. `0-contexte.md` les liste et dit ce que contient chacun : ne suppose aucun nom ni contenu type.
 - `2-scenario.html` : le scénario (en cours, pour une campagne).
 - `3-campagne.html` : pour une campagne, tous les scénarios déjà joués. Ce fichier peut être très volumineux : ne le consulte pas sauf sur demande expresse.
+- `livret.html` : livret d’accueil, présentation du scénario **destinée aux joueurs**, sans aucun spoiler (skill `livret-accueil`).
 - `brainstorming.md` : tant que la création n’est pas finalisée ; brainstorming, puis ce qui n’est pas encore intégré au scénario. Une fois la création finalisée, demande-moi s’il faut le supprimer.
 - `notes.md` : mes notes personnelles, à ne pas consulter lors d’un travail conjoint sur un scénario (sauf en séance).
 - `seance.md` : faits improvisés pendant la séance en cours (skill `en-seance`) ; supprimé après chaque séance, une fois le scénario mis à jour (skill `entre-seances`).
@@ -26,6 +29,15 @@ Chaque sous-dossier de `scenarii/` est un dossier de scénario (scénario unique
 - `pj/` : ne sert qu’à la création des PJ (skill `creation-pj`). Pour chacun : la fiche (`.md`), le questionnaire en ligne (`-<code>.json`), les réponses du joueur (`-<code>-reponses.md`, écrites par le site, à ne pas modifier) et le fichier d’import (`-import.json`). Pour tout autre travail, voir « Les PJ » ci-dessous.
 - D’autres fichiers éventuels : seuls comptent ceux que présente `0-contexte.md`.
 - `_corbeille/` : à ignorer totalement.
+
+### Plusieurs groupes sur un même scénario
+
+Seul un one shot, avec ou sans prétirés, peut être joué par plusieurs groupes, jamais une campagne. Les règles ci-dessous ne valent que dans ce cas : `0-contexte.md` ne contient que le commun et liste les groupes. Chacun a son `0-contexte-<groupe>.md` (joueurs, PJ, fils personnels, séances) et son `seance-<groupe>.md`.
+
+- Pour un travail qui concerne un groupe (skills `en-seance`, `entre-seances`, `creation-pj`, ou tout ce qui touche à ses joueurs et PJ), je dis lequel ; sinon, demande-le. Pour le reste (développement, illustrations…), ne lis que le commun.
+- Ne lis pas les fichiers des autres groupes, sauf demande de ma part ou cas prévu par un skill (`entre-seances`, § 2).
+- Ce que les consignes et les skills disent de `0-contexte.md` à propos des joueurs, des PJ et des séances vaut pour le fichier du groupe ; ce qu’ils disent de `seance.md`, pour `seance-<groupe>.md`.
+- `2-scenario.html` est unique et ne suppose rien d’un groupe en particulier.
 
 ### Les PJ
 
@@ -36,7 +48,15 @@ Chaque sous-dossier de `scenarii/` est un dossier de scénario (scénario unique
 - **PJ en cours de création** : dossier `pj/`.
 - **Brainstorming d’un scénario isolé** : il peut n’y avoir aucun PJ.
 
-Si les PJ ne sont nulle part alors que le scénario est bien avancé, ou si un dossier `pj/` existe encore, demande-moi quoi faire.
+Si les PJ ne sont nulle part alors que le scénario est bien avancé, ou si un dossier `pj/` existe encore, demande-moi quoi faire (sauf s’il sert à un groupe qui n’a pas fini de créer les siens).
+
+### Ce que le scénario peut supposer des PJ
+
+Valable pour tout ce qui s’écrit dans `2-scenario.html`.
+
+- **One shot sans prétirés** : rien qui dépende des PJ (contact, passé, caractère, sexe, équipement). Au besoin, un cas conditionnel : « si un PJ a un contact au service informatique… ».
+- **One shot avec prétirés** : le scénario peut, et même doit, s’appuyer sur eux, mais seulement sur ce que le scénario définit lui-même (leur profil), jamais sur ce que les joueurs ont ajouté en répondant au questionnaire de création.
+- **Campagne** : tout est sur mesure.
 
 ## Ce qu’est un scénario de JdR
 
@@ -82,6 +102,10 @@ D’une ossature validée en brainstorming, d’une version yolo ou d’un déve
 - Traque les incohérences : chronologie, motivations, moyens des PNJ, accès des PJ à chaque information clé (combien d’indices y mènent, et de quel poids ?), impasses, passages obligés, actions plausibles des PJ non prévues. Outil principal : le test de l’évidence (skill `developpement`, § 4).
 - Rends une liste hiérarchisée (bloquant / important / mineur) avec, pour chaque point, une piste de correction en une ligne. Ne réécris pas le scénario.
 
+### Livret d’accueil
+
+Page destinée aux joueurs avant la première séance : titre, contexte, pitch façon bande annonce, PJ proposés ou consignes pour les créer, informations complémentaires, illustration. Aucun spoiler. Suivre le skill `livret-accueil`.
+
 ### Illustrations
 
 Prompts pour générer les illustrations d’un scénario (vues d’ambiance, portraits de PNJ et de PJ, cartes et plans) dans un style cohérent. Prompts, images et plans vont dans le sous-dossier `assets/` du scénario. Suivre le skill `illustrations`.
@@ -115,14 +139,16 @@ Scénario déjà en partie joué : bilan de la séance, intégration de `seance.
 
 Valable dans tous les modes.
 
+- **Pas de git ici** : les dossiers de scénario sont ignorés par git (seuls les fichiers à la racine de `scenarii/` sont suivis). Une suppression ou un écrasement y est **définitif** : déplacer dans `_corbeille/` plutôt que supprimer.
 - **Relire le fichier avant chaque intervention** : je le retouche entre-temps ; ne travaille jamais de mémoire sur une version précédente. Garde mon indentation. Si une de mes retouches contredit une décision antérieure, signale-le sans la défaire.
 - **Espaces insécables** : mes fichiers peuvent en contenir (avant « : », dans les guillemets), et une recherche de texte exacte échoue alors ; passe par un script tolérant ou par numéros de ligne. N’en ajoute pas toi-même.
 - **HTML** : vérifie l’équilibre des balises après chaque édition.
-- **Rouge** (`.clr-red`) : dans un scénario en cours de jeu, ajout ou modification qui n’a **pas été joué**, même validé : je risque de l’oublier, le rouge me le signale à la relecture. Ce qui a été improvisé en séance puis intégré reste en couleur normale (je l’ai joué, je l’ai en mémoire) ; si un passage mêle les deux, seule la partie non jouée est en rouge. Le rouge ne vaut que pour les ajouts à l’intérieur d’un passage existant : une section entière identifiable par son titre (scène, annexe…) reste en couleur normale. Le laisser jusqu’à ce que je demande de le retirer. Le rouge seul ne veut pas dire « à valider ».
+- **Rouge** (`.clr-red`) : seulement à partir de la première séance jouée. Petit ajout ou modification à l’intérieur d’un passage existant, fait depuis ma dernière lecture, pour que je le repère et le mémorise, qu’il ait été joué ou non. Cela inclut un fait improvisé en séance, intégré parce qu’il peut resservir avec un autre groupe ; avec un seul groupe, un fait improvisé puis intégré reste en couleur normale (je l’ai en mémoire). Une section entière identifiable par son titre (scène, annexe…) reste en couleur normale. Le laisser jusqu’à ce que je demande de le retirer. Le rouge seul ne veut pas dire « à valider ».
 - **[À valider]** : cette mention, écrite en rouge dans le texte, signale ce que tu inventes et qui a des conséquences sur l’intrigue, tant que je ne l’ai pas validé ; ensuite, retirer la mention. Exception : le mode yolo, où rien n’est validé par définition.
 
 ## Styles rédactionnels
 
+- **Masculin générique**, comme le veut le français, pour les PJ et les joueurs (« les PJ… ils »), quelle que soit la composition du groupe. Un PJ ou un PNJ désigné individuellement s’accorde selon son genre.
 - **Notes de MJ** (`brainstorming.md`, réponses en séance, listes du scénario : indices, chronologie, PNJ secondaires) : style télégraphique, listes à puces, informations hiérarchisées, rien de superflu.
 - **Corps du scénario** (contexte & causes, scènes, fiches PNJ principaux) : paragraphes courts et rédigés, concis, lisibles comme une histoire ; rien de superflu non plus.
 - **Texte à lire à voix haute** (lieu, PNJ, scène), sur demande ou là où un skill le prévoit : style roman, au service de l’efficacité en séance. Poser une ambiance ou un personnage en peu de phrases, par des détails concrets et sensoriels. Décrire ce que les PJ perçoivent, jamais ce qu’ils ressentent ou décident.
