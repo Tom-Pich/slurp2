@@ -55,7 +55,7 @@ Ajouter une route = ajouter un `case` dans `index.php`.
 
 ## Déploiement
 
-Je déploie moi-même, par `rsync`, tout le dossier du site, y compris `scenarii/`, pourtant hors git. Exclusions nécessaires : `/sessions/`, `*-reponses.md` (fichiers écrits par le serveur) et `/php.ini`.
+Je déploie moi-même avec `xsync` (`rsync --delete`), y compris `scenarii/`, pourtant hors git. Les fichiers écrits par le serveur (portraits, images des créatures, `characters-backup/`, `php-errors.log`, `*-reponses.md`) ne sont jamais envoyés, seulement récupérés par `xsync pull jdr`. `/sessions/` et `/php.ini` sont exclus dans les deux sens. Toujours faire le push avant le pull. Tout nouveau type de fichier écrit par le serveur doit être ajouté à `push_options` dans `xsync` : me le signaler.
 
 Hébergement : Ionos mutualisé, PHP en `cgi-fcgi` (relancé à chaque page, donc aucun cache en mémoire), MySQL sur un autre serveur (environ 0,8 ms par requête : éviter les requêtes en boucle). `php.ini`, présent seulement en prod à la racine du site, active OPcache sur disque ; le cache est dans `.opcache/`, à la racine de l’hébergement, hors du site. Si ce chemin devient invalide, PHP peut refuser de démarrer.
 
