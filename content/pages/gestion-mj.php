@@ -12,14 +12,14 @@ $equipment_repo = new EquipmentRepository;
 $group_repo = new GroupRepository;
 $character_repo = new CharacterRepository;
 
-$liste_objets_orphelins = $equipment_repo->getOrphanEquipment($_SESSION["id"]);
+$admin = $_SESSION["Statut"] === 3;
+$liste_objets_orphelins = $equipment_repo->getOrphanEquipment($admin ? null : $_SESSION["id"]); // l’admin les voit tous
 for ($k = 0; $k < 3; $k++) {
 	$nouvel_objet = new Equipment();
 	$nouvel_objet->id_gm = $_SESSION["id"];
 	$liste_objets_orphelins[] = $nouvel_objet;
 }
 
-$admin = $_SESSION["Statut"] === 3;
 $users = $user_repo->getAllUsers();
 $groups = $admin ? $group_repo->getAllGroups() : $group_repo->getGMGroups($_SESSION["id"]);
 $characters_id = $admin ? $character_repo->getAllCharacters() : $character_repo->getCharactersFromGM($_SESSION["id"]);
@@ -68,7 +68,6 @@ usort($characters, function ($a, $b) use ($statusOrder) {
 				<input type="text" name="objet-gestionnaire[<?= $n ?>][Notes]" value="<?= htmlspecialchars($objet->notes ?? "") ?>" placeholder="Notes" style="grid-area: notes" title="Notes visibles par le joueur">
 				<input type="text" name="objet-gestionnaire[<?= $n ?>][Secret]" value="<?= htmlspecialchars($objet->secret ?? "") ?>" class="clr-invalid" placeholder="Notes du MJ" style="grid-area: notes-mj" title="Notes secrètes du MJ">
 				<input hidden name="objet-gestionnaire[<?= $n ?>][id]" value="<?= $objet->id ?>">
-				<input hidden name="objet-gestionnaire[<?= $n ?>][MJ]" value="<?= $_SESSION["id"] ?>">
 			</div>
 		<?php
 			$n++;

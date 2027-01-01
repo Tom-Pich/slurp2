@@ -798,6 +798,11 @@ class Character
 		}
 
 		$repo->updateCharacterColumns($this->id, $columns);
+		if (array_key_exists("id_groupe", $columns) && $columns["id_groupe"] !== $this->id_group) {
+			// les possessions suivent le MJ du nouveau groupe (0 sans groupe) et ne sont plus partagées
+			$id_gm = $columns["id_groupe"] === null ? 0 : ($group_repo->getGroup($columns["id_groupe"])->id_gm ?? 0);
+			(new EquipmentRepository)->setCharactersEquipmentGM([$this->id], $id_gm, true);
+		}
 		if (isset($post["Résumé"])) $repo->updateCharacterSummary($this->id, strip_tags(trim($post["Résumé"])));
 
 		return $state;

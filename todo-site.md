@@ -6,9 +6,7 @@ Suivi commun (moi et l’IA). Règles de gestion : voir `AGENTS.md`, « Suivi de
 
 ### Décidé
 
-- **Prioritaire** : Personnage changé de groupe vers un autre MJ : le nouveau MJ n’a pas accès aux notes secrètes des objets.
 - Jets de dés côté serveur (modalités en réflexion).
-- L’IA doit pouvoir exécuter les fonctions PHP des règles. Vérifié en local : `burstHits()`, `getWoundEffects()`.
 - Résolution des blessures entièrement en PHP (jets, calcul, cumul aux membres, écriture), pour les personnages en base comme pour les PNJ.
 - Affichage d’un personnage mort ?
 
@@ -23,12 +21,12 @@ Suivi commun (moi et l’IA). Règles de gestion : voir `AGENTS.md`, « Suivi de
 
 - Fusionner fiche et gestionnaire en une seule interface, plus intuitive et fluide.
 - `processCharacter` : regrouper les requêtes des pouvoirs (1 à 2 par pouvoir), utile seulement aux personnages qui en ont beaucoup.
-- Envoyer le JSON du questionnaire par mail pour éviter les écrasements ?
 
 **Jets et IA**
 
 - Bascule des jets côté serveur. Proposition : tout nouveau calcul en PHP, les widgets existants (`roll()` de `scripts/dice-utilities.js`) migrent au fur et à mesure. Pour une vraie garantie, le serveur doit publier lui-même le résultat dans le chat.
 - Accès de l’IA au site en production (dont message dans le chat au nom du MJ). Proposition : API dédiée, jeton révocable gardé par un script local, actions limitées aux groupes du MJ, appels tracés, messages validés par le MJ. Préalable : le serveur de chat vérifie l’expéditeur. Ordre : règles en local, lecture des personnages, chat, état des PJ.
+- L’IA doit pouvoir exécuter les fonctions PHP des règles. Vérifié en local : `burstHits()`, `getWoundEffects()`.
 
 **Site**
 

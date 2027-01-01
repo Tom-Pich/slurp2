@@ -355,6 +355,39 @@ class EquipmentRepository extends AbstractRepository
 		$query->closeCursor();
 	}
 
+	/**
+	 * setCharactersEquipmentGM – attribue un MJ à toutes les possessions de personnages, contenu des contenants compris
+	 *
+	 * @param bool $unshare annule aussi le partage des contenants avec le groupe
+	 */
+	public function setCharactersEquipmentGM(array $character_ids, int $id_gm, bool $unshare = false): void
+	{
+		if (empty($character_ids)) return;
+		$places = [];
+		foreach ($character_ids as $id) array_push($places, "pi_" . $id, "pe_" . $id);
+		$placeholders = implode(",", array_fill(0, count($places), "?"));
+
+		// deux requêtes : MariaDB n’accepte pas WITH devant UPDATE
+		$query = $this->db->prepare("
+			WITH RECURSIVE tree AS (
+				SELECT id, Contenant FROM objets WHERE Lieu IN ($placeholders)
+				UNION
+				SELECT o.id, o.Contenant FROM objets o
+				JOIN tree t ON t.Contenant = 1 AND o.Lieu = CONCAT('ct_', t.id)
+			)
+			SELECT id FROM tree
+		");
+		$query->execute($places);
+		$ids = $query->fetchAll(\PDO::FETCH_COLUMN);
+		$query->closeCursor();
+		if (empty($ids)) return;
+
+		$placeholders = implode(",", array_fill(0, count($ids), "?"));
+		$query = $this->db->prepare("UPDATE objets SET MJ = ?" . ($unshare ? ", Groupe = NULL" : "") . " WHERE id IN ($placeholders)");
+		$query->execute([$id_gm, ...$ids]);
+		$query->closeCursor();
+	}
+
 	public function deleteEquipment($id): void
 	{
 		$query = $this->db->prepare("DELETE from objets WHERE id = ?");

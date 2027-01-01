@@ -232,7 +232,7 @@ class CharacterImportController
 				"Lieu" => $place . "_" . $this->character->id,
 				"Groupe" => null,
 				"Ordre" => $n + 1,
-				"MJ" => $this->character->id_gm ?: $_SESSION["id"],
+				"MJ" => $this->character->id_gm,
 			];
 		}
 		return $items;

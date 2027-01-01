@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Lib\Firewall;
 use App\Lib\Sorter;
 use App\Lib\TextParser;
 use App\Lib\DiceManager;
@@ -186,6 +187,11 @@ class Equipment
 		return [$equipment, $state];
 	}
 
+	/**
+	 * processEquipmentSubmit – enregistre les possessions, depuis une fiche de personnage ou le gestionnaire du MJ \
+	 * Le MJ des objets et les droits sont établis ici, jamais d’après le formulaire : une fiche restée ouverte
+	 * peut être périmée, une requête peut être forgée.
+	 */
 	public static function processEquipmentSubmit(array $post)
 	{
 		$order = 0;
@@ -195,10 +201,26 @@ class Equipment
 		try {
 			// objet modifié dans une fiche de personnage
 			$post["objet"] = $post["objet"] ?? [];
+			$post["nouvel-objet"] = $post["nouvel-objet"] ?? [];
+			if ($post["objet"] || $post["nouvel-objet"]) {
+				$character = new Character((int) ($post["id_perso"] ?? 0));
+				Firewall::check(isset($character->id) && $character->checkClearance());
+
+				$owned_ids = [];
+				$allowed_places = ["pi_" . $character->id, "pe_" . $character->id];
+				foreach ($repo->getCharacterEquipment($character->id) as $owned_item) {
+					$owned_ids[] = $owned_item->id;
+					if ($owned_item->isContainer) $allowed_places[] = "ct_" . $owned_item->id;
+				}
+				if ($character->id_group) { // transfert à un membre du groupe
+					foreach ($repo_characters->getCharactersFromGroup($character->id_group) as $member_id) $allowed_places[] = "pi_" . $member_id;
+				}
+			}
 			$ids = array_filter(array_map("intval", array_keys($post["objet"])));
 			$existing = $repo->getEquipmentByIds($ids);
 			foreach ($post["objet"] as $id => $item) {
 				$order++;
+				if (!in_array((int) $id, $owned_ids, true)) continue; // objet d’un autre, ou transféré entre-temps
 				if ($id && empty($item["Nom"])) {
 					$repo->makeItemOrphan($id); // objet dont le nom a été effacé → objet orphelin
 				} else {
@@ -220,12 +242,13 @@ class Equipment
 
 					$formatted_item["Poids"] = $item["Poids"] !== "" ? (float) $item["Poids"] : null;
 					$formatted_item["Notes"] = strip_tags($item["Notes"]);
-					isset($item["Secret"]) ? $formatted_item["Secret"] = strip_tags($item["Secret"]) : "";
-					$formatted_item["Lieu"] = strip_tags($item["Lieu"]);
-					$formatted_item["Groupe"] = !empty($post["sub-list"][$id]["Groupe"]) ? (int) $post["sub-list"][$id]["Groupe"] : null;
+					if (isset($item["Secret"]) && $character->isGameMaster()) $formatted_item["Secret"] = strip_tags($item["Secret"]);
+					$formatted_item["Lieu"] = in_array($item["Lieu"], $allowed_places, true) ? $item["Lieu"] : $existing[(int) $id]["Lieu"];
+					// partage avec un autre groupe que l’actuel (fiche périmée) : ignoré
+					$shared_group = (int) ($post["sub-list"][$id]["Groupe"] ?? 0);
+					$formatted_item["Groupe"] = $shared_group && $shared_group === $character->id_group ? $shared_group : null;
 					$formatted_item["Ordre"] = (int) $order;
-					// Présence ou non du champ "Secret" au moment de l’inscription en base
-					$formatted_item["MJ"] = (int) $item["MJ"];
+					$formatted_item["MJ"] = $character->id_gm;
 
 					// Détection d’une boucle infinie de contenant (A est dans B qui est lui-même dans A)
 					$creates_loop = false;
@@ -244,7 +267,6 @@ class Equipment
 			}
 
 			// objet créé sur fiche de personnage
-			$post["nouvel-objet"] = $post["nouvel-objet"] ?? [];
 			foreach ($post["nouvel-objet"] as $item) {
 				$formatted_item = [];
 				$formatted_item["Nom"] = trim(strip_tags($item["Nom"]), "* ");
@@ -252,10 +274,10 @@ class Equipment
 				$formatted_item["Poids"] = $item["Poids"] !== "" ? (float) $item["Poids"] : null;
 				$formatted_item["Notes"] = "";
 				$formatted_item["Secret"] = "";
-				$formatted_item["Lieu"] = strip_tags($item["Lieu"]);
+				$formatted_item["Lieu"] = in_array($item["Lieu"], $allowed_places, true) ? $item["Lieu"] : "pi_" . $character->id;
 				$formatted_item["Groupe"] = null;
 				$formatted_item["Ordre"] = 99;
-				$formatted_item["MJ"] = (int) $item["MJ"];
+				$formatted_item["MJ"] = $character->id_gm;
 				if (!empty($formatted_item["Nom"])) {
 					$repo->createEquipment($formatted_item);
 				}
@@ -263,9 +285,17 @@ class Equipment
 
 			// post depuis le gestionnaire du MJ
 			$post["objet-gestionnaire"] = $post["objet-gestionnaire"] ?? [];
+			if ($post["objet-gestionnaire"]) {
+				Firewall::filter(2);
+				$is_admin = $_SESSION["Statut"] === 3;
+				$orphans_gm = []; // id => MJ des orphelins que l’utilisateur peut gérer
+				foreach ($repo->getOrphanEquipment($is_admin ? null : $_SESSION["id"]) as $orphan) $orphans_gm[$orphan->id] = $orphan->id_gm;
+				$gm_characters_id = $is_admin ? $repo_characters->getAllCharacters() : $repo_characters->getCharactersFromGM($_SESSION["id"]);
+			}
 			foreach ($post["objet-gestionnaire"] as $item) {
 				$formatted_item = [];
 				$formatted_item["id"] = (int) $item["id"];
+				if ($formatted_item["id"] && !isset($orphans_gm[$formatted_item["id"]])) continue; // pas (ou plus) un orphelin de ce MJ
 				$formatted_item["Nom"] = trim(strip_tags($item["Nom"]), "* ");
 				$formatted_item["Contenant"] = (int) isset($item["Contenant"]);
 				$formatted_item["Poids"] = $item["Poids"] !== "" ? (float) $item["Poids"] : null;
@@ -274,17 +304,12 @@ class Equipment
 				$formatted_item["Lieu"] = strip_tags($item["Lieu"]);
 				$formatted_item["Groupe"] = null;
 				$formatted_item["Ordre"] = 99;
-				$formatted_item["MJ"] = (int) $item["MJ"];
+				$formatted_item["MJ"] = $orphans_gm[$formatted_item["id"]] ?? $_SESSION["id"];
 
-				// check attribution authorizations
-				$check["owner"] = self::getEquipmentOwnerId($formatted_item["Lieu"]);
-				$gm_characters_id = $repo_characters->getCharactersFromGM($formatted_item["MJ"]);
-				$check["character-group-id"] = $check["owner"] === 0 ? 0 : $repo_characters->getCharacterRef($check["owner"])["id_groupe"];
-				$check["is-test-character"] = $check["character-group-id"] === NULL;
-				$check["gm-has-clearance-for-attribution"] = in_array($check["owner"], $gm_characters_id) || $check["owner"] === 0;
-
-				if (!$check["gm-has-clearance-for-attribution"]) $formatted_item["Lieu"] = "pi_0";
-				if ($check["is-test-character"]) $formatted_item["MJ"] = 0;
+				// attribution à un personnage : l’objet prend son MJ (0 sans groupe)
+				$owner_id = self::getEquipmentOwnerId($formatted_item["Lieu"]);
+				if ($owner_id && in_array($owner_id, $gm_characters_id, true)) $formatted_item["MJ"] = (new Character($owner_id))->id_gm;
+				elseif ($owner_id) $formatted_item["Lieu"] = "pi_0";
 
 				if ($formatted_item["id"] && $formatted_item["Nom"]) {
 					$repo->setEquipment($formatted_item);

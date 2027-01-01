@@ -385,7 +385,7 @@ function color_modifier(int|float $original_score, int|float $actual_score)
 							</label>
 							<label class="ff-fas clr-s-500 group-share-input px-¼" style="cursor: pointer" title="rendre visible pour le groupe">
 								&#xe533;
-								<input type="checkbox" hidden name="sub-list[<?= $sublist["id"] ?>][Groupe]" <?= !empty($sublist["groupe"]) ? "checked" : "" ?> value="<?= $character->id_group ?>" data-ping-all>
+								<input type="checkbox" hidden name="sub-list[<?= $sublist["id"] ?>][Groupe]" <?= !empty($sublist["groupe"]) && $sublist["groupe"] === $character->id_group ? "checked" : "" ?> value="<?= $character->id_group ?>" data-ping-all>
 							</label>
 						<?php } ?>
 					</div>
@@ -406,7 +406,6 @@ function color_modifier(int|float $original_score, int|float $actual_score)
 								<?php } ?>
 								<input hidden name="objet[<?= $item->id ?>][Lieu]" value="<?= htmlspecialchars($item->place) ?>" data-role="item-place">
 								<input hidden name="objet[<?= $item->id ?>][Contenant]" value="<?= $item->isContainer ?>">
-								<input hidden name="objet[<?= $item->id ?>][MJ]" value="<?= $character->id_gm ?>">
 							</div>
 						</details>
 					<?php } ?>

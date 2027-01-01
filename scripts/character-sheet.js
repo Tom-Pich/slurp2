@@ -193,7 +193,6 @@ formEquipment.addEventListener("click", (e) => {
 				<input name="nouvel-objet[${newObjectNumber}][Nom]"	type="text" placeholder = "Nouvel objet">
 				<input name="nouvel-objet[${newObjectNumber}][Poids]" type="text" class="ta-right" placeholder="Pds">
 				<input hidden name="nouvel-objet[${newObjectNumber}][Lieu]" value="${containerWrapper.dataset.place}" data-role="item-place">
-				<input hidden name="nouvel-objet[${newObjectNumber}][MJ]" value="${gmId}">
 			</summary>
 			<div class="italic ta-center mt-½">
 				Enregistrer les modifications avant de pouvoir ajouter des notes

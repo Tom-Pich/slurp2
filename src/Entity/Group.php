@@ -2,6 +2,8 @@
 
 namespace App\Entity;
 
+use App\Repository\CharacterRepository;
+use App\Repository\EquipmentRepository;
 use App\Repository\GroupRepository;
 
 class Group
@@ -31,7 +33,13 @@ class Group
 
 			$repo = new GroupRepository;
 			if ($group["id"]) {
+				$old_id_gm = $repo->getGroup($group["id"])?->id_gm;
 				$repo->updateGroup($group);
+				if ($old_id_gm !== null && $old_id_gm !== $group["MJ"]) {
+					// les possessions suivent le MJ, y compris celles des personnages archivés ou morts
+					$character_ids = (new CharacterRepository)->getCharactersFromGroup($group["id"], false);
+					(new EquipmentRepository)->setCharactersEquipmentGM($character_ids, $group["MJ"]);
+				}
 			} elseif ($group["Nom"]) {
 				unset($group["id"]);
 				$repo->createGroup($group);
