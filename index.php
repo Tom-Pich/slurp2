@@ -331,9 +331,7 @@ elseif ($path_segments[1] === "submit") {
 			Firewall::check(!empty($_POST));
 			$character_id = (int) $_POST["id"];
 			$character = new Character($character_id);
-			if (!$character->checkClearance()) {
-				(new Error404Controller)->show();
-			}
+			Firewall::check($character->checkClearance());
 			Character::updateCharacter($_POST, $_FILES);
 			header('Location: /personnage-gestion?perso=' . $character_id);
 			break;
@@ -352,9 +350,7 @@ elseif ($path_segments[1] === "submit") {
 			Firewall::check(!empty($_POST));
 			$character_id = (int) $_POST["id"];
 			$character = new Character($character_id);
-			if (!$character->checkClearance()) {
-				(new Error404Controller)->show();
-			}
+			Firewall::check($character->checkClearance());
 			Character::updateCharacterPdM($_POST);
 			break;
 
@@ -443,7 +439,13 @@ elseif (in_array($path_segments[1], ["personnage-fiche", "personnage-gestion"]) 
 	Firewall::filter(1);
 	Firewall::check(!empty($_GET["perso"]) && (int) $_GET["perso"]);
 	$character = new Character((int) $_GET["perso"]);
-	if (!$character->checkClearance()) (new Error404Controller)->show();
+	if (!$character->checkClearance()) {
+		$error_page = new Error404Controller;
+		$is_own_dead_character = $character->status === "Mort" && $character->id_player === $_SESSION["id"];
+		if ($is_own_dead_character) $error_page->titleTab = $error_page->titleH1 = $character->name;
+		$error_page->show($is_own_dead_character ? $character : null); // message dédié au joueur du personnage mort
+		die();
+	}
 	$page_name = $path_segments[1];
 	$page_data = $pages_data[$page_name];
 	$page_data["name"] = $page_name;

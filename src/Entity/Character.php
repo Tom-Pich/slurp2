@@ -82,7 +82,8 @@ class Character
 	 * (1) user is admin 
 	 * (2) request made by character owner
 	 * (3) request made by group owner
-	 * (4) request made by gm status and character as no group
+	 * (4) request made by gm status and character as no group \
+	 * personnage mort : admin ou MJ seulement (isGameMaster()), accès refusé à son joueur
 	 * @return bool
 	 */
 	public function checkClearance(): bool
@@ -91,6 +92,8 @@ class Character
 			(new Error404Controller)->show();
 			die();
 		}
+
+		if ($this->status === "Mort") return $this->isGameMaster();
 
 		$is_admin = $_SESSION["Statut"] === 3;
 		$is_character_owner = $this->id_player === $_SESSION["id"];

@@ -39,10 +39,17 @@ function refreshCharacterIfIdle() {
     updateCharacter(characterId);
 }
 
+// ––– accès perdu (personnage mort, session expirée…) : recharge la page pour afficher la vraie 404
+// la promesse jamais résolue évite toute mise à jour ou nouvel essai d’ici là
+function reloadPage() {
+    location.reload();
+    return new Promise(() => {});
+}
+
 // ––– Mise à jour de la fiche de personnage
 function updateCharacter(id) {
     fetch("personnage-fiche?perso=" + id)
-        .then((response) => response.text())
+        .then((response) => (response.status === 404 ? reloadPage() : response.text()))
         .then((response) => {
             updateDOM("main", response)
                 .then(() => showAlert("Personnage mis à jour !", "valid"))
@@ -136,6 +143,7 @@ async function flushEquipment({ keepalive = false } = {}) {
 async function sendEquipment({ keepalive = false } = {}) {
     const { formData, newRows } = buildEquipmentFormData();
     const response = await fetch("/submit/equipment-list", { method: "post", body: formData, keepalive });
+    if (response.status === 404) return reloadPage();
     if (!response.ok) throw new Error("equipment save failed");
     newRows.forEach((row) => (row.dataset.sent = "1"));
 }

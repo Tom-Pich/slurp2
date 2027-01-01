@@ -8,7 +8,6 @@ Suivi commun (moi et l’IA). Règles de gestion : voir `AGENTS.md`, « Suivi de
 
 - Jets de dés côté serveur (modalités en réflexion).
 - Résolution des blessures entièrement en PHP (jets, calcul, cumul aux membres, écriture), pour les personnages en base comme pour les PNJ.
-- Affichage d’un personnage mort ?
 
 ### Réflexion
 
