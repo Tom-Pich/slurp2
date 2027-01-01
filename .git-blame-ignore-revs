@@ -1,0 +1,4 @@
+# Commits à ignorer par git blame
+
+# Passage de tout le dépôt en LF
+0bc79cf5d41dc7da66d48c831ec1ff7d59df5a12
