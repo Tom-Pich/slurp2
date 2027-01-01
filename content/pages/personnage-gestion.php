@@ -46,9 +46,11 @@ unset($_SESSION["import-result"]);
 				<span class="ff-fas">&#xf56f;</span> importer un fichier JSON
 			</button>
 		<?php }
-		if ($import_result) { ?>
-			<ul class="mt-1 <?= $import_result["success"] ? "clr-valid" : "clr-invalid" ?>">
-				<?php if (!$import_result["success"]) { ?><li><b>Import annulé, rien n’a été modifié.</b></li><?php } ?>
+		if ($import_result && $import_result["success"]) { ?>
+			<div hidden data-role="import-success" data-message="<?= htmlspecialchars(implode("<br>", $import_result["messages"])) ?>" data-duration="<?= count($import_result["messages"]) > 1 ? 6000 : 4000 ?>"></div>
+		<?php } elseif ($import_result) { ?>
+			<ul class="mt-1 clr-invalid">
+				<li><b>Import annulé, rien n’a été modifié.</b></li>
 				<?php foreach ($import_result["messages"] as $message) { ?><li><?= htmlspecialchars($message) ?></li><?php } ?>
 			</ul>
 		<?php } ?>

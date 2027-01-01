@@ -4,6 +4,10 @@ require_once "vendor/autoload.php";
 
 ini_set('log_errors', '1');
 ini_set('error_log', __DIR__ . '/php-errors.log'); // fichier protégé par .htaccess
+// après les erreurs d’une requête, ajoute au log son URL et son user-agent
+register_shutdown_function(function () {
+	if (error_get_last()) error_log(sprintf("↳ %s %s | ua=%s", $_SERVER["REQUEST_METHOD"], $_SERVER["REQUEST_URI"], $_SERVER["HTTP_USER_AGENT"] ?? "-"));
+});
 
 use App\Controller\ApiController;
 use App\Controller\CharacterExportController;
@@ -465,8 +469,7 @@ else if ($path_segments[1] === "wiki" && !empty($path_segments[2]) && count($pat
 	if (file_exists($articles_data)) {
 		$articles = include $articles_data;
 	} else {
-		$page = new Error404Controller;
-		$page->show();
+		Firewall::redirect_to_404();
 	}
 
 	if (!empty($articles[$article_name])) {

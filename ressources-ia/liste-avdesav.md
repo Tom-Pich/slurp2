@@ -1,6 +1,6 @@
 # Avantages & Désavantages
 
-_Généré le 25/12/2026 à 17:54_
+_Généré le 01/01/2027 à 08:50_
 
 ---
 
@@ -276,7 +276,7 @@ Il existe de nombreux types de résistance. À chaque type correspond une versio
 - Faim : 1 pt/niv
 - Magie : 4 pts/niv
 - Froid : 1 pt/niv
-- Manque de sommeil : 2 pts/niv
+- Manque de sommeil : 1 pt/niv
 - Maladies : 1 pt/niv
 - Poisons et drogues : 2 pts/niv
 - Psioniques : 2 pts/niv
@@ -709,19 +709,20 @@ La dimension intérieure de la foi – obligations morales, comportement dicté 
 
 Chaque religion ou culte doit décrire le contenu concret de ce désavantage sous la forme d'une liste d'obligations et d'interdits pratiques. Le coût dépend de leur degré de contrainte sur la vie quotidienne du personnage, selon l'échelle habituelle des Traits de caractère (-5 à -15 pts).
 
-### Honnêteté (-5 à -15 pts) [id 119]
+### Honnêteté (-1 à -20 pts) [id 119]
 
-Le personnage obéit à la loi et fait tout son possible pour que les autres personnages la respectent également.
+Le personnage respecte la loi et tient à ce qu’elle soit respectée.
 
-Dans une région où la loi est inexistante, il agira selon les lois de sa culture d’origine. Il est libre de combattre et a le droit de tuer un adversaire au cours d’un duel régulier si la loi le permet, ou en cas de légitime défense, mais il ne se laissera jamais aller à assassiner quelqu’un gratuitement.
+- **-1 (travers)** : il préfère rester dans les clous et désapprouve les écarts, sans plus.
+- **-5** : il respecte la loi, sauf broutilles. Il intervient face à une infraction, mais peut laisser une chance.
+- **-10** : il la respecte même quand cela le dessert, et signale les infractions, qu’elles viennent d’un ami ou non.
+- **-15** : il l’applique à la lettre et dénonce tout, quitte à se mettre en cause.
 
-S’il est emprisonné pour un crime qu’il n’a pas commis, mais est traité de manière décente et a l’assurance d’être jugé, il ne tentera pas de s’évader.
+Là où la loi n’existe pas, il suit celle de sa culture d’origine. Emprisonné à tort, traité décemment et assuré d’être jugé, il ne cherche pas à s’évader. Il peut mentir si cela n’enfreint aucune loi.
 
-Il honore toujours sa parole et en temps de guerre, s’il doit agir de façon « malhonnête » envers l’ennemi, il ne le fera pas de bon cœur.
+L’_Honnêteté_ n’interdit pas la violence que la loi autorise. Les réticences personnelles à se battre ou à tuer relèvent du _Pacifisme_.
 
-Il a de plus la faiblesse de supposer que ses semblables font preuve d’une honnêteté comparable à la sienne, à moins d’avoir la preuve du contraire.
-
-Le personnage a le droit de mentir si cette action n’entraîne aucune infraction à la loi.
+**Option : Présomption d’honnêteté (-5 pts de plus, à partir de -5).** Le personnage suppose les autres aussi honnêtes que lui. Sans preuve, il doit réussir un jet d’_Int_ pour soupçonner quelqu’un. Non cumulable avec _Crédulité_.
 
 ### Pacifisme (-10 à -30 pts) [id 129]
 
@@ -893,7 +894,17 @@ Un _Trait de caractère_ à -15 pts est extrêmement marqué et relève la plupa
 
 ### Trouble émotionnel (-5 à -15 pts) [id 138]
 
-Le personnage a du mal à gérer certaines de ses émotions. Citons, par exemple, la dépendance émotionnelle, la peur du rejet, la peur de l’engagement.
+Dans certaines situations humaines ou affectives, l’émotion prend le dessus sur le jugement du personnage. Le joueur précise la forme du trouble et ce qui le déclenche. Face à ce déclencheur, le personnage doit réussir un jet de Volonté pour ne pas y céder.
+
+**Débordement :** il ne sait pas contenir ses émotions, agréables ou non. Il fond en larmes, s’emballe, se fige ou perd ses moyens. _Exemples de déclencheurs : la souffrance d’autrui, l’injustice, les compliments, les conflits._
+
+**Dépendance affective :** il a besoin d’une personne, ou de l’approbation des autres, au point de s’oublier. Il cède, excuse l’inexcusable et reste sous l’emprise de qui le maltraite. _Exemples : un conjoint, un parent, un mentor, toute figure d’autorité._
+
+**Peur affective :** il redoute ce que les relations peuvent lui faire vivre et agit pour l’éviter, même à ses dépens. _Exemples : le rejet, l’abandon, l’engagement, l’intimité._
+
+**Coût :** voir _Coût des traits de caractère_. À -15 pts, le trouble est pathologique et gouverne la vie du personnage.
+
+**Limites :** si un autre désavantage décrit déjà la contrainte, c’est lui qu’il faut choisir : _Caractériel_ (colère, agressivité), _Timidité_ (gêne face aux étrangers), _Phobies_ (peur d’un objet ou d’une situation non affective), _Passion_ (sentiment fort pour une personne ou une idée, sans perte de jugement), _Jalousie_, _Dépression_, _Maniaco-dépressif_.
 
 ## Caractéristiques secondaires
 

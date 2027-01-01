@@ -71,7 +71,7 @@ Certains _Traits de caractère_ ne peuvent donc, par essence, qu’être des _Tr
 
 #### Traits de caractère vertueux
 
-Les traits de caractères vertueux (_Charitable_, _Honnête_, _Sens du devoir_, _Pacifique_, _Respect de la vérité_) constituent un moyen « facile » de gagner des points de personnage si le personnage n’est pas une crapule sans foi ni loi. Pensez-y au moment de sa création.
+Les traits de caractère vertueux (_Charitable_, _Honnêteté_, _Sens du devoir_, _Pacifisme_, _Respect de la vérité_) donnent au personnage une morale, et des points en échange. Un personnage qui n’en a aucun n’est tenu par rien : s’il a une morale, inscrivez-la sur sa fiche. Selon le cadre, certains sont exclus (un voleur n’est pas honnête).
 
 #### Coût des traits de caractères
 

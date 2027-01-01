@@ -11,7 +11,6 @@ Suivi commun (moi et l’IA). Règles de gestion : voir `AGENTS.md`, « Suivi de
 - L’IA doit pouvoir exécuter les fonctions PHP des règles. Vérifié en local : `burstHits()`, `getWoundEffects()`.
 - Résolution des blessures entièrement en PHP (jets, calcul, cumul aux membres, écriture), pour les personnages en base comme pour les PNJ.
 - Affichage d’un personnage mort ?
-- Affichage de la confirmation d’import → pourquoi "li" ? Rendre plus visible
 
 ### Réflexion
 
@@ -56,10 +55,8 @@ Suivi commun (moi et l’IA). Règles de gestion : voir `AGENTS.md`, « Suivi de
 ### Réflexion
 
 - Table de localisation pour une créature non humanoïde (quadrupède ou instectoïde/arachnoïde, + autre ?)
-- Limiter les jets demandés aux humains : de 5 par attaque à 2 ou 3 (initiative, attaque, défense), le reste découlant de la ΔMR, des options, de l’arme et des protections.
 - Dégâts selon la ΔMR. Idée : nombre de dés × (ΔMR + 1) + modificateur (attaque 14 contre défense 11, code 2d : 12,2 points en moyenne contre 7). Proposition : nombre de dés × (1 + ΔMR ÷ 2), environ 7,1.
 - Grandes tables de résultats aléatoires, façon _Rolemaster_.
-- Jouer sans le site : est-ce possible et souhaitable ? Proposition : pas de second système, un mode dégradé d’une page (3d6, marge de réussite, jugement du MJ). Autre piste : équipement minimum (ordinateur du MJ, téléphones des joueurs).
 - Assommer avec une matraque : règle spécifique
 - Cumul Acouphènes et Insomnies
 - Désavantage Migraines.

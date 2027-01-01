@@ -156,6 +156,7 @@ Lire `ressources-ia/01-base-systeme.md`, `02-creation-personnage.md`, puis **en 
 
 Règles de choix :
 
+- **Rien n’est sous-entendu** : tout ce qui a un effet en termes de règles s’achète, même si le métier, le milieu ou le background le rendent évident (la _Légitime défense_ d’un policier est un _Pacifisme_ à prendre). Objectifs : une fiche claire et des PJ équilibrés en points.
 - **Noms exacts des listes**, avec variante, niveau, objet et coût, puis la justification, avec le numéro de la question s’il y a lieu : `- Sens du devoir envers son capitaine (-10) – question 4`. Ne pas préciser « loyauté » ou « conviction » : l’objet du _Sens du devoir_ suffit.
 - **Un désavantage peut être pris plusieurs fois**, avec des objets différents (_Sens du devoir_ envers ses collègues, et envers son métier). En revanche, une même contrainte n’est comptée qu’une fois. _Devoir_ (obligation imposée) et _Sens du devoir_ (conviction) sont deux choses distinctes.
 - **-40 pts de désavantages est un repère, pas un plafond.** Au-delà, vérifier que le personnage reste jouable et cohérent, et le signaler.

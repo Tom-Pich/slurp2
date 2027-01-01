@@ -2,12 +2,17 @@ import { qs, qsa, ce } from "./lib/dom-utils.js";
 import { updateDOM } from "./update-dom.js";
 import { Message, createSocket } from "./ws-utilities.js";
 import { activateDialogs, showSpinningWheel, hideSpinningWheel } from "./main-utilities.js";
+import { showAlert } from "./lib/alert.js";
 
 const form = qs("#noyau");
 const sessionId = form.dataset.sessionId;
 const wsKey = form.dataset.wsKey;
 const characterId = qs("[name=id]").value;
 const saveBtn = qs("[type=submit]");
+
+// Successful JSON import (errors stay displayed in the page)
+const importSuccess = qs("[data-role=import-success]");
+if (importSuccess) showAlert(importSuccess.dataset.message, "valid", Number(importSuccess.dataset.duration));
 
 // Web Socket character ping sender
 const ws = createSocket();

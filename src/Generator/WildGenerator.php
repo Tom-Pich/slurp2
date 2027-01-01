@@ -10,7 +10,7 @@ class WildGenerator
 	static function generateResult(array $parameters)
 	{
 		//return json_encode($parameters);
-		$category = $parameters["category"];
+		$category = $parameters["category"] ?? "";
 		$use_ai = isset($parameters["use-ai"]);
 		$file = null;
 		$subcategory = null;
@@ -25,7 +25,8 @@ class WildGenerator
 
 		// chargement du fichier et de l’éventuel sous-tableau
 		$file_path = __DIR__ . "/tables/$file.php";
-		if (!is_file($file_path)) return "<i>Catégorie non valide</i>";
+		// $file vient du visiteur : nom simple uniquement, pas de chemin (../)
+		if (!preg_match('/^[\w-]+$/D', (string) $file) || !is_file($file_path)) return "<i>Catégorie non valide</i>";
 		$table = include $file_path;
 		if ($subcategory) {
 			if (!isset($table[$subcategory])) return "<i>Sous-catégorie non valide</i>";

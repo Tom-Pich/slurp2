@@ -310,7 +310,7 @@ $repo = new SkillRepository;
 		<p>Certains <i>Traits de caractère</i> ne peuvent donc, par essence, qu’être des <i>Travers</i> (Modeste, Discret&hellip;).</p>
 
 		<h4>Traits de caractère vertueux</h4>
-		<p>Les traits de caractères vertueux (<i>Charitable</i>, <i>Honnête</i>, <i>Sens du devoir</i>, <i>Pacifique</i>, <i>Respect de la vérité</i>) constituent un moyen « facile » de gagner des points de personnage si le personnage n’est pas une crapule sans foi ni loi. Pensez-y au moment de sa création.</p>
+		<p>Les traits de caractère vertueux (<i>Charitable</i>, <i>Honnêteté</i>, <i>Sens du devoir</i>, <i>Pacifisme</i>, <i>Respect de la vérité</i>) donnent au personnage une morale, et des points en échange. Un personnage qui n’en a aucun n’est tenu par rien : s’il a une morale, inscrivez-la sur sa fiche. Selon le cadre, certains sont exclus (un voleur n’est pas honnête).</p>
 
 		<h4>Coût des traits de caractères</h4>
 		<p><b>Travers (-1 pt) :</b> tendance légère, qui ne gêne pas le personnage. Compté comme un <i>Travers</i> (voir plus loin) et non comme un <i>Désavantage</i>.</p>

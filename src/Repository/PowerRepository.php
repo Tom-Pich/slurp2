@@ -77,7 +77,7 @@ class PowerRepository extends AbstractRepository
 		return array_values(array_filter($categories)); // strip empty values and re-index
 	}
 
-	public function getDistinctDomains(string $origin = null): array
+	public function getDistinctDomains(?string $origin = null): array
 	{
 		if ($origin) {
 			$query = $this->db->prepare("SELECT DISTINCT Domaine FROM pouvoirs WHERE Origine = ? ORDER BY Domaine");

@@ -7,6 +7,7 @@ use App\Entity\Attribute;
 use App\Entity\Character;
 use App\Entity\Equipment;
 use App\Rules\WoundController;
+use App\Lib\Firewall;
 use App\Generator\NPCGenerator;
 use App\Rules\ObjectController;
 use App\Generator\WildGenerator;
@@ -178,6 +179,7 @@ class ApiController
 	{
 		$avdesav_repo = new AvDesavRepository;
 		$avdesav = $avdesav_repo->getAvDesav($id);
+		Firewall::check($avdesav !== null);
 		$avdesav_array = get_object_vars($avdesav);
 		$this->response["data"] = $avdesav_array;
 		$this->response["data"]["displayCost"] = $avdesav->displayCost();
@@ -188,6 +190,7 @@ class ApiController
 	{
 		$spell_repo = new SpellRepository;
 		$spell = $spell_repo->getSpell($id);
+		Firewall::check($spell !== null);
 		$spell_array = get_object_vars($spell);
 		$this->response["data"] = $spell_array;
 		$this->response["data"]["fullDescription"] = $spell->getFullDescription();
@@ -198,6 +201,7 @@ class ApiController
 	{
 		$creature_repo = new CreatureRepository;
 		$creature = $creature_repo->getCreature($id);
+		Firewall::check($creature !== null);
 		$creature_array = get_object_vars($creature);
 		$this->response["data"] = $creature_array;
 		$this->response["data"]["fullDescription"] = $creature->getFullDescription();
