@@ -56,7 +56,7 @@ usort($characters, function ($a, $b) use ($statusOrder) {
 		foreach ($liste_objets_orphelins as $objet) { ?>
 			<div class="grid single-item-wrapper gap-½-1">
 				<div class="ta-right fs-300" style="grid-area: id; align-self: center" title="id de l’objet"><?= $objet->id ?></div>
-				<input type="text" name="objet-gestionnaire[<?= $n ?>][Nom]" value="<?= $objet->name ?>" placeholder="Nom de l’objet" style="grid-area: name" title="Nom de l’objet">
+				<input type="text" name="objet-gestionnaire[<?= $n ?>][Nom]" value="<?= htmlspecialchars($objet->name) ?>" placeholder="Nom de l’objet" style="grid-area: name" title="Nom de l’objet">
 				<div class="flex-s ai-center">
 					<label class="ff-fas" title="contenant ?">
 						&#xf187;
@@ -64,9 +64,9 @@ usort($characters, function ($a, $b) use ($statusOrder) {
 					</label>
 				</div>
 				<input type="text" name="objet-gestionnaire[<?= $n ?>][Poids]" value="<?= $objet->weight ?>" class="ta-center" placeholder="Pds" title="poids">
-				<input type="text" name="objet-gestionnaire[<?= $n ?>][Lieu]" value="<?= $objet->place ?>" class="ta-center" placeholder="Lieu" title="code lieu">
-				<input type="text" name="objet-gestionnaire[<?= $n ?>][Notes]" value="<?= $objet->notes ?>" placeholder="Notes" style="grid-area: notes" title="Notes visibles par le joueur">
-				<input type="text" name="objet-gestionnaire[<?= $n ?>][Secret]" value="<?= $objet->secret ?>" class="clr-invalid" placeholder="Notes du MJ" style="grid-area: notes-mj" title="Notes secrètes du MJ">
+				<input type="text" name="objet-gestionnaire[<?= $n ?>][Lieu]" value="<?= htmlspecialchars($objet->place) ?>" class="ta-center" placeholder="Lieu" title="code lieu">
+				<input type="text" name="objet-gestionnaire[<?= $n ?>][Notes]" value="<?= htmlspecialchars($objet->notes ?? "") ?>" placeholder="Notes" style="grid-area: notes" title="Notes visibles par le joueur">
+				<input type="text" name="objet-gestionnaire[<?= $n ?>][Secret]" value="<?= htmlspecialchars($objet->secret ?? "") ?>" class="clr-invalid" placeholder="Notes du MJ" style="grid-area: notes-mj" title="Notes secrètes du MJ">
 				<input hidden name="objet-gestionnaire[<?= $n ?>][id]" value="<?= $objet->id ?>">
 				<input hidden name="objet-gestionnaire[<?= $n ?>][MJ]" value="<?= $_SESSION["id"] ?>">
 			</div>

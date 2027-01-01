@@ -30,37 +30,11 @@ class ApiController
 		$this->sendResponse();
 	}
 
-	public function getWeaponDamages(int $for, string $notes, ?string $hands = null)
+	public function getWeaponDamages(int $for, string $notes, string $hands = "1M")
 	{
-		$display_also_1M = false;
-		preg_match_all('/[TBP]\.[te]([\+-][0-9]+){0,}/', $notes, $matches);
-		$dice_codes = $matches[0];
-		if (str_contains($notes, "†")) {
-			$display_also_1M = true; // display 1M and 2M-opt damages on character sheet
-			$hands = "2M-opt";
-		} elseif (str_contains($notes, "‡")) {
-			$hands = "2M";
-		}
-		$damages = [];
-		foreach ($dice_codes as $code) {
-			$damage = Equipment::evaluateDamages($for, $code, $hands);
-			$damages[] = $damage;
-		}
-		$stringified_damages = join("/", $damages);
-
-		if ($display_also_1M) {
-			$damages_1M = [];
-			foreach ($dice_codes as $code) {
-				$damage = Equipment::evaluateDamages($for, $code, "1M");
-				$damages_1M[] = $damage;
-			}
-			$stringified_1M_damages = join("/", $damages_1M);
-			if (!empty($stringified_1M_damages)) {
-				$stringified_damages = $stringified_1M_damages . " (1M) – " . $stringified_damages . " (2M)";
-			}
-		}
-
-		$this->response["data"] = ["damages" => $stringified_damages];
+		preg_match_all(Equipment::DAMAGE_CODE_PATTERN, $notes, $matches);
+		$damages = array_map(fn($code) => Equipment::evaluateDamages($for, $code, $hands), $matches[0]);
+		$this->response["data"] = ["damages" => join("/", $damages)];
 		$this->sendResponse();
 	}
 

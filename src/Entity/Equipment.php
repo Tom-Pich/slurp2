@@ -10,6 +10,8 @@ use App\Repository\EquipmentRepository;
 
 class Equipment
 {
+	public const DAMAGE_CODE_PATTERN = '/[TBP]\.[te]([\+-][0-9]+)*/'; // ex. T.t+1, P.e-2
+
 	// id, Nom, Contenant, Poids, Notes, Secret, Lieu, Groupe, Ordre
 
 	public ?int $id;
@@ -297,6 +299,28 @@ class Equipment
 			$repo->rollBack();
 			throw $e; // ne pas avaler l'erreur
 		}
+	}
+
+	/**
+	 * notes de l’objet, avec les codes de dégâts remplacés par les dégâts effectifs
+	 * † : maniement à deux mains optionnel (dégâts à 1 et 2 mains) ; ‡ : obligatoire (dégâts à 2 mains)
+	 */
+	public function getNotesWithDamages(int $for): string
+	{
+		$notes = $this->notes ?? "";
+		if (!preg_match(self::DAMAGE_CODE_PATTERN, $notes)) return $notes;
+
+		$optional_2M = str_contains($notes, "†");
+		$mandatory_2M = !$optional_2M && str_contains($notes, "‡");
+
+		$notes = preg_replace_callback(self::DAMAGE_CODE_PATTERN, function ($matches) use ($for, $optional_2M, $mandatory_2M) {
+			$code = $matches[0];
+			if ($optional_2M) return self::evaluateDamages($for, $code, "1M") . " (1M) / " . self::evaluateDamages($for, $code, "2M-opt") . " (2M)";
+			if ($mandatory_2M) return self::evaluateDamages($for, $code, "2M") . " (2M)";
+			return self::evaluateDamages($for, $code);
+		}, $notes);
+
+		return trim(preg_replace('/\s*[†‡]/u', "", $notes)); // symboles devenus inutiles
 	}
 
 	public static function evaluateDamages(int $for, string $code, string $hands = "1M")

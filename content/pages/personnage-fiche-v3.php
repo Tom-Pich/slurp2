@@ -9,6 +9,7 @@ $character_uses_pdm = $character->special_traits["magerie"] || $character->speci
 $attributes_names = ["For", "Dex", "Int", "San", "Per", "Vol"];
 $pdx_names = ["PdV", "PdF", "PdM", "PdE"];
 $compact = $page->displayStyle === "compact";
+$damage_strength = (int) max($character->attributes["For"] + $character->modifiers["Dégâts"], 0); // force pour les dégâts des armes
 
 $members_nb = count($character->group_members);
 if ($members_nb === 0) $group_size = "none";
@@ -175,9 +176,6 @@ function color_modifier(int|float $original_score, int|float $actual_score)
 			</div>
 			</p>
 		<?php } ?>
-
-		<!-- pour calcul dégâts armes (character.js) -->
-		<div id="for-deg" hidden><?= $character->attributes["For"] + $character->modifiers["Dégâts"] ?></div>
 	</fieldset>
 
 	<!-- Portraits -->
@@ -397,16 +395,16 @@ function color_modifier(int|float $original_score, int|float $actual_score)
 						/* $n_obj++ */ ?>
 						<details class="items-list" id="item-<?= $item->id ?>" data-role="item-wrapper">
 							<summary class="grid ai-center">
-								<div class="ff-fas fs-300" draggable="true" data-role="item-grip">&#xf58e;</div>
-								<input name="objet[<?= $item->id ?>][Nom]" type="text" value="<?= $item->name ?>" placeholder="Nouvel objet" <?= $item->isContainer ? "class=\"fw-600\"" : "" ?>>
+								<div class="ff-fas fs-300 <?= $item->notes ? "clr-p-500" : "" ?>" draggable="true" data-role="item-grip">&#xf58e;</div>
+								<input name="objet[<?= $item->id ?>][Nom]" type="text" value="<?= htmlspecialchars($item->name) ?>" title="<?= htmlspecialchars($item->getNotesWithDamages($damage_strength)) ?>" placeholder="Nouvel objet" <?= $item->isContainer ? "class=\"fw-600\"" : "" ?>>
 								<input name="objet[<?= $item->id ?>][Poids]" title="poids" type="text" value="<?= $item->weight ?>" class="ta-right <?= $item->isContainer ? "clr-grey-700" : "" ?>" required placeholder="Pds">
 							</summary>
 							<div class="grid">
-								<input name="objet[<?= $item->id ?>][Notes]" type="text" value="<?= $item->notes ?>" placeholder="Notes" data-role="item-notes">
+								<input name="objet[<?= $item->id ?>][Notes]" type="text" value="<?= htmlspecialchars($item->notes ?? "") ?>" placeholder="Notes">
 								<?php if ($_SESSION["Statut"] >= 2 && ($character->id_gm === $_SESSION["id"] || !$character->id_gm)) { ?>
-									<input name="objet[<?= $item->id ?>][Secret]" type="text" value="<?= $item->secret ?>" placeholder="Notes du MJ" class="clr-invalid" data-role="item-notes">
+									<input name="objet[<?= $item->id ?>][Secret]" type="text" value="<?= htmlspecialchars($item->secret ?? "") ?>" placeholder="Notes du MJ" class="clr-invalid">
 								<?php } ?>
-								<input hidden name="objet[<?= $item->id ?>][Lieu]" value="<?= $item->place ?>" data-role="item-place">
+								<input hidden name="objet[<?= $item->id ?>][Lieu]" value="<?= htmlspecialchars($item->place) ?>" data-role="item-place">
 								<input hidden name="objet[<?= $item->id ?>][Contenant]" value="<?= $item->isContainer ?>">
 								<input hidden name="objet[<?= $item->id ?>][MJ]" value="<?= $character->id_gm ?>">
 							</div>
@@ -553,7 +551,7 @@ function color_modifier(int|float $original_score, int|float $actual_score)
 	<ol>
 		<li>Entrez dans les <b>notes</b> de l’objet le ou les <b>codes de dégâts</b> de l’arme <i>tels que</i> donnés dans les règles (ex. P.e+1, T.t-2, B.t…), en tenant compte d’un éventuel bonus de qualité ou de magie.</li>
 		<li>Pour une <b>arme maniée à deux mains</b>, si le maniement à deux mains est optionnel, insérez le caractère † dans les notes (n’importe où). S’il est obligatoire, entrez le caractère ‡.</li>
-		<li>Vous pouvez lire la <b>valeur des dégâts calculés</b> (le cas échéant) en survolant les notes avec le curseur.</li>
+		<li>Vous pouvez lire la <b>valeur des dégâts calculés</b> (le cas échéant) en survolant le nom de l’objet avec le curseur. La poignée <span class="ff-fas clr-p-500">&#xf58e;</span> est colorée si l’objet a des notes.</li>
 	</ol>
 
 	<p>

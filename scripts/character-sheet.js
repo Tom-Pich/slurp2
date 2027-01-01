@@ -3,7 +3,6 @@ import { calculate, int, trimModifier, explicitSign } from "./utilities.js";
 import { Message, createSocket } from "./ws-utilities.js";
 import { updateDOM } from "./update-dom.js";
 import { roll, scoreTester } from "./dice-utilities.js";
-import { fetchWeaponDamages } from "./fetch-utilities.js";
 import { showAlert } from "./lib/alert.js";
 
 const sessionId = qs("#ws-data").dataset.sessionId;
@@ -367,15 +366,6 @@ document.addEventListener("keydown", (e) => {
 // leaving the page or hiding the tab: last chance to save
 document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden" && dirty) flushEquipment({ keepalive: true });
-});
-
-// get weapon damage on hover
-const itemNotes = qsa("[data-role=item-notes]");
-itemNotes.forEach((note) => {
-    note.addEventListener("mouseover", async (e) => {
-        if (e.target.value === "") return;
-        e.target.title = await fetchWeaponDamages(qs("#for-deg").innerText, e.target.value);
-    });
 });
 
 // ––– Gestion des PdM ––––––––––––––––––––––––––––––––––
