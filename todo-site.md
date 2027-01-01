@@ -11,6 +11,7 @@ Suivi commun (moi et l’IA). Règles de gestion : voir `AGENTS.md`, « Suivi de
 - L’IA doit pouvoir exécuter les fonctions PHP des règles. Vérifié en local : `burstHits()`, `getWoundEffects()`.
 - Résolution des blessures entièrement en PHP (jets, calcul, cumul aux membres, écriture), pour les personnages en base comme pour les PNJ.
 - Affichage d’un personnage mort ?
+- Affichage de la confirmation d’import → pourquoi "li" ? Rendre plus visible
 
 ### Réflexion
 
@@ -23,6 +24,7 @@ Suivi commun (moi et l’IA). Règles de gestion : voir `AGENTS.md`, « Suivi de
 
 - Fusionner fiche et gestionnaire en une seule interface, plus intuitive et fluide.
 - `processCharacter` : regrouper les requêtes des pouvoirs (1 à 2 par pouvoir), utile seulement aux personnages qui en ont beaucoup.
+- Envoyer le JSON du questionnaire par mail pour éviter les écrasements ?
 
 **Jets et IA**
 
@@ -41,13 +43,15 @@ Suivi commun (moi et l’IA). Règles de gestion : voir `AGENTS.md`, « Suivi de
 **Scénarios** (rendu et arborescence, tous les `scenarii/`)
 
 - Classe dédiée pour les encadrés de détails (« Si les PJ demandent le passeport d’Helen… »).
-- Disposition en trois colonnes : sommaire cliquable (avec, à confirmer, une ligne par section), scénario, photos et encadrés (comme les pages Wiki ou `spc/`).
+- Disposition en trois colonnes : sommaire cliquable (avec, à confirmer, quelques mots-clés par section, pour retrouver vite une info en séance), scénario, photos et encadrés (comme les pages Wiki ou `spc/`).
 - Affichage sur téléphone.
 - Synthèse par scénario pour un MJ qui ne le connaît pas : grandes lignes (sans spoiler), points d’attention.
 
 ## Règles
 
 ### Décidé
+
+- **Prioritaire** : clarifier les autres désavantages vertueux (Charitable, Code de conduite, Dévotion, Pacifisme, Respect de la vérité, Sens de l’honneur, Sens du devoir, Vœu), comme _Honnêteté_ : repères par niveau (-1 à -15), option pour les effets qui ne vont pas de soi, aucun empiètement entre désavantages.
 
 ### Réflexion
 

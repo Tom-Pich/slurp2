@@ -5,7 +5,7 @@ define("DB_ACTIVE", true);
 define("GENERIC_PASSWORD", $_ENV["GENERIC_PASSWORD"]);
 define("SESSION_DURATION", 10800); // 3h
 define("VERSION", "3.40.2"); // 3.40 : Amélioration table de jeu
-define("DATE_VERSION", "décembre 2026");
+define("DATE_VERSION", "janvier 2027");
 define("PRODUCTION", true); // run webpack before switching to true (use mignified scripts)
 define("SKILL_VERSION", 2); // v3 : coût GURPS 4 → niv max +7 (trop peu cher !)
 define("CHARACTER_SHEET_VERSION", 3);

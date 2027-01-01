@@ -59,6 +59,7 @@ Section par section : chacune est rédigée d’un trait, sans validation en cou
 - Annexes dans `<details class="appendice">` (`<h3>`), chaque annexe en `<details>` `<h4>`, sous-parties en `<h5>`.
 - **Commentaire `<!-- titre -->` juste au-dessus de chaque `<details>`**, pour naviguer dans le source.
 - Pas de numéro dans les titres de scène (l’ordre dépend des joueurs) ; renvoi entre scènes par leur titre entre guillemets.
+- **Un seul endroit par information**, scènes et annexes comprises, avec des renvois ailleurs : en séance, le MJ doit la trouver vite. Ce qui revient dans plusieurs scènes ou dialogues (version officielle, témoignage, document) a son texte là où le MJ le cherchera d’instinct (souvent Contexte & causes ou une annexe).
 - Classes : `div.description` (texte à lire), `p.italic` (objectifs), `div.border.p-½` (encadré des indices, avec `p.fw-700` pour le libellé « Indices »), `details.border.p-½` (détails secondaires d’une scène), `.clr-red` (voir `scenarii/AGENTS.md`, « Rouge » et « [À valider] »), `.comment` (notes du MJ).
 
 ### Contexte & causes
@@ -96,7 +97,6 @@ Ce qui se passe si les PJ ne font rien. Tous les scénarios n’en appellent pas
 
 - **Structure souple** : une entrée par sujet que le MJ voudra retrouver en séance : PNJ, lieu, chronologie, mais aussi événement passé, organisation, famille, coutume… Le gabarit n’impose aucun découpage.
 - **Équilibre entre nombre d’entrées et lisibilité** : un sujet étoffé, ou dispersé entre plusieurs endroits, reçoit sa propre entrée ; les sujets courts de même nature se regroupent (« Autres PNJ »). Ni fourre-tout, ni série d’entrées de trois lignes.
-- **Un seul endroit par information**, avec des renvois ailleurs.
 - **Ordre** : le temps (chronologies), les PNJ, les lieux, puis le reste.
 - **Scène ou annexe ?** Se demander : est-ce **toujours vrai**, à n’importe quel moment du scénario ?
   - **Oui → annexe** : accès à un lieu, disposition des pièces, mobilier et contenu ordinaire ; domicile, habitudes et savoir d’un PNJ.

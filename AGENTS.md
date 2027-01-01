@@ -29,6 +29,7 @@ Les listes de `ressources-ia/` (compétences, avantages/désavantages, sorts) so
 ## Principes
 
 - **Aucun fichier de code modifié sans mon accord explicite.** Lire et exécuter du code en local est permis ; les scripts d’essai vont dans le dossier temporaire, pas dans le dépôt.
+- **Signale les skills chargés** : juste après le chargement d’un skill, que je l’aie appelé ou que tu l’aies choisi, dis-le-moi en une ligne (son nom, et pourquoi).
 - **Évolution par couches successives**, pas de refonte totale : le site reste utilisable en permanence.
 - **PHP gère les règles et les jets de dés, JS l’affichage.** C’est l’objectif : beaucoup de jets sont encore faits en JS.
 

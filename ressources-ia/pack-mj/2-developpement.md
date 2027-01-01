@@ -1,6 +1,6 @@
 # Pack MJ : mode développement
 
-Version du pack : 2026-12-29
+Version du pack : 2026-12-31
 
 À utiliser avec `00-demarrage.md`, qui contient les règles communes et le modèle de carnet. Si tu ne l’as pas, demande-le au MJ.
 
@@ -127,6 +127,8 @@ Bref : quelques conséquences selon ce qu’ont fait les PJ. *(Selon le cas)* de
 - **PNJ principaux** : physique, caractère, ce qu’il veut, ce qu’il craint, ce qu’il sait, comment le jouer selon l’attitude des PJ.
 - **PNJ secondaires** : une ligne chacun. *(Selon le cas)* quelques noms en réserve pour improviser.
 - **Lieux** : disposition, accès, ambiance, distances utiles.
+
+**Découpage libre** : une entrée par sujet que le MJ voudra retrouver en séance, y compris un événement passé, une organisation, une famille ou une coutume. Un sujet étoffé ou dispersé a sa propre entrée ; les sujets courts de même nature se regroupent. Chaque information figure à un seul endroit. Ordre : chronologie, PNJ, lieux, puis le reste.
 
 **Scène ou annexe ?** Ce qui reste vrai pendant tout le scénario va en annexe (plan d’une maison, habitudes d’un PNJ). Ce qui dépend du moment va dans la scène (événement, trace, indice). Ne recopie pas : renvoie.
 

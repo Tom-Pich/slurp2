@@ -122,7 +122,7 @@ Adapter ces thèmes au personnage et au contexte du scénario (s’il existe), e
 | Un inconnu demande de l’aide | _Charitable_ |
 | On l’insulte en public | _Sens de l’honneur_, _Code de conduite_ |
 
-Seule la réponse la plus marquée donne le désavantage ; les réponses modérées donnent au plus un travers.
+Seule la réponse la plus marquée donne le désavantage ; une réponse modérée donne un travers ou le premier niveau du désavantage (-5), selon ce qu’elle contraint en jeu.
 
 **Atouts et défauts** : le choix doit rester très ouvert, une dizaine de pistes pour chacun, plus « aucun ».
 

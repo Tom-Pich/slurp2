@@ -1,6 +1,6 @@
 # Pack MJ : mode yolo
 
-Version du pack : 2026-12-29
+Version du pack : 2026-12-31
 
 À utiliser avec `00-demarrage.md`, qui contient les règles communes et le modèle de carnet. Si tu ne l’as pas, demande-le au MJ.
 

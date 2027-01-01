@@ -1,6 +1,6 @@
 # Pack MJ : créer un scénario de JdR avec une IA
 
-Version du pack : 2026-12-29
+Version du pack : 2026-12-31
 
 Ce fichier est pour toi, le MJ. Les autres sont destinés à l’IA : tu n’as pas besoin de les lire.
 

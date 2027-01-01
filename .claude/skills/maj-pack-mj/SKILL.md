@@ -29,7 +29,7 @@ Objectif : faire profiter le pack des progrès de mes skills et des retours d’
    tar tzf .claude/skills/maj-pack-mj/reference.tar.gz | while read -r f; do diff -u "$ref/$f" "$f"; done
    ```
 
-3. Lire **en entier** le pack et les sources modifiées. Vérifier aussi si un nouveau skill de scénario mériterait sa place dans le pack.
+3. Lire **en entier** le pack et les sources modifiées. Vérifier aussi si un nouveau skill de scénario mériterait sa place dans le pack (ceux déjà écartés sont listés dans `suivi.md`).
 
 ## 2. Me questionner
 
