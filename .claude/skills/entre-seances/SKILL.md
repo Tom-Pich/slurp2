@@ -1,6 +1,6 @@
 ---
 name: entre-seances
-description: Travail sur un scénario de JdR (scenarii/) déjà en partie joué, entre deux séances — bilan de la séance jouée, intégration de seance.md, justification des faits improvisés, ajustement de la suite selon ce que les PJ ont fait, su ou manqué, mise à jour de l’état d’avancement, intégration de nouvelles idées du MJ, ajout de précisions, réorganisation de 2-scenario.html, clôture d’un épisode de campagne. À utiliser quand le MJ veut faire le point après une séance, ajuster, compléter ou réorganiser un scénario en cours de jeu, préparer la séance suivante, ou clore un épisode de campagne.
+description: Travail sur un scénario de JdR (scenarii/) déjà en partie joué, entre deux séances — bilan de la séance jouée, intégration de seance.md, justification des faits improvisés, ajustement de la suite selon ce que les PJ ont fait, su ou manqué, mise à jour de l’état d’avancement, intégration de nouvelles idées du MJ, ajout de précisions, réorganisation de 2-scenario.html, clôture d’un scénario terminé ou d’un épisode de campagne. À utiliser quand le MJ veut faire le point après une séance, ajuster, compléter ou réorganiser un scénario en cours de jeu, préparer la séance suivante, ou clore un scénario terminé ou un épisode de campagne.
 ---
 
 # Entre deux séances
@@ -80,7 +80,21 @@ Toujours préciser **qui** a fait quoi (« la fouille de la chambre par Rhys »,
 
 Ce sont des rappels, pas un résumé du scénario : renvoyer aux scènes par leur titre. Rien d’inventé qui ne soit signalé. Après la séance, cette section devient le bilan : dater le titre, remplacer les rappels, reporter dans la nouvelle section N+1 ceux qui restent valables.
 
-## 6. Fin d’un épisode de campagne
+## 6. Clôture
+
+Le scénario est terminé : plus de suite à préparer, donc ni ajustement de la suite, ni section « Séance N+1 ».
+
+### Dans tous les cas
+
+1. **Questions en suspens** : demander au MJ, en une seule liste, ce que `seance.md` ne dit pas (ce qui a été joué ou non, sort des PNJ, ce que les joueurs n’ont jamais su).
+2. **Dernier bilan** (§ 5), titré « (dernière, scénario terminé) ». Il remplace la section « Séance N+1 ». À la place de « Pas encore » : **Jamais vu ou jamais su**, et le sort des PNJ tel qu’il a été dit aux joueurs (« pas évoqué » est une réponse valable : ne rien inventer).
+3. **Ce qui a bien marché en jeu** : hors campagne, le reporter dans le scénario pour un autre groupe (détails improvisés, scènes inattendues, cas non prévus), rédigé en cas possible (« si les PJ… »), jamais comme le déroulement attendu.
+4. **`seance.md`** : vidé, puis supprimé après accord (§ 4).
+5. **État d’avancement** : indiquer « scénario terminé » et la date, dans `0-contexte.md` (pour le groupe concerné, s’il y en a plusieurs).
+
+Si un autre groupe doit encore jouer le scénario, s’arrêter là : le reste du dossier sert toujours.
+
+### Épisode de campagne
 
 Quand l’épisode est terminé, rappeler au MJ ce qui n’est pas encore fait, dans cet ordre :
 
@@ -92,5 +106,7 @@ Quand l’épisode est terminé, rappeler au MJ ce qui n’est pas encore fait, 
 6. **`0-contexte.md`** : état d’avancement, et ressources à lire si elles changent.
 
 ## 7. Fin de session
+
+(Scénario terminé : § 6, sans section « Séance N+1 ».)
 
 Bilan à jour, section « Séance N+1 » rédigée (ou mise à jour, si le travail de la session change les points d’attention), renvois entre scènes et annexes vérifiés, [À valider] restants et passages en rouge rappelés au MJ.

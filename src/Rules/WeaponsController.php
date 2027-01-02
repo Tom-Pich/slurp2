@@ -52,7 +52,8 @@ class WeaponsController
 		['nom' => 'Lance de joute', 'deg' => 'P.e+3', 'Fm' => 12, 'pds' => 3, 'cat' => 'divers', 'prix' => [NULL],],
 		['nom' => 'Lance-javelot', 'deg' => 'P.t+1, 10/F×2', 'Fm' => 7, 'pds' => 1, 'cat' => 'exclu', 'prix' => [NULL],],
 		['nom' => 'Lance-pierre', 'deg' => 'B.t, 15/F×3', 'Fm' => NULL, 'pds' => 0.5, 'cat' => 'divers', 'prix' => [NULL],],
-		['nom' => 'Matraque', 'deg' => 'B.t-3', 'Fm' => NULL, 'pds' => 0.5, 'notes' => '(PA)(4)', 'cat' => 'divers', 'prix' => [NULL],],
+		['nom' => 'Matraque souple', 'deg' => 'B.t-3', 'Fm' => NULL, 'pds' => 0.5, 'notes' => '(PA)(4)', 'cat' => 'divers', 'prix' => [NULL],],
+		['nom' => 'Matraque télescopique', 'deg' => 'B.t-3', 'Fm' => NULL, 'pds' => 0.5, 'cat' => 'divers', 'prix' => [NULL],],
 		['nom' => 'Sarbacane', 'deg' => 'Spé, 10/F', 'Fm' => NULL, 'pds' => 0.2, 'notes' => '(6)', 'cat' => 'divers', 'prix' => [NULL],],
 
 		[

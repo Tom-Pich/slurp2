@@ -4,16 +4,33 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Titre du scénario</title>
-		<link rel="stylesheet" href="/scenarii/scenarii.css" />
+		<link rel="stylesheet" href="/scenarii/scenario.css" />
+		<script src="/scenarii/scenario.js" defer></script>
+		<style>
+			:root { --couleur: #263746; --accent: #9a8a68; }
+		</style>
 	</head>
 
-	<body style="padding-bottom: 15em">
+	<body class="scenario">
 		<main>
 			<!-- Titre du scénario -->
 			<details open>
 				<summary><h2>Titre du scénario</h2></summary>
 
-				<p class="intro"></p>
+				<!-- Fiche du scénario (sans spoiler) -->
+				<details class="fiche">
+					<summary>Fiche du scénario</summary>
+					<p></p>
+					<dl>
+						<div><dt>Genre</dt><dd></dd></div>
+						<div><dt>Cadre</dt><dd></dd></div>
+						<div><dt>Personnages</dt><dd></dd></div>
+						<div><dt>Durée</dt><dd></dd></div>
+						<div><dt>Pour les joueurs</dt><dd></dd></div>
+						<div><dt>Pour le MJ</dt><dd></dd></div>
+					</dl>
+					<p><b>Ce qu’il demande au MJ</b> : </p>
+				</details>
 
 				<!-- Contexte & causes -->
 				<details open>
@@ -32,15 +49,15 @@
 					<p class="italic">Objectif : </p>
 
 					<!-- Scène -->
-					<details>
+					<details data-mots="">
 						<summary><h4>Scène</h4></summary>
 						<p class="italic">Objectif : </p>
-						<div class="border p-½">
-							<p class="fw-700">Indices</p>
+						<details class="indices">
+							<summary>Indices</summary>
 							<ul>
 								<li></li>
 							</ul>
-						</div>
+						</details>
 					</details>
 				</details>
 
@@ -58,10 +75,13 @@
 					<!-- Chronologie -->
 					<details>
 						<summary><h4>Chronologie</h4></summary>
-						<h5>J0</h5>
-						<ul>
-							<li></li>
-						</ul>
+						<!-- J0 -->
+						<details>
+							<summary><h5>J0</h5></summary>
+							<ul>
+								<li></li>
+							</ul>
+						</details>
 					</details>
 
 					<!-- PNJ -->

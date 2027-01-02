@@ -366,6 +366,8 @@ class WoundController
 		$actual_dmg = $net_dmg * $dmg_multiplier;
 		if ($localisation === "crane") {
 			$cranial_rd = $extra_cranial_rd ? .2 * $pdvm : 0;
+			if ($dmg_type === "br") $cranial_rd *= 1.5; // choc réparti sur une plus grande surface
+			if ($dmg_type === "mn") $cranial_rd *= 2;
 			if ($is_armor_piercing_bullet) $cranial_rd *= 0.5;
 			if ($is_hollow_point_bullet) $cranial_rd *= 1.5;
 			if ($net_dmg <= $cranial_rd) {
@@ -446,7 +448,8 @@ class WoundController
 
 		// ––– knock out
 		if ($is_head && !$cannot_be_knocked_out) {
-			$knock_out_modifier = round(-2 * ($actual_dmg - 1) + ($is_penetrating ? 5 : 0));
+			$knock_out_bonus = $is_penetrating ? 5 : ($dmg_type === "br" ? 2 : 0); // mains nues : +0
+			$knock_out_modifier = round(-2 * ($actual_dmg - 1) + $knock_out_bonus);
 			$result["perte de conscience"] = !DiceManager::isSuccess($san + $knock_out_modifier, $rolls[3]);
 		}
 
@@ -465,6 +468,13 @@ class WoundController
 		} elseif (($is_vital || $is_head) && $is_significant_wound) {
 			$death_modifier = DiceManager::getModifier($actual_dmg, 0.75 * $pdvm);
 			$result["mort"] = !DiceManager::isSuccess($san + $death_modifier, $rolls[4]) ? "Mort immédiate ! 😵" : false;
+
+			// tête : mort différée selon la ME, sauf sur un 18 (toujours immédiate). Le MJ tire le délai en secret.
+			if ($result["mort"] && $is_head && $rolls[4] < 18) {
+				$death_me = $rolls[4] - ($san + $death_modifier);
+				$delay = $death_me <= 3 ? "1d heures" : ($death_me <= 7 ? "1d minutes" : null);
+				if ($delay) $result["mort"] = "Mort en $delay, sauf intervention chirurgicale réussie ou soins magiques.";
+			}
 		}
 
 		// ––– special random effects

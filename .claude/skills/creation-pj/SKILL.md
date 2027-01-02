@@ -137,7 +137,7 @@ Seule la réponse la plus marquée donne le désavantage ; une réponse modéré
 
 ### Livraison et réponses
 
-Vérifier que le JSON est valide et que la page s’affiche en local (`http://site-jdr/questionnaire-pj/<nom du fichier sans .json>`, code 200), **sans envoyer de réponses de test** sous ce nom. Donner au MJ ce lien pour relecture, et le lien à envoyer au joueur : `https://jdr.pichegru.net/questionnaire-pj/<nom>`. Noter le lien dans la fiche.
+Vérifier que le JSON est valide et que la page s’affiche en local (`http://site-jdr/questionnaire-pj/<nom du fichier sans .json>`, code 200), **sans envoyer de réponses de test** sous ce nom. Après un essai, supprimer le `-reponses.md` en local **et en prod** avant d’envoyer le lien (le push ne l’efface pas, et les réponses du joueur s’ajouteraient à la suite). Donner au MJ ce lien pour relecture, et le lien à envoyer au joueur : `https://jdr.pichegru.net/questionnaire-pj/<nom>`. Noter le lien dans la fiche.
 
 **Arrêt** : le MJ corrige, met le site en ligne (`rsync`), envoie le lien, puis rapporte lui-même le fichier `-reponses.md` dans `pj/`. S’il préfère se passer du questionnaire, tu réponds à la place du joueur, au plus plausible, et tu le dis.
 

@@ -41,7 +41,7 @@ Après l’accord, livrer directement un premier jet, sans autre étape intermé
 ## 4. Variantes du MJ
 
 - Une variante s’active par la fin de l’adresse, lue au moment de l’action : `#ouverte`.
-- **Toujours l’écrire dans `2-scenario.html`**, à la scène concernée, dans un encadré « Scène 3D (MJ) » : lien normal, lien de chaque variante, quand l’envoyer, où la scène s’arrête. Suivre `scenarii/AGENTS.md` pour la modification du fichier (rouge compris). C’est là que le MJ la retrouvera en rejouant le scénario.
+- **Toujours l’écrire dans `2-scenario.html`**, à la scène concernée, dans un encadré « Scène 3D (MJ) » (`<aside>` avec `<p class="fw-700">` pour le titre) : lien normal, lien de chaque variante, quand l’envoyer, où la scène s’arrête. Suivre `scenarii/AGENTS.md` pour la modification du fichier (rouge compris). C’est là que le MJ la retrouvera en rejouant le scénario.
 - La rappeler dans le commentaire d’en-tête de la page.
 
 ## 5. Vérification

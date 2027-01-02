@@ -38,10 +38,8 @@ Suivi commun (moi et l’IA). Règles de gestion : voir `AGENTS.md`, « Suivi de
 
 **Scénarios** (rendu et arborescence, tous les `scenarii/`)
 
-- Classe dédiée pour les encadrés de détails (« Si les PJ demandent le passeport d’Helen… »).
-- Disposition en trois colonnes : sommaire cliquable (avec, à confirmer, quelques mots-clés par section, pour retrouver vite une info en séance), scénario, photos et encadrés (comme les pages Wiki ou `spc/`).
-- Affichage sur téléphone.
-- Synthèse par scénario pour un MJ qui ne le connaît pas : grandes lignes (sans spoiler), points d’attention.
+- Nouveau format (trois colonnes, fiche, recherche) : convertir ou non les scénarios restés à l’ancien.
+- Écarté : reporter ce format dans le pack MJ (inutile).
 
 ## Règles
 
@@ -51,10 +49,9 @@ Suivi commun (moi et l’IA). Règles de gestion : voir `AGENTS.md`, « Suivi de
 
 ### Réflexion
 
-- Table de localisation pour une créature non humanoïde (quadrupède ou instectoïde/arachnoïde, + autre ?)
+- Table de localisation pour une créature non humanoïde (quadrupède ou insectoïde/arachnoïde, + autre ?)
 - Dégâts selon la ΔMR. Idée : nombre de dés × (ΔMR + 1) + modificateur (attaque 14 contre défense 11, code 2d : 12,2 points en moyenne contre 7). Proposition : nombre de dés × (1 + ΔMR ÷ 2), environ 7,1.
 - Grandes tables de résultats aléatoires, façon _Rolemaster_.
-- Assommer avec une matraque : règle spécifique
 - Cumul Acouphènes et Insomnies
 - Désavantage Migraines.
 - Inconfort des PJ → moral ? points de personnage ?

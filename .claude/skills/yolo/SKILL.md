@@ -48,7 +48,7 @@ Travail interne, non affiché, avec les mêmes exigences qu’en développement,
 
 `2-scenario.html`, au format du skill `developpement` (§ 3), avec ces différences :
 
-- Sous `p.intro`, un `p.comment` « Version yolo : rien n’est validé par le MJ. », puis un `p.comment` par fragilité repérée.
+- Sous la fiche du scénario (`details.fiche`), un `p.comment` « Version yolo : rien n’est validé par le MJ. », puis un `p.comment` par fragilité repérée.
 - Liste des personnages en tête de Contexte & causes ; section « Les personnages » si les PJ ne sont pas créés.
 - **Actes allégés** : en-tête, puis des sous-parties par lieu ou situation plutôt que par scène si c’est plus simple ; éléments clés en puces ; encadré des indices là où il guide. Le paroxysme reste détaillé (situation, issues, solutions inopérantes).
 - Épilogue en deux ou trois lignes ; fiches PNJ courtes, noms en réserve ; un seul texte à lire, pour une scène clé.

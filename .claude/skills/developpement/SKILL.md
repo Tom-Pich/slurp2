@@ -48,19 +48,23 @@ Section par section : chacune est rédigée d’un trait, sans validation en cou
 
 ## 3. Format du scénario
 
-Écrire **directement en HTML** dans `2-scenario.html`, en partant du gabarit `scenarii/template-scenario.html` (à copier dans le dossier du scénario ; pour une campagne, ajouter sous le titre le lien vers `3-campagne.html`) ; styles dans `scenarii/scenarii.css`. Le gabarit est un point de départ, pas un moule : la forme se choisit pour la clarté de lecture.
+Écrire **directement en HTML** dans `2-scenario.html`, en partant du gabarit `scenarii/template-scenario.html` (à copier dans le dossier du scénario ; pour une campagne, ajouter sous le titre le lien vers `3-campagne.html`) ; styles dans `scenarii/scenario.css`, sommaire et recherche dans `scenarii/scenario.js` (construits à partir des titres). Un scénario à l’ancien format (`scenarii.css`, `h5` nus, `.border.p-½`) garde le sien, sauf demande de conversion. Le gabarit est un point de départ, pas un moule : la forme se choisit pour la clarté de lecture.
 
 ### Structure
 
 - Pas de `<h1>` (réservé au titre de campagne : un scénario unique peut en devenir une).
-- `<details open>` + `<h2>` titre ; `<p class="intro">` : **2 ou 3 phrases** (genre, cadre, ton, nombre de séances, objectif des PJ). Vraiment minimal : en cas de doute, plus court.
+- `<details open>` + `<h2>` titre, suivi directement de la fiche du scénario.
 - Chaque grande partie (Contexte & causes, Introduction, chaque acte, Épilogue) dans un `<details>` avec `<h3>` ; chaque scène ou sous-partie dans un `<details>` avec `<h4>`.
 - **Paroxysme** : dernière scène (`<h4>`) du dernier acte ; un acte à part entière (`<h3>`) seulement s’il en a narrativement l’ampleur.
 - Annexes dans `<details class="appendice">` (`<h3>`), chaque annexe en `<details>` `<h4>`, sous-parties en `<h5>`.
+- Chaque `<h5>` est lui aussi le titre d’un `<details>` : `<details><summary><h5>…</h5></summary>…</details>`, dans les scènes comme dans les annexes.
+- **Fiche du scénario** (`details.fiche`, sous le titre, replié) : pour un MJ qui choisit un scénario, donc **sans spoiler**. D’abord l’accroche, **une ou deux phrases** (la situation de départ, sans répéter la suite) ; puis genre et ton, cadre, personnages, durée, difficulté pour les joueurs, expérience du MJ, ce que le scénario exige de lui ; lien vers `livret.html` s’il existe. Difficulté et exigences : proposer, le MJ tranche.
+- **Mots-clés** : `data-mots="…"` sur le `<details>` de chaque scène et annexe (`<h4>`), 2 à 5 mots affichés au sommaire : ce que le MJ y cherchera en séance et que le titre ne dit pas. Les mettre à jour avec le contenu.
+- **Marge de droite** : `<aside>` placé juste avant le paragraphe concerné (après l’objectif, pour une image de la scène) : illustrations (`<figure>` avec lien vers l’image et `<figcaption>` ; `figure.portrait` pour un format vertical), `p.music`, scène 3D. Contenu court : un texte long reste dans le corps.
 - **Commentaire `<!-- titre -->` juste au-dessus de chaque `<details>`**, pour naviguer dans le source.
-- Pas de numéro dans les titres de scène (l’ordre dépend des joueurs) ; renvoi entre scènes par leur titre entre guillemets.
+- Pas de numéro dans les titres de scène (l’ordre dépend des joueurs) ; renvoi entre scènes et annexes par leur **titre exact entre guillemets**, après « voir », « annexe » ou « → » (voir « Le port ») : il devient un lien cliquable. Renommer un titre impose de corriger ses renvois.
 - **Un seul endroit par information**, scènes et annexes comprises, avec des renvois ailleurs : en séance, le MJ doit la trouver vite. Ce qui revient dans plusieurs scènes ou dialogues (version officielle, témoignage, document) a son texte là où le MJ le cherchera d’instinct (souvent Contexte & causes ou une annexe).
-- Classes : `div.description` (texte à lire), `p.italic` (objectifs), `div.border.p-½` (encadré des indices, avec `p.fw-700` pour le libellé « Indices »), `details.border.p-½` (détails secondaires d’une scène), `.clr-red` (voir `scenarii/AGENTS.md`, « Rouge » et « [À valider] »), `.comment` (notes du MJ).
+- Classes : `div.description` (texte à lire), `p.italic` (objectifs), `details.indices` (indices, `<summary>Indices</summary>`, en fin de scène), `details.detail` (détails secondaires d’une scène), `.clr-red` (voir `scenarii/AGENTS.md`, « Rouge » et « [À valider] »), `.comment` (notes du MJ).
 
 ### Contexte & causes
 
@@ -81,7 +85,7 @@ Seulement pour des PJ prétirés : un `<h3>` entre Contexte & causes et Introduc
   - un **obstacle** (physique, relationnel, informationnel), pour que les PJ n’aient pas l’impression de se promener ;
   - les **conséquences d’un échec** ou d’une scène manquée ;
   - comment les joueurs peuvent la **détourner** (action imprévue, combat là où une négociation était prévue) et la réaction des PNJ.
-- **Détails secondaires** (liste plus ou moins longue de choses sans importance qui rendrait la scène touffue : contenu d’une voiture, de papiers, d’un ordinateur, fiche d’un document…) : dans un `<details class="border p-½">` avec un `<summary>` court (« Papiers d’Helen », « Si les PJ demandent… »).
+- **Détails secondaires** (liste plus ou moins longue de choses sans importance qui rendrait la scène touffue : contenu d’une voiture, de papiers, d’un ordinateur, fiche d’un document…) : dans un `<details class="detail">` avec un `<summary>` court (« Papiers d’Helen », « Si les PJ demandent… »).
 - Événements de la Chronologie cités par renvoi, pas recopiés.
 - **Ressource écrite** (journal, lettres, archives) : description générale, quelques extraits à lire, l’utile noyé dans le banal et peu évident ; nombre de documents réduit ; puis la clé d’exploitation (ce qui permet de les décoder ou recouper) avec ses sources.
 
@@ -91,7 +95,7 @@ Ce qui se passe si les PJ ne font rien. Tous les scénarios n’en appellent pas
 
 - Par jour (J0, J+1…) si le temps est compté ; sinon par étape, dans l’ordre probable, sans dates. Ce qui évolue en continu (météo, état d’une victime, menace qui avance) : en tête de chaque jour, ou dans une section « Fil continu ».
 - Une ligne par événement : le **quand** (horaires indicatifs) et le **si** (conditionnels). Le détail (dialogues, réactions, indices) reste dans la scène ; rien de ce que dit déjà Contexte & causes. Densité appréciée : chaque événement relié à un PNJ ou à une information.
-- Forme HTML selon la densité : un `<h5>` par jour s’il s’y passe plusieurs choses ; sinon une seule liste, un item par jour (jour en gras en tête). Jamais une série de listes à un seul élément.
+- Forme HTML selon la densité : un bloc `<h5>` par jour s’il s’y passe plusieurs choses ; sinon une seule liste, un item par jour (jour en gras en tête). Jamais une série de listes à un seul élément.
 
 ### Annexes
 

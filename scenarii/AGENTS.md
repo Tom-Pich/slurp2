@@ -124,7 +124,7 @@ Assistance pendant la partie : réponses immédiates et courtes (détails, PNJ i
 
 ### Entre deux séances
 
-Scénario déjà en partie joué : bilan de la séance, intégration de `seance.md`, justification des faits improvisés, ajustement de la suite, préparation de la séance suivante, clôture d’un épisode de campagne. Suivre le skill `entre-seances`.
+Scénario déjà en partie joué : bilan de la séance, intégration de `seance.md`, justification des faits improvisés, ajustement de la suite, préparation de la séance suivante, clôture d’un scénario terminé ou d’un épisode de campagne. Suivre le skill `entre-seances`.
 
 ## Règles constantes
 
@@ -143,7 +143,7 @@ Valable dans tous les modes.
 - **Relire le fichier avant chaque intervention** : je le retouche entre-temps ; ne travaille jamais de mémoire sur une version précédente. Garde mon indentation. Si une de mes retouches contredit une décision antérieure, signale-le sans la défaire.
 - **Espaces insécables** : mes fichiers peuvent en contenir (avant « : », dans les guillemets), et une recherche de texte exacte échoue alors ; passe par un script tolérant ou par numéros de ligne. N’en ajoute pas toi-même.
 - **HTML** : vérifie l’équilibre des balises après chaque édition.
-- **Rouge** (`.clr-red`) : seulement à partir de la première séance jouée. Petit ajout ou modification à l’intérieur d’un passage existant, fait depuis ma dernière lecture, pour que je le repère et le mémorise, qu’il ait été joué ou non. Cela inclut un fait improvisé en séance, intégré parce qu’il peut resservir avec un autre groupe ; avec un seul groupe, un fait improvisé puis intégré reste en couleur normale (je l’ai en mémoire). Une section entière identifiable par son titre (scène, annexe…) reste en couleur normale. Le laisser jusqu’à ce que je demande de le retirer. Le rouge seul ne veut pas dire « à valider ».
+- **Rouge** (`.clr-red`) : seulement à partir de la première séance jouée. Petit ajout ou modification à l’intérieur d’un passage existant, fait depuis ma dernière lecture, pour que je le repère et le mémorise, qu’il ait été joué ou non. Cela inclut un fait improvisé en séance, intégré parce qu’il peut resservir avec un autre groupe ; avec un seul groupe, un fait improvisé puis intégré reste en couleur normale (je l’ai en mémoire). Une section entière identifiable par son titre (scène, annexe…) reste en couleur normale. Le laisser jusqu’à ce que je demande de le retirer. Le rouge seul ne veut pas dire « à valider ». Pour mettre plusieurs blocs en rouge d’un coup : `<div class="clr-red flow">` (`.flow` rétablit les espacements). Quand le rouge est retiré, supprimer cette `<div>` et faire remonter son contenu d’un niveau.
 - **[À valider]** : cette mention, écrite en rouge dans le texte, signale ce que tu inventes et qui a des conséquences sur l’intrigue, tant que je ne l’ai pas validé ; ensuite, retirer la mention. Exception : le mode yolo, où rien n’est validé par définition.
 
 ## Styles rédactionnels
@@ -155,7 +155,7 @@ Valable dans tous les modes.
 
 ## Format du scénario
 
-HTML, dans `2-scenario.html` : contexte & causes, personnages (si PJ prétirés), introduction, actes (le paroxysme est la dernière scène du dernier), épilogue, annexes (chronologie si utile, PNJ, géographie…). Détail du format : skill `developpement`, § 3.
+HTML, dans `2-scenario.html` : contexte & causes, personnages (si PJ prétirés), introduction, actes (le paroxysme est la dernière scène du dernier), épilogue, annexes (chronologie si utile, PNJ, géographie…). Détail du format : skill `developpement`, § 3. Affichage (sommaire, recherche, marge) : `scenarii/mode-emploi.md`.
 
 - Pas de jets (compétences, difficultés) dans le scénario : je les choisis en séance. Décrire l’action et ses conséquences, pas la mécanique.
 - Pas de conseils du guide écrits dans le scénario (« ne pas dépendre d’un seul jet », « scène mémorable »…) : ils s’appliquent sans être nommés.

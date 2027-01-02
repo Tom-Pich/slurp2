@@ -22,7 +22,7 @@ Une consigne peut être claire et fausse. Vérifier, sans rien supposer :
 - **Fichiers et dossiers cités** : ils existent, au bon endroit, sous ce nom.
 - **Renvois** : numéros de section (§) entre skills, numéros de ligne de `ressources-ia/guide-ecriture-scenario.md`, titres cités.
 - **Code** : routes, classes, constantes, commandes npm, formats JSON documentés en tête des contrôleurs.
-- **Formats** : gabarit `scenarii/template-scenario.html`, classes de `scenarii/scenarii.css`, noms exacts des listes de règles.
+- **Formats** : gabarit `scenarii/template-scenario.html`, classes de `scenarii/scenario.css` (format actuel) et de `scenarii/scenarii.css` (ancien format, livrets), noms exacts des listes de règles.
 - **Usage réel** : comparer aux scénarios existants (`0-contexte.md`, fichiers présents, titres). Un écart se corrige d’un côté ou de l’autre : c’est à moi de choisir.
 - **Fonctionnement de Claude Code** (champs d’en-tête, chargement des rules…) : en cas de doute, consulter la documentation officielle (`https://code.claude.com/docs/en/skills.md`, `memory.md`).
 

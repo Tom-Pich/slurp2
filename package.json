@@ -6,7 +6,8 @@
     "sass-once": "sass --style=compressed ./sass/main.scss:./styles.min.css",
     "webpack": "webpack --config webpack.config.js",
     "chat": "cd jdr-chat && node --watch server.js",
-    "live": "browser-sync start --proxy 'site-jdr' --files '**/*.php, **/*.css, **/*.js'"
+    "live": "browser-sync start --proxy 'site-jdr' --files '**/*.php, **/*.css, **/*.js'",
+	"dev": "trap 'kill 0' EXIT; npm run chat & npm run live"
   },
   "sideEffects": false
 }
